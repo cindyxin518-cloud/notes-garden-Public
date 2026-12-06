@@ -1,0 +1,243 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-06",
+  "timezone": "Europe/Amsterdam",
+  "expected_count": 10,
+  "notes": [
+    {
+      "id": "daily-2026-12-06-01",
+      "zh": "我想一层层沉入更深处，远离表面那些坚硬而各自孤立的事实。",
+      "en": "I want to sink deeper and deeper, away from the surface, with its hard separate facts.",
+      "category": "Attention",
+      "source": "Virginia Woolf · The Mark on the Wall · 1921 collected edition",
+      "reference": {
+        "author": "Virginia Woolf",
+        "work": "The Mark on the Wall",
+        "date": "1921 Harcourt, Brace collected edition",
+        "locator": "Monday or Tuesday, printed p. 104, paragraph beginning with the tree tapping on the window.",
+        "url": "https://www.gutenberg.org/cache/epub/29220/pg29220-images.html",
+        "sourceType": "Project Gutenberg 转录的 1921 年英语短篇集。",
+        "originalLanguage": "英语",
+        "chineseStatus": "本次据所核英文摘录翻译。",
+        "englishStatus": "英语原作摘录，保留所核文本的措辞和标点。",
+        "originalText": "I want to sink deeper and deeper, away from the surface, with its hard separate facts.",
+        "context": "叙述者望着墙上的一个印记，让联想不断展开。在窗外树枝轻敲玻璃时，她希望自己的思绪能够安静地向深处延伸。",
+        "question": "面对眼前的一件事，我愿意多停留多久，才让第一层解释继续展开？",
+        "verification": "2026-12-06 核验。实际阅读 The Mark on the Wall 中树枝轻敲玻璃的段落，核对完整句及其前面的印本第 104 页标记。卷首标明 Harcourt, Brace、1921 年。日期采用所核短篇集版本。",
+        "additionalSources": []
+      }
+    },
+    {
+      "id": "daily-2026-12-06-02",
+      "zh": "可我总得以某种方式说出自己的感受和想法——那是多么大的宽慰！",
+      "en": "But I must say what I feel and think in some way—it is such a relief!",
+      "category": "Self",
+      "source": "Charlotte Perkins Gilman · The Yellow Wallpaper · 1892",
+      "reference": {
+        "author": "Charlotte Perkins Gilman",
+        "work": "The Yellow Wallpaper",
+        "date": "1892 story, Gutenberg reading text",
+        "locator": "The narrator’s diary passage immediately after her admission that John would think her writing absurd.",
+        "url": "https://www.gutenberg.org/files/1952/1952-h/1952-h.htm",
+        "sourceType": "Project Gutenberg 刊载的英语小说原作。",
+        "originalLanguage": "英语",
+        "chineseStatus": "本次据所核英文摘录翻译。",
+        "englishStatus": "英语原作摘录，保留所核文本的措辞和标点。",
+        "originalText": "But I must say what I feel and think in some way—it is such a relief!",
+        "context": "故事中的女叙述者受到丈夫与生活安排的限制，只能偷偷写日记。即使写作越来越费力，她仍感到表达内心带来片刻宽慰。",
+        "question": "我有哪些还没说出口的感受，可以先为它们找到一种表达方式？",
+        "verification": "2026-12-06 核验。阅读女叙述者犹豫是否继续写日记的段落，核对感叹句及前后文。美国国家医学图书馆展览用 1892 年 1 月的杂志图像说明作品刊印年代和故事背景。",
+        "additionalSources": [
+          {
+            "label": "National Library of Medicine, January 1892 publication and story context",
+            "url": "https://www.nlm.nih.gov/exhibition/theliteratureofprescription/exhibition3.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": "daily-2026-12-06-03",
+      "zh": "如果你关上门拒绝一切错误，真理也会被关在门外。",
+      "en": "IF you shut your door to all errors truth will be shut out.",
+      "category": "Wisdom",
+      "source": "Rabindranath Tagore · Stray Birds 130 · 1916, author’s English version",
+      "reference": {
+        "author": "Rabindranath Tagore",
+        "work": "Stray Birds 130 (author’s English version)",
+        "date": "1916 Macmillan edition, author’s English translation",
+        "locator": "Number 130 in Stray Birds.",
+        "url": "https://www.gutenberg.org/files/6524/6524-h/6524-h.htm",
+        "sourceType": "Project Gutenberg 转录的 1916 年 Macmillan 版作者英译。",
+        "originalLanguage": "孟加拉语",
+        "chineseStatus": "本次据所核作者英译转译。",
+        "englishStatus": "所核版本卷首注明由作者从孟加拉语译成英语。按第 130 则转录，保留起首 IF 的大写。此次核对作者英译。",
+        "originalText": "IF you shut your door to all errors truth will be shut out.",
+        "context": "第 130 则以一扇门作比喻，写出拒绝所有出错可能时，认识真理也会遇到的限制。",
+        "question": "为了让一个判断有被修正的机会，我愿意保留哪些尝试和讨论的空间？",
+        "verification": "2026-12-06 核验。在所链接电子版中实际核对第 130 则、卷首作者英译说明以及 New York、Macmillan、1916 年版次信息。核验的是作者英译，未比对孟加拉语底本。",
+        "additionalSources": []
+      }
+    },
+    {
+      "id": "daily-2026-12-06-04",
+      "zh": "我们是彼此的收获，\n彼此的牵挂，\n彼此的力量与纽带。",
+      "en": "that we are each other’s\nharvest:\nwe are each other’s\nbusiness:\nwe are each other’s\nmagnitude and bond.",
+      "category": "Relationships",
+      "source": "Gwendolyn Brooks · Paul Robeson · 1970",
+      "reference": {
+        "author": "Gwendolyn Brooks",
+        "work": "Paul Robeson",
+        "date": "1970 poem copyright, 2005 Library of America text",
+        "locator": "Final six lines, beginning with “that we are each other’s,” in The Essential Gwendolyn Brooks reprint.",
+        "url": "https://poets.org/poem/paul-robeson",
+        "sourceType": "美国诗人学会经 Brooks Permissions 许可刊载的英语原诗。",
+        "originalLanguage": "英语",
+        "chineseStatus": "本次据所核英文摘录翻译。",
+        "englishStatus": "所核原诗结尾六行的连续摘录，保留小写起句、断行与冒号。",
+        "originalText": "that we are each other’s\nharvest:\nwe are each other’s\nbusiness:\nwe are each other’s\nmagnitude and bond.",
+        "context": "布鲁克斯写众人听见保罗·罗伯逊歌声时的感受。结尾把人与人之间的牵连和相互关切写成一句不断回响的话。",
+        "question": "谁的处境也牵动着我的生活，而我能为这份联系承担什么？",
+        "verification": "2026-12-06 核验。阅读 Poets.org 全诗，核对末六行和前面的歌声意象。页尾标明 1970 年版权、2005 年 Library of America 选本及转载许可。",
+        "additionalSources": []
+      }
+    },
+    {
+      "id": "daily-2026-12-06-05",
+      "zh": "事情就是这样。你只需开始动手，解决一个问题，再解决下一个，再下一个。",
+      "en": "That’s all it is. You simply begin. Solve one problem. Then the next one, then the next.",
+      "category": "Growth",
+      "source": "Mark Watney · The Martian (screenplay) · 2015",
+      "reference": {
+        "author": "Mark Watney (Drew Goddard, screenwriter)",
+        "work": "The Martian (shooting screenplay)",
+        "date": "2015 film, published shooting screenplay",
+        "locator": "Printed p. 114 (PDF p. 116 of 121), Mark’s closing classroom scene with astronaut candidates.",
+        "url": "https://assets.scriptslug.com/live/pdf/scripts/the-martian-2015.pdf",
+        "sourceType": "Twentieth Century Fox 公开竞奖英语剧本，Script Slug 档案镜像。",
+        "originalLanguage": "英语",
+        "chineseStatus": "本次据所核英文摘录翻译。",
+        "englishStatus": "所核拍摄剧本中 MARK 的连续台词，保留措辞和标点，合并排版换行。",
+        "originalText": "That’s all it is. You simply begin. Solve one problem. Then the next one, then the next.",
+        "context": "获救后的马克向宇航员学员回顾被困火星的经历。他承认自己曾以为会死，并讲到危机来临时如何从眼前的问题开始处理。",
+        "question": "面对现在压在心上的难题，哪一个具体问题可以先着手解决？",
+        "verification": "2026-12-06 核验。实际阅读并查看剧本印刷第 114 页图像，确认 MARK 的课堂发言及连续摘录边界。卷首列出 Drew Goddard、Andy Weir 原著及 Shooting Script，竞奖封面注明 Best Adapted Screenplay。",
+        "additionalSources": []
+      }
+    },
+    {
+      "id": "daily-2026-12-06-06",
+      "zh": "我最喜欢这种生活的一点，就是没有最后的告别。",
+      "en": "One of the things I love most about this life is that there’s no final goodbye.",
+      "category": "Life",
+      "source": "Bob Wells · Nomadland (screenplay) · 2020",
+      "reference": {
+        "author": "Bob Wells (Chloé Zhao, screenwriter)",
+        "work": "Nomadland (screenplay)",
+        "date": "2020 film, screenplay dated 2019-01-12",
+        "locator": "Printed p. 84 (PDF p. 85 of 87), Bob’s conversation with Fern about grief and meeting again.",
+        "url": "https://assets.scriptslug.com/live/pdf/scripts/nomadland-2020.pdf",
+        "sourceType": "Script Slug 专业剧本档案刊载的英语剧本。",
+        "originalLanguage": "英语",
+        "chineseStatus": "本次据所核英文摘录翻译。",
+        "englishStatus": "所核 2019 年 1 月 12 日剧本中 BOB WELLS 的完整句，按剧本转录。",
+        "originalText": "One of the things I love most about this life is that there’s no final goodbye.",
+        "context": "鲍勃与芬谈起一路上结识的人，以及他们各自带着的失落。他把离别说成日后还会在路上相遇的约定。",
+        "question": "想到某次离别时，我还希望保留或重新建立怎样的联系？",
+        "verification": "2026-12-06 核验。实际阅读并查看印刷第 84 页图像，核对 BOB WELLS 发言及上下文。剧本封面列出 Chloé Zhao、Jessica Bruder 原著和 2019-01-12 日期，年份 2020 指电影。",
+        "additionalSources": []
+      }
+    },
+    {
+      "id": "daily-2026-12-06-07",
+      "zh": "我想，我总是先试着弄清一个项目为什么要做，再去想它要做成什么。",
+      "en": "I actually think I try to understand the why of a project before it’s a what.",
+      "category": "Creativity",
+      "source": "Maya Lin · A Conversation with Maya Lin · 2003",
+      "reference": {
+        "author": "Maya Lin",
+        "work": "A Conversation with Maya Lin, Bill Moyers interview",
+        "date": "2003-04-25 archive date, extended interview",
+        "locator": "Extended transcript, response about how writing helps an idea take shape, before the discussion of memorials’ symbolic function.",
+        "url": "https://billmoyers.com/content/maya-lin-extended/",
+        "sourceType": "访谈制作方 BillMoyers.com 发布的延长版原始英语逐字稿。",
+        "originalLanguage": "英语",
+        "chineseStatus": "本次据所核英文摘录翻译。",
+        "englishStatus": "所核延长版逐字稿中 MAYA LIN 的完整句，保留该版本措辞。",
+        "originalText": "I actually think I try to understand the why of a project before it’s a what.",
+        "context": "林璎谈到如何借助写作理清创作。对纪念性作品，她会先问作品希望完成什么，再逐步让想法形成可以看见的形态。",
+        "question": "在考虑下一步怎样做之前，我能清楚说出这件事为什么值得做吗？",
+        "verification": "2026-12-06 核验。阅读 BillMoyers.com 逐字稿，核对该句位于林璎谈论写作与纪念性作品的回应中。页面标注 2003-04-25，并说明这是曾以家庭影音发行的延长版。日期按档案标注记录。",
+        "additionalSources": []
+      }
+    },
+    {
+      "id": "daily-2026-12-06-08",
+      "zh": "我不担心会被别人抓到。自己的良心就会来找我算账。",
+      "en": "I’m not worried about being caught by other people. My own conscience is going to get me.",
+      "category": "Self",
+      "source": "Octavia E. Butler · Democracy Now! interview · 2005",
+      "reference": {
+        "author": "Octavia E. Butler",
+        "work": "Democracy Now!, interview with Amy Goodman and Juan González",
+        "date": "2005 November interview, 2021-02-23 transcript edition",
+        "locator": "Response to Amy Goodman’s question about the power of fundamentalist religion, following Butler’s account of her Baptist upbringing.",
+        "url": "https://www.democracynow.org/2021/2/23/octavia_butler_2005_interview",
+        "sourceType": "Democracy Now! 发布的原始英语访谈及其回顾版逐字稿。",
+        "originalLanguage": "英语",
+        "chineseStatus": "本次据所核英文摘录翻译。",
+        "englishStatus": "受访者英语发言中的连续两句，按 2021 年公开逐字稿转录。",
+        "originalText": "I’m not worried about being caught by other people. My own conscience is going to get me.",
+        "context": "巴特勒回忆自己从小受到的宗教教育，以及内心强烈的良心约束。接着她谈到自己对借宗教控制他人的做法的担忧。",
+        "question": "假如一个选择永远不会被别人知道，我会怎样面对自己的判断？",
+        "verification": "2026-12-06 核验。实际阅读发布方逐字稿，确认两句都属于 OCTAVIA BUTLER 对宗教问题的同一回应。导语注明访谈录于 2005 年 11 月，页面日期为 2021-02-23。",
+        "additionalSources": []
+      }
+    },
+    {
+      "id": "daily-2026-12-06-09",
+      "zh": "而这归根结底意味着，你从来不必为了让别人爱你而做出什么轰动的事。",
+      "en": "And what that ultimately means, of course, is that you don’t ever have to do anything sensational for people to love you.",
+      "category": "Life",
+      "source": "Fred Rogers · Dartmouth Commencement Address · 2002",
+      "reference": {
+        "author": "Fred Rogers",
+        "work": "Dartmouth Commencement Address",
+        "date": "2002 commencement, 2018 university transcript",
+        "locator": "Near the close, the explanatory prose sentence immediately after Rogers gives the audience the words of a Neighborhood song.",
+        "url": "https://home.dartmouth.edu/news/2018/03/revisiting-fred-rogers-2002-commencement-address",
+        "sourceType": "达特茅斯学院发布的毕业演讲视频与全文转录。",
+        "originalLanguage": "英语",
+        "chineseStatus": "本次据所核英文摘录翻译。",
+        "englishStatus": "演讲中的完整散文句，位于歌曲之后的解释中。",
+        "originalText": "And what that ultimately means, of course, is that you don’t ever have to do anything sensational for people to love you.",
+        "context": "罗杰斯请毕业生静静回想曾关爱他们的人。接近结尾时，他谈到每个人自身的价值，并祝愿大家作出使自己与邻人更好的选择。",
+        "question": "当我今天没有什么成绩可展示时，我仍愿意如何看待自己？",
+        "verification": "2026-12-06 核验。实际阅读 Dartmouth 官方演讲转录，核对歌曲之后的完整散文句及演讲结尾。页面明确对应 2002 年毕业演讲，并在 2018 年作回顾刊载。",
+        "additionalSources": []
+      }
+    },
+    {
+      "id": "daily-2026-12-06-10",
+      "zh": "我一生认识的人中，最有智慧的那个人不识字，也不会写字。",
+      "en": "The wisest man I ever knew in my whole life could not read or write.",
+      "category": "Wisdom",
+      "source": "José Saramago · Nobel Lecture · 1998, English translation",
+      "reference": {
+        "author": "José Saramago",
+        "work": "Nobel Lecture (Crosfield–Rodrigues translation)",
+        "date": "1998 Nobel Lecture, official English translation",
+        "locator": "Opening sentence of How Characters Became the Masters and the Author Their Apprentice.",
+        "url": "https://www.nobelprize.org/prizes/literature/1998/saramago/lecture/",
+        "sourceType": "诺贝尔基金会刊载的署名英语译文。",
+        "originalLanguage": "葡萄牙语",
+        "chineseStatus": "本次据所核 Crosfield–Rodrigues 英译转译。",
+        "englishStatus": "Tim Crosfield 与 Fernando Rodrigues 的基金会英语译文，核对的是英译版本。",
+        "originalText": "The wisest man I ever knew in my whole life could not read or write.",
+        "context": "萨拉马戈以外祖父热罗尼莫开场。他回忆外祖父照料动物、劳作和讲故事的日常，讲述这些经历怎样进入自己的文学与人生。",
+        "question": "有谁的日常经验曾教会我重要的事，而我还没有认真向他请教？",
+        "verification": "2026-12-06 核验。实际阅读 NobelPrize.org 英文讲座开篇，确认所指为外祖父，并核对页面末尾两位译者署名及 1998 年版权。此次未比对葡萄牙语原文。",
+        "additionalSources": []
+      }
+    }
+  ]
+}
