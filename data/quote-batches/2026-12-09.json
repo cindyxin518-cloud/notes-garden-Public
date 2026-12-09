@@ -1,0 +1,253 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-09",
+  "timezone": "Europe/Amsterdam",
+  "expected_count": 10,
+  "notes": [
+    {
+      "id": "daily-2026-12-09-01",
+      "zh": "不懂得体察自己伟大之中的渺小，就容易忽略别人微小之中的伟大。",
+      "en": "Those who cannot feel the littleness of great things in themselves are apt to overlook the greatness of little things in others.",
+      "category": "Wisdom",
+      "source": "Kakuzō Okakura · The Book of Tea · 1906",
+      "reference": {
+        "author": "Kakuzō Okakura",
+        "work": "The Book of Tea",
+        "date": "1906 English-language work, Gutenberg text",
+        "locator": "Chapter I, The Cup of Humanity, paragraph immediately before the discussion of Western responses to the tea ceremony.",
+        "url": "https://www.gutenberg.org/files/769/769-h/769-h.htm",
+        "sourceType": "Project Gutenberg 刊载的英语原著。",
+        "originalLanguage": "英语",
+        "chineseStatus": "本次据所核英文摘录翻译。",
+        "englishStatus": "英语原作摘录，保留所核文本的措辞和标点。",
+        "originalText": "Those who cannot feel the littleness of great things in themselves are apt to overlook the greatness of little things in others.",
+        "context": "冈仓天心从茶道谈到日常审美和文化理解。他先写茶道能够容纳不同思想，随后谈到人们欣赏另一种生活方式时容易有的偏见。",
+        "question": "评判别人时，我有没有漏掉那些自己尚未学会欣赏的小事？",
+        "verification": "2026-12-09 核验。实际阅读第一章所引完整句及其前后对茶道的说明。美国国会图书馆书目和史密森学会关于该书的展览资料均注明 1906 年出版，后者说明这是以英语介绍茶道的著作。",
+        "additionalSources": [
+          {
+            "label": "Library of Congress, publication history",
+            "url": "https://www.loc.gov/item/2019299129/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "daily-2026-12-09-02",
+      "zh": "筑起一堵墙之前，我会先想清楚，\n我把什么围在里面，又把什么挡在外面。",
+      "en": "Before I built a wall I'd ask to know\nWhat I was walling in or walling out,",
+      "category": "Relationships",
+      "source": "Robert Frost · Mending Wall · 1914",
+      "reference": {
+        "author": "Robert Frost",
+        "work": "Mending Wall",
+        "date": "1914 North of Boston, Gutenberg text",
+        "locator": "Lines 32–33 of Mending Wall in North of Boston.",
+        "url": "https://www.gutenberg.org/cache/epub/3026/pg3026-images.html",
+        "sourceType": "Project Gutenberg 转录的英语原诗集。",
+        "originalLanguage": "英语",
+        "chineseStatus": "本次据所核英文摘录翻译。",
+        "englishStatus": "叙述者设想向邻人提出的问题中的连续两行，保留行末逗号。",
+        "originalText": "Before I built a wall I'd ask to know\nWhat I was walling in or walling out,",
+        "context": "每年春天，两位邻人修补分隔土地的石墙。叙述者开始问墙的用途，邻人仍重复关于篱笆和好邻居的旧话。",
+        "question": "对于我年复一年维护的一道界线，我还记得它为什么存在吗？",
+        "verification": "2026-12-09 核验。实际阅读 North of Boston 中全诗，逐行定位第 32–33 行，确认这是叙述者设想向邻人提出的反问。另核对美国诗人学会刊载的同题原诗。",
+        "additionalSources": [
+          {
+            "label": "Academy of American Poets, Mending Wall",
+            "url": "https://poets.org/poem/mending-wall"
+          }
+        ]
+      }
+    },
+    {
+      "id": "daily-2026-12-09-03",
+      "zh": "把你的手给我，也把你的爱给我，\n把你的手给我，与我一同起舞。",
+      "en": "Give me your hand and give me your love,\ngive me your hand and dance with me.",
+      "category": "Relationships",
+      "source": "Gabriela Mistral · Give Me Your Hand · 2003 Le Guin translation",
+      "reference": {
+        "author": "Gabriela Mistral",
+        "work": "Give Me Your Hand (tr. Ursula K. Le Guin)",
+        "date": "2003 University of New Mexico Press translation",
+        "locator": "Opening two lines in Selected Poems of Gabriela Mistral, as reprinted by the Academy of American Poets.",
+        "url": "https://poets.org/poem/give-me-your-hand",
+        "sourceType": "美国诗人学会经大学出版社许可刊载的署名英译。",
+        "originalLanguage": "西班牙语",
+        "chineseStatus": "本次据所核 Le Guin 出版英译转译。",
+        "englishStatus": "Ursula K. Le Guin 的出版英译，保留开头两行。所核引文字样为英译。",
+        "originalText": "Give me your hand and give me your love,\ngive me your hand and dance with me.",
+        "context": "这首诗反复邀请另一人牵手、同歌、起舞，并把两个人写成一朵花和山坡上的舞蹈。诗末还写到两人的名字在共同的舞步中渐渐消隐。",
+        "question": "在一段关系里，我愿意怎样放下对身份的执着，与对方共同做一件事？",
+        "verification": "2026-12-09 核验。实际阅读 Poets.org 刊载的英译开头及全诗，并核对页尾 2003 年版权、Le Guin 译者署名与 University of New Mexico Press 出版信息。中文依据所核英译。",
+        "additionalSources": []
+      }
+    },
+    {
+      "id": "daily-2026-12-09-04",
+      "zh": "可在我的心里，我永远不会否认她，\n那个因选择回望而付出生命的人。",
+      "en": "Yet in my heart I never will deny her,\nwho suffered death because she chose to turn.",
+      "category": "Others",
+      "source": "Anna Akhmatova · Lot’s Wife · 1973 Kunitz–Hayward translation",
+      "reference": {
+        "author": "Anna Akhmatova",
+        "work": "Lot’s Wife (tr. Kunitz and Hayward)",
+        "date": "1973 English translation, authorized reprint archived in 2021",
+        "locator": "Closing two lines, printed p. 8 (PDF p. 8) of Jonathan Glover’s archived website collection.",
+        "url": "https://static1.squarespace.com/static/5c65dd81af46834afd07e40a/t/608ac58fd2d9cd0a9fc67b7a/1619707317313/lives%2Bretold%2Bglover%2Bjonathan.pdf",
+        "sourceType": "哲学家 Jonathan Glover 网站档案中经许可重印的原诗英译。",
+        "originalLanguage": "俄语",
+        "chineseStatus": "本次据所核 Kunitz–Hayward 出版英译转译。",
+        "englishStatus": "Stanley Kunitz 与 Max Hayward 的出版英译，按标明转载许可的档案转录。此次未核对俄语原文。",
+        "originalText": "Yet in my heart I never will deny her,\nwho suffered death because she chose to turn.",
+        "context": "诗重新讲述罗得之妻回望故乡的故事，写到她曾生活过的广场、房屋和家人。结尾的叙述者仍为这个被惩罚的人保留承认与哀悼的位置。",
+        "question": "当我只看见一个人的某次行为时，还愿意了解他所失去的东西吗？",
+        "verification": "2026-12-09 核验。实际阅读并查看档案 PDF 第 7–8 页的诗歌和署名。第 8 页列出两位译者，并注明经 Darhansoff and Verrill Agency 许可转载。美国国会图书馆关于 Kunitz 的资料将 Poems of Akhmatova 列为其 1973 年合译作品。档案首页说明于 2021 年保存自 Glover 个人网站。",
+        "additionalSources": [
+          {
+            "label": "Library of Congress, Poems of Akhmatova translation date",
+            "url": "https://www.loc.gov/loc/lcib/00089/poet_laureate.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": "daily-2026-12-09-05",
+      "zh": "在这个曾被称作人类社会的野蛮屠宰场里，仍残留着文明的微弱光亮。",
+      "en": "There are still faint glimmers of civilization left in this barbaric slaughterhouse that was once known as humanity.",
+      "category": "Others",
+      "source": "M. Gustave · The Grand Budapest Hotel (screenplay) · 2014",
+      "reference": {
+        "author": "M. Gustave (Wes Anderson, screenwriter)",
+        "work": "The Grand Budapest Hotel (screenplay)",
+        "date": "2014 film, Fox Searchlight awards screenplay",
+        "locator": "Printed p. 31 (PDF p. 35 of 122), train compartment after Henckels intervenes on behalf of Gustave and Zero.",
+        "url": "https://assets.scriptslug.com/live/pdf/scripts/the-grand-budapest-hotel-2014.pdf",
+        "sourceType": "Fox Searchlight 公开竞奖英语剧本，Script Slug 档案镜像。",
+        "originalLanguage": "英语",
+        "chineseStatus": "本次据所核英文摘录翻译。",
+        "englishStatus": "所核剧本中 M. GUSTAVE 的完整句，按首次火车盘查场景转录。",
+        "originalText": "There are still faint glimmers of civilization left in this barbaric slaughterhouse that was once known as humanity.",
+        "context": "军官亨克尔斯认出古斯塔夫，记起他幼时受到的善待，制止士兵的盘查并致歉。古斯塔夫随后用这句带着夸张与疲惫的感叹回应。",
+        "question": "在一个冷漠的环境里，我曾见过怎样的小小善意，又愿意怎样接续它？",
+        "verification": "2026-12-09 核验。实际查看剧本印刷第 31 页，核对 HENCKELS 与士兵离开后 M. GUSTAVE 的发言。卷首标明 Wes Anderson 编剧、Hugo Guinness 合作故事，封底标注 2014 年发行。",
+        "additionalSources": []
+      }
+    },
+    {
+      "id": "daily-2026-12-09-06",
+      "zh": "并非每个人都能成为伟大的艺术家，但伟大的艺术家可能来自任何地方。",
+      "en": "Not everyone can become a great artist, but a great artist can come from anywhere.",
+      "category": "Creativity",
+      "source": "Anton Ego · Ratatouille (screenplay) · 2007",
+      "reference": {
+        "author": "Anton Ego (Brad Bird, screenwriter)",
+        "work": "Ratatouille (screenplay)",
+        "date": "2007 Disney/Pixar awards screenplay",
+        "locator": "Printed p. 114 (PDF p. 116 of 118), Ego’s closing review in voice-over.",
+        "url": "https://assets.scriptslug.com/live/pdf/scripts/ratatouille-2007.pdf",
+        "sourceType": "Disney/Pixar 公开竞奖英语剧本，Script Slug 档案镜像。",
+        "originalLanguage": "英语",
+        "chineseStatus": "本次据所核英文摘录翻译。",
+        "englishStatus": "所核剧本中 EGO 影评旁白的完整句，保留措辞和标点。",
+        "originalText": "Not everyone can become a great artist, but a great artist can come from anywhere.",
+        "context": "品尝了雷米做的菜后，评论家伊戈重新理解古斯托关于人人都能做饭的话。他在影评中承认，这位厨师的出身改变了自己的成见。",
+        "question": "我判断一个人的潜力时，曾把哪些与作品无关的条件当成了门槛？",
+        "verification": "2026-12-09 核验。实际阅读并查看剧本印刷第 114 页的 EGO (V.O., CONT’D) 旁白。竞奖封面和署名页列出 Brad Bird、原创故事作者及 2007 年 Disney/Pixar 版权。",
+        "additionalSources": []
+      }
+    },
+    {
+      "id": "daily-2026-12-09-07",
+      "zh": "首先让我惊讶的是，能够讲述自己的故事，竟有如此强大的力量。",
+      "en": "I was amazed, first of all, at how powerful an instrument it is being able to tell your story.",
+      "category": "Others",
+      "source": "Desmond Tutu · Healing Through Story · 2010 interview",
+      "reference": {
+        "author": "Desmond Tutu",
+        "work": "Healing Through Story, interview with Krista Tippett",
+        "date": "2010 interview, 2019-07-01 excerpt transcript",
+        "locator": "Opening response to Tippett’s question about what the Truth and Reconciliation Commission taught him about forgiveness.",
+        "url": "https://onbeing.org/programs/healing-through-story-desmond-tutu/",
+        "sourceType": "On Being 节目发布方刊载的原始英语访谈节选。",
+        "originalLanguage": "英语",
+        "chineseStatus": "本次据所核英文摘录翻译。",
+        "englishStatus": "受访者回应开头的连续节录，摘自所核英语逐字稿。",
+        "originalText": "I was amazed, first of all, at how powerful an instrument it is being able to tell your story.",
+        "context": "图图回忆真相与和解委员会里的人们获得完整讲述遭遇的机会。他惊讶于这一机会对那些长久不被看见的人所具有的意义。",
+        "question": "听别人说起遭遇时，我给过他多少完整讲述的空间？",
+        "verification": "2026-12-09 核验。实际阅读节目节选逐字稿，核对句子出自 Archbishop Desmond Tutu 的首个回应。该页标注 2019-07-01 更新，并将原始谈话说明为 2010 年访谈。",
+        "additionalSources": []
+      }
+    },
+    {
+      "id": "daily-2026-12-09-08",
+      "zh": "写我自己非常困难。因此，我必须在我呈现的那个形象与我自己之间拉开一些距离。",
+      "en": "Writing about myself was very difficult. That is why I had to create some distance between my persona and me.",
+      "category": "Self",
+      "source": "Viet Thanh Nguyen · PBS NewsHour interview · 2023",
+      "reference": {
+        "author": "Viet Thanh Nguyen",
+        "work": "PBS NewsHour, A Man of Two Faces interview with Jeffrey Brown",
+        "date": "2023-10-31 broadcast and transcript",
+        "locator": "Final response about writing the memoir, after Brown asks about returning to painful family experiences.",
+        "url": "https://vietnguyen.info/2023/pbs-newshour-author-viet-than-nguyens-new-memoir-reflects-on-familys-experience-of-war-and-exile",
+        "sourceType": "作者官网完整转载的 PBS NewsHour 原始英语访谈逐字稿。",
+        "originalLanguage": "英语",
+        "chineseStatus": "本次据所核英文摘录翻译。",
+        "englishStatus": "受访者最后一段回应开头的连续两句。",
+        "originalText": "Writing about myself was very difficult. That is why I had to create some distance between my persona and me.",
+        "context": "阮清越谈起把家庭的流亡、战争记忆与个人经历写成回忆录。他试着换一个叙述位置，让自己能够面对多年难以触及的经验。",
+        "question": "如果把自己当作一个需要理解的人来写，我会怎样重看过去的选择？",
+        "verification": "2026-12-09 核验。实际阅读作者官网的完整访谈转录，核对说话者、末段连续两句与此前关于回忆录叙述方式的讨论。页面标注 2023-10-31，并说明采访者为 Jeffrey Brown。",
+        "additionalSources": []
+      }
+    },
+    {
+      "id": "daily-2026-12-09-09",
+      "zh": "世界某个地方发生的事，可能影响我们每一个人。",
+      "en": "What happens in one part of the world may affect us all.",
+      "category": "Nature",
+      "source": "The 14th Dalai Lama · Nobel Lecture · 1989",
+      "reference": {
+        "author": "The 14th Dalai Lama",
+        "work": "Nobel Peace Prize Lecture",
+        "date": "1989-12-11 Nobel Lecture",
+        "locator": "Paragraph beginning with the idea of a global family, following the discussion of universal responsibility.",
+        "url": "https://www.nobelprize.org/prizes/peace/1989/lama/lecture/",
+        "sourceType": "诺贝尔基金会刊载的英语讲稿。",
+        "originalLanguage": "英语",
+        "chineseStatus": "本次据所核英文摘录翻译。",
+        "englishStatus": "按基金会英语讲稿转录的完整句。",
+        "originalText": "What happens in one part of the world may affect us all.",
+        "context": "讲座把人与人、不同国家及自然环境放在彼此依存的关系中。他随后举出饥饿、家庭团聚与跨国环境影响等例子。",
+        "question": "哪些看似遥远的事，其实正通过日常选择与我的生活相连？",
+        "verification": "2026-12-09 核验。实际阅读 NobelPrize.org 官方讲座文本，核对完整句和前后关于彼此依存的论述。页首注明 Nobel Lecture、December 11, 1989。",
+        "additionalSources": []
+      }
+    },
+    {
+      "id": "daily-2026-12-09-10",
+      "zh": "中立帮助的是压迫者，从来不是受害者。沉默鼓励的是施虐者，从来不是受折磨的人。",
+      "en": "Neutrality helps the oppressor, never the victim. Silence encourages the tormentor, never the tormented.",
+      "category": "Wisdom",
+      "source": "Elie Wiesel · Nobel Peace Prize Acceptance Speech · 1986",
+      "reference": {
+        "author": "Elie Wiesel",
+        "work": "Nobel Peace Prize Acceptance Speech",
+        "date": "1986-12-10 acceptance speech, official written text",
+        "locator": "Paragraph about responding when human beings suffer humiliation, immediately after the call to take sides.",
+        "url": "https://www.nobelprize.org/prizes/peace/1986/wiesel/acceptance-speech/",
+        "sourceType": "诺贝尔基金会刊载的获奖致辞英语书面稿。",
+        "originalLanguage": "英语",
+        "chineseStatus": "本次据所核英文摘录翻译。",
+        "englishStatus": "依据官方英语书面稿的连续两句。页面注明现场发言与书面稿略有差异。",
+        "originalText": "Neutrality helps the oppressor, never the victim. Silence encourages the tormentor, never the tormented.",
+        "context": "维瑟尔从自己作为大屠杀幸存者的经历出发，谈到人受到迫害与羞辱时旁观者的责任，并把关切延伸到其他被迫害的群体。",
+        "question": "面对自己看得见的不公，我沉默的理由是什么，又会产生什么影响？",
+        "verification": "2026-12-09 核验。实际阅读 NobelPrize.org 致辞书面稿，核对两句在同一段内连续出现。页首注明 1986-12-10、奥斯陆市政厅，并提示录影发言与所刊书面稿稍有不同。",
+        "additionalSources": []
+      }
+    }
+  ]
+}
