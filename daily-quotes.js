@@ -2,9 +2,9 @@
 window.MINIGROW_DAILY_QUOTES = {
   "schema_version": 1,
   "timezone": "Europe/Amsterdam",
-  "updated_on": "2026-12-09",
+  "updated_on": "2026-12-10",
   "latest_count": 10,
-  "total_count": 140,
+  "total_count": 150,
   "batches": [
     {
       "date": "2026-10-24",
@@ -60,6 +60,10 @@ window.MINIGROW_DAILY_QUOTES = {
     },
     {
       "date": "2026-12-09",
+      "count": 10
+    },
+    {
+      "date": "2026-12-10",
       "count": 10
     }
   ],
@@ -3483,6 +3487,251 @@ window.MINIGROW_DAILY_QUOTES = {
         "context": "维瑟尔从自己作为大屠杀幸存者的经历出发，谈到人受到迫害与羞辱时旁观者的责任，并把关切延伸到其他被迫害的群体。",
         "question": "面对自己看得见的不公，我沉默的理由是什么，又会产生什么影响？",
         "verification": "2026-12-09 核验。实际阅读 NobelPrize.org 致辞书面稿，核对两句在同一段内连续出现。页首注明 1986-12-10、奥斯陆市政厅，并提示录影发言与所刊书面稿稍有不同。",
+        "additionalSources": []
+      }
+    },
+    {
+      "id": "daily-2026-12-10-01",
+      "zh": "秘密花园不断绽放，每一个清晨都显露出新的奇迹。",
+      "en": "And the secret garden bloomed and bloomed and every morning revealed new miracles.",
+      "category": "Growth",
+      "source": "Frances Hodgson Burnett · The Secret Garden · 1911",
+      "reference": {
+        "author": "Frances Hodgson Burnett",
+        "work": "The Secret Garden",
+        "date": "1911 book publication; Project Gutenberg English text",
+        "locator": "Chapter XXV, The Curtain, opening sentence.",
+        "url": "https://www.gutenberg.org/cache/epub/113/pg113-images.html",
+        "sourceType": "Project Gutenberg 刊载的英语原著。",
+        "originalLanguage": "English",
+        "chineseStatus": "本次据所核英语摘录翻译，非出版中译。",
+        "englishStatus": "英语原作摘录，保留所核文本的措辞和标点。",
+        "originalText": "And the secret garden bloomed and bloomed and every morning revealed new miracles.",
+        "context": "第二十五章以花园持续盛放、知更鸟筑巢育雏开篇。孩子们照料花园，也学习给园中的生命留出自己的节奏。",
+        "question": "有什么值得持续照料的小事，正因为太日常而被我忽略？",
+        "verification": "2026-12-10 核验。实际阅读 Gutenberg 第 113 号电子书第二十五章开头及后续鸟巢段落，确认该句是叙述者的描写。另阅读 Dartmouth Libraries 的 Cultivating Secret Gardens 展览说明，核对该书英美单行本均于 1911 年出版。",
+        "additionalSources": [
+          {
+            "label": "Dartmouth Libraries, 1911 publication history",
+            "url": "https://www.library.dartmouth.edu/exhibits/cultivating-secret-gardens"
+          }
+        ]
+      }
+    },
+    {
+      "id": "daily-2026-12-10-02",
+      "zh": "我曾对朋友生气：\n我说出了愤怒，愤怒便消散了。",
+      "en": "I was angry with my friend:\nI told my wrath, my wrath did end.",
+      "category": "Relationships",
+      "source": "William Blake · A Poison Tree · 1794",
+      "reference": {
+        "author": "William Blake",
+        "work": "A Poison Tree",
+        "date": "1794, Songs of Experience; Academy of American Poets text",
+        "locator": "Opening two lines, using the punctuation in the Academy of American Poets text.",
+        "url": "https://poets.org/poem/poison-tree",
+        "sourceType": "美国诗人学会刊载的公版英语原诗；多伦多大学诗歌档案提供出版和版本信息。",
+        "originalLanguage": "English",
+        "chineseStatus": "本次据所核英语摘录翻译，非出版中译。",
+        "englishStatus": "英语原作摘录，保留所核文本的措辞和标点。",
+        "originalText": "I was angry with my friend:\nI told my wrath, my wrath did end.",
+        "context": "诗歌先对照向朋友说出怒气与向敌人隐瞒怒气，随后把暗中滋养的怨恨写成结出毒果的树。这是诗中叙述者的经验与寓言，并非对所有冲突的简单处方。",
+        "question": "有哪一份尚未说清的感受，我可以选择合适的时机诚实表达？",
+        "verification": "2026-12-10 核验。实际阅读 Poets.org 全诗，核对开头两行和首行冒号。另阅读 University of Toronto 的 Representative Poetry Online，核对 1794 年 Songs of Experience 的出版记录；该档案的标点与 Poets.org 不同，此处明确采用后者，不混拼版本。",
+        "additionalSources": [
+          {
+            "label": "University of Toronto, publication and edition record",
+            "url": "https://rpo.library.utoronto.ca/content/poison-tree"
+          }
+        ]
+      }
+    },
+    {
+      "id": "daily-2026-12-10-03",
+      "zh": "整片天空都属于你，\n任你书写；它被吹展开来，\n成了一页白纸。",
+      "en": "The whole sky is yours\nto write on, blown open\nto a blank page.",
+      "category": "Creativity",
+      "source": "Rita Dove · Dawn Revisited · 1999",
+      "reference": {
+        "author": "Rita Dove",
+        "work": "Dawn Revisited",
+        "date": "1999, On the Bus With Rosa Parks",
+        "locator": "Lines 10–12, first sentence of the stanza beginning The whole sky; Poetry Foundation authorized text.",
+        "url": "https://www.poetryfoundation.org/poems/51663/dawn-revisited",
+        "sourceType": "Poetry Foundation 经作者与 W. W. Norton 许可刊载的英语原诗。",
+        "originalLanguage": "English",
+        "chineseStatus": "本次据所核英语摘录翻译，非出版中译。",
+        "englishStatus": "英语原作摘录，保留所核文本的措辞和标点。",
+        "originalText": "The whole sky is yours\nto write on, blown open\nto a blank page.",
+        "context": "诗把一次新的清晨写成第二次机会，天空、鸟鸣和早餐的气味都在邀请人重新参与生活。诗前段也提到回望过去，因此新的空白并不等于抹去记忆。",
+        "question": "如果今天仍有一小块可以重新书写的空白，我愿意先写下什么？",
+        "verification": "2026-12-10 核验。实际读取 Poetry Foundation 的 Dawn Revisited 正文，逐行核对第 10–12 行的完整句，摘录止于第 12 行中间的句号。页尾明确列出 1999 年版权、诗集 On the Bus With Rosa Parks、作者及 W. W. Norton 的转载许可。另读到的基金会 PDF 仅为版权清单，不将其冒充诗歌正文。",
+        "additionalSources": []
+      }
+    },
+    {
+      "id": "daily-2026-12-10-04",
+      "zh": "我曾握住的日子，\n我曾失去的日子，\n那些如女儿般长大、\n超出我庇护臂弯的日子。",
+      "en": "Days I have held,\ndays I have lost,\ndays that outgrow, like daughters,\nmy harbouring arms.",
+      "category": "Time",
+      "source": "Derek Walcott · Midsummer, Tobago · 1976",
+      "reference": {
+        "author": "Derek Walcott",
+        "work": "Midsummer, Tobago",
+        "date": "1976, Sea Grapes; publisher-authorized Poems for… reprint",
+        "locator": "Closing four lines; single-page Poems for…all ages poster, PDF p. 1.",
+        "url": "https://poemsforthewall.org/wp-content/uploads/2017/05/Poemsforallages1.pdf",
+        "sourceType": "Poems for… / Hyphen 项目经 Jonathan Cape 出版社许可重印的英语原诗海报。",
+        "originalLanguage": "English",
+        "chineseStatus": "本次据所核英语摘录翻译，非出版中译。",
+        "englishStatus": "英语原作摘录，保留所核文本的措辞和标点。",
+        "originalText": "Days I have held,\ndays I have lost,\ndays that outgrow, like daughters,\nmy harbouring arms.",
+        "context": "诗先描绘多巴哥盛夏的海滩、河流与房屋，结尾把流逝的日子比作渐渐长大的女儿：曾被怀抱的生活，也会长到怀抱之外。",
+        "question": "有什么我曾珍惜地守护的事物，如今需要允许它长出自己的方向？",
+        "verification": "2026-12-10 核验。实际读取并查看一页 PDF 海报，核对末四行、Walcott 署名及英国拼写 harbouring。页脚注明出自 Sea Grapes，1976，Jonathan Cape 出版，并写明经出版社许可重印；不把 2017 年文件上传路径当作诗歌首次出版年份。",
+        "additionalSources": []
+      }
+    },
+    {
+      "id": "daily-2026-12-10-05",
+      "zh": "我只是不想让他看见我收下钱。他以为我知道自己在做什么。",
+      "en": "I just don’t want him to see me taking money. He thinks I know what I’m doing.",
+      "category": "Self",
+      "source": "Chris Gardner · The Pursuit of Happyness · 2005 screenplay draft",
+      "reference": {
+        "author": "Chris Gardner",
+        "work": "The Pursuit of Happyness (2005 draft)",
+        "date": "2005-04-25 revised first draft; film released in 2006",
+        "locator": "Printed p. 111 (PDF p. 112 of 128), Chris speaking to a woman offering money outside the shelter; screenplay by Steve Conrad.",
+        "url": "https://assets.scriptslug.com/live/pdf/scripts/the-pursuit-of-happyness-2006.pdf",
+        "sourceType": "Steve Conrad 原作英语电影剧本的公开档案副本，Script Slug 镜像。",
+        "originalLanguage": "English",
+        "chineseStatus": "本次据所核英语摘录翻译，非出版中译。",
+        "englishStatus": "2005-04-25 Revised 1st Draft 中的英语原作台词，由角色 Chris 说出；未将该草稿冒称已核对的 2006 年成片台词或真人采访。",
+        "originalText": "I just don’t want him to see me taking money. He thinks I know what I’m doing.",
+        "context": "收容所外，一名女子想给钱让克里斯替儿子买食物或甜点，他却担心儿子看到自己接受帮助。这个草稿场景显露出做父亲的脆弱与自尊，并不表示拒绝帮助总是正确。",
+        "question": "当我想在重要的人面前显得可靠时，会不会也因此难以接受帮助？",
+        "verification": "2026-12-10 核验。实际读取并查看 PDF 封面与第 112 页，核对作者 Steve Conrad、封面 4/25/05 与 Revised 1st Draft 标记。对照印刷页 110–111 的场景上下文，确认这两句连续出现在 CHRIS 的同一轮发言中，指向他的儿子；保留原稿弯引号。",
+        "additionalSources": []
+      }
+    },
+    {
+      "id": "daily-2026-12-10-06",
+      "zh": "我想，到头来，整个人生都成为放手的过程。",
+      "en": "I suppose in the end the whole of life becomes an act of letting go.",
+      "category": "Life",
+      "source": "Adult Pi Patel · Life of Pi (screenplay) · 2012",
+      "reference": {
+        "author": "Adult Pi Patel",
+        "work": "Life of Pi (screenplay)",
+        "date": "2012 film; David Magee English screenplay archived by Script Slug",
+        "locator": "Printed p. 67 (PDF p. 68 of 75), Adult Pi talking to the Writer about Richard Parker leaving; screenplay by David Magee.",
+        "url": "https://assets.scriptslug.com/live/pdf/scripts/life-of-pi-2012.pdf",
+        "sourceType": "David Magee 英语电影剧本公开档案副本，Script Slug 镜像；改编自 Yann Martel 同名小说。",
+        "originalLanguage": "English",
+        "chineseStatus": "本次据所核英语摘录翻译，非出版中译。",
+        "englishStatus": "所核英语剧本中 Adult Pi 的连续原句；保留剧本标点，不改写为小说原句，也未宣称逐帧核对成片。",
+        "originalText": "I suppose in the end the whole of life becomes an act of letting go.",
+        "context": "成年派回忆老虎理查德·帕克在获救后走入丛林，没有回头。他由此想到离散、失去与没能认真说出的感谢和告别。",
+        "question": "有什么感谢或告别，我希望在还有机会时认真说出来？",
+        "verification": "2026-12-10 核验。实际阅读剧本封面，核对 David Magee 编剧与 Yann Martel 小说改编署名；读取并查看第 68 页的 ADULT PI 发言与邻近对白，核对印刷页码 67、原句和关于告别的上下文。电影年份为 2012，不据文件名推断某天的写作日期。",
+        "additionalSources": []
+      }
+    },
+    {
+      "id": "daily-2026-12-10-07",
+      "zh": "当我们只能以自身的消逝来庆祝自己时，我们的想象力会发生什么变化？",
+      "en": "What happens to our imagination, when we can only celebrate ourselves through our very vanishing?",
+      "category": "Attention",
+      "source": "Ocean Vuong · A Life Worthy of Our Breath, On Being · 2020",
+      "reference": {
+        "author": "Ocean Vuong",
+        "work": "A Life Worthy of Our Breath (On Being)",
+        "date": "2020-03-08 recorded; 2020-04-30 original broadcast; transcript updated 2023-05-03",
+        "locator": "Official transcript, Vuong response after Krista Tippett comments on the violence of the American lexicon; closing question of that response.",
+        "url": "https://onbeing.org/programs/ocean-vuong-a-life-worthy-of-our-breath-2022/",
+        "sourceType": "On Being 官方英语访谈全文；Krista Tippett 采访 Ocean Vuong。",
+        "originalLanguage": "English",
+        "chineseStatus": "本次据所核英语摘录翻译，非出版中译。",
+        "englishStatus": "Ocean Vuong 在英语原始访谈中的原句，按 On Being 官方文字稿转录。",
+        "originalText": "What happens to our imagination, when we can only celebrate ourselves through our very vanishing?",
+        "context": "Vuong 谈到美国英语经常用杀戮、征服或消失来赞美成功，也承认自己同样会用这些说法。他追问语言中的惯性会怎样限制人们想象另一种生活。",
+        "question": "我常用来称赞成功的词，暗含了怎样的价值判断？能否尝试另一种说法？",
+        "verification": "2026-12-10 核验。实际阅读 On Being 的完整相关问答，确认该问题由 Vuong 本人提出，不是主持人或他引用的第三者。页首列明 2020-03-08 录制、Original Air Date 2020-04-30、Last Updated 2023-05-03；网页路径虽含 2022，未把它当作原始访谈年份。",
+        "additionalSources": []
+      }
+    },
+    {
+      "id": "daily-2026-12-10-08",
+      "zh": "我们都是讲故事的人。每一位音乐人、每一位艺术家，都是讲故事的人。",
+      "en": "We are storytellers. Every musician, every artist is a storyteller.",
+      "category": "Creativity",
+      "source": "Angélique Kidjo · Amanpour & Company · 2021",
+      "reference": {
+        "author": "Angélique Kidjo",
+        "work": "Amanpour & Company interview",
+        "date": "2021-06-16 PBS/WNET interview segment",
+        "locator": "Grammy-winner Angélique Kidjo on Her New Album, first Kidjo response to Christiane Amanpour’s question about her earliest musical influences.",
+        "url": "https://www.pbs.org/wnet/amanpour-and-company/video/grammy-winner-angelique-kidjo-on-her-new-album/",
+        "sourceType": "PBS/WNET 的 Amanpour & Company 官方英语访谈文字稿。",
+        "originalLanguage": "English",
+        "chineseStatus": "本次据所核英语摘录翻译，非出版中译。",
+        "englishStatus": "Angélique Kidjo 接受 Christiane Amanpour 英语采访时的原话，按节目官方文字稿转录；不摘取歌曲歌词。",
+        "originalText": "We are storytellers. Every musician, every artist is a storyteller.",
+        "context": "Kidjo 回答早期音乐影响时，讲到自己广泛吸收各地音乐，又回到贝宁传统鼓乐中寻找贯通它们的根。她继而把音乐人、艺术家乃至厨师都看作故事的传递者。",
+        "question": "我正在做的工作或创造，向别人讲述了怎样的生活与来处？",
+        "verification": "2026-12-10 核验。实际阅读 PBS/WNET 该节目的展开文字稿，核对页首 06.16.2021、采访者 Christiane Amanpour 和 Kidjo 对音乐影响的第一轮回答。摘录为该段两句连续的采访发言，位于传统音乐叙述之后、厨师的比喻之前，没有把之后的演唱当作访谈引语。",
+        "additionalSources": []
+      }
+    },
+    {
+      "id": "daily-2026-12-10-09",
+      "zh": "请不要为了取悦别人，把自己扭成别的模样。不要这样做。",
+      "en": "Please do not twist yourself into shapes to please. Don’t do it.",
+      "category": "Self",
+      "source": "Chimamanda Ngozi Adichie · Wellesley Commencement Address · 2015",
+      "reference": {
+        "author": "Chimamanda Ngozi Adichie",
+        "work": "Wellesley College Commencement Address",
+        "date": "2015-05-29 commencement address",
+        "locator": "Official speech text, advice following the paragraph about girls being raised to make themselves likeable.",
+        "url": "https://www1.wellesley.edu/events/commencement/archives/2015/commencementaddress",
+        "sourceType": "Wellesley College 官方毕业演讲全文及当届毕业典礼档案。",
+        "originalLanguage": "English",
+        "chineseStatus": "本次据所核英语摘录翻译，非出版中译。",
+        "englishStatus": "作者以英语发表的演讲原句，按 Wellesley College 官方全文保留拼写与标点。",
+        "originalText": "Please do not twist yourself into shapes to please. Don’t do it.",
+        "context": "Adichie 以学姐的身份给毕业生建议，谈到女孩常被要求讨人喜欢。她提醒她们：如果别人喜欢的只是被扭曲过的形象，就还没有真正认识她们。",
+        "question": "在哪一种关系或场合中，我正在为了获得认可而收起真实的自己？",
+        "verification": "2026-12-10 核验。实际阅读学院刊载的完整演讲相关段落，核对两句连续发言和谈论女性讨好压力的上下文。另阅读 2015 年毕业典礼档案，核对典礼日期为星期五 5 月 29 日；不将后续视频上传日期当作演讲日期。",
+        "additionalSources": [
+          {
+            "label": "Wellesley College, 2015 commencement date",
+            "url": "https://www1.wellesley.edu/events/commencement/archives/2015"
+          }
+        ]
+      }
+    },
+    {
+      "id": "daily-2026-12-10-10",
+      "zh": "作为一个公民，我必须追问：什么是真的？什么是假的？",
+      "en": "As a citizen I must ask: What is true? What is false?",
+      "category": "Wisdom",
+      "source": "Harold Pinter · Art, Truth & Politics, Nobel Lecture · 2005",
+      "reference": {
+        "author": "Harold Pinter",
+        "work": "Art, Truth & Politics (Nobel Lecture)",
+        "date": "2005-12-07 Nobel Lecture video presentation",
+        "locator": "Opening discussion immediately after the 1958 quotation, at the end of the paragraph beginning I believe that these assertions still make sense.",
+        "url": "https://www.nobelprize.org/prizes/literature/2005/pinter/lecture/",
+        "sourceType": "NobelPrize.org 官方诺贝尔文学奖讲演英语全文。",
+        "originalLanguage": "English",
+        "chineseStatus": "本次据所核英语摘录翻译，非出版中译。",
+        "englishStatus": "英语原作摘录，保留所核文本的措辞和标点。",
+        "originalText": "As a citizen I must ask: What is true? What is false?",
+        "context": "品特先回顾自己关于戏剧真实与虚假的旧说法，随后区分艺术探索与公民责任。这个问题出现在他转向公共事实与政治责任的地方。",
+        "question": "在接受一个公共说法之前，我会主动追问哪些事实依据？",
+        "verification": "2026-12-10 核验。实际阅读 NobelPrize.org 英语讲演开头，核对该句属于 2005 年讲演的论述，未把前面标为 1958 年的引文日期移到这里。官方说明讲演预先录制，并于 2005-12-07 在瑞典学院以视频播放；此日期表示播放日期，不伪造录制日。",
         "additionalSources": []
       }
     }
