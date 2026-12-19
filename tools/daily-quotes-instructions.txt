@@ -19,7 +19,7 @@ MiniGrowLab 每日金句任务（本机 Codex，Europe/Amsterdam 每天 09:00）
 开始前与去重
 使用 Europe/Amsterdam 的当前日期 YYYY-MM-DD 作为批次日；不要用执行机默认时区推定日期。
 先运行 python3 tools/import_daily_quotes.py --check。失败时检查原因；生成文件不一致可执行 --rebuild，再 --check。
-运行 python3 tools/import_daily_quotes.py --list，读取现有原始金句、已核验笔记和所有已完成批次作为去重基准。
+运行 python3 tools/import_daily_quotes.py --list，读取现有原始金句、已核验笔记、library-data.js 中的新增经典选段和所有已完成批次作为去重基准。
 如果 data/quote-batches/当天日期.json 已存在，该日内容不可更换、删除、重排、再追加 10 条。完成情况应通过远端提交和 GitHub Pages 部署核实；有发布中断则恢复同一批，不研究第二批。
 同一原句、译句或近似摘录都不应再收录。导入器能拦截标准化后相同的中英文或源语文本，以及高度重叠的长摘录；你还要人工判断改写、别译、同一段落和语义重复，不能仅靠换译文绕过去重。
 
@@ -39,7 +39,11 @@ verification 记录具体核验了哪一份文本及位置，不能只写“已�
 JSON 顶层恰好为：schema_version:1，date:YYYY-MM-DD，timezone:"Europe/Amsterdam"，expected_count:10，notes:含恰好10条对象的数组。
 每条恰好包含 id、zh、en、category、source、reference。
 id 按当天数组顺序固定为 daily-YYYY-MM-DD-01 至 daily-YYYY-MM-DD-10，发布后永久保留。
-category 从 Wisdom、Self、Growth、Life、Relationships、Reading、Others、Attention、Uncertainty、Time、Nature、Creativity 中选择；不向两个古籍专栏导入日更条目。
+category 从 Logic & Judgment、Strategy & Power、Self & Growth、Relationships、Time & Loss、Attention & Nature、Reading & Creativity、Freedom & Justice 中选择。按摘录的核心问题选一个话题。古籍与经济社会书架、对读组合由编辑维护，日更只添加话题笔记。旧主题名称仅用于兼容已保存的历史批次。
+每条先读原文及上下文，判断读者最值得思考的核心问题，自动归入唯一最贴切的英文话题。按内容选择，作者、国家、体裁和书架不决定分类。无需每日均分或覆盖全部八类。写入私有草稿前即确定 category，发布后逐条核对线上 10 个 ID 对应的话题与候选一致。
+Logic & Judgment 关注证据、推理、偏见与判断。Strategy & Power 关注策略、博弈、激励与权力。Self & Growth 关注自我认知、习惯和成长。Relationships 关注信任、亲密、沟通与共处。
+Time & Loss 关注时间、记忆、衰老和失去。Attention & Nature 关注感知、专注、自然与环境。Reading & Creativity 关注阅读、写作、想象与创造。Freedom & Justice 关注自由、尊严、公平与社会正义。
+若涉及多个话题，以原文最核心的矛盾或所提反思问题为准。新批次不得使用其他标签、多个标签或空标签。
 source 是简短作者/作品/年份显示文字。
 reference 必填非空字段：author、work、date、locator、url、sourceType、originalLanguage、chineseStatus、englishStatus、originalText、context、question、verification。
 reference.additionalSources 可省略或为 [{"label":"来源说明","url":"https://..."}]。

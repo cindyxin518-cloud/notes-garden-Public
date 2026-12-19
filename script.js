@@ -1126,6 +1126,19 @@ if (dailyQuotesStatus && dailyQuotes.length && dailyQuoteData.updated_on) {
 }
 
 
+// Curated readings never alter the archived quotes or a daily batch.
+const library = window.MGL_LIBRARY || {labels: {}, ids: {}, entries: [], books: {}, pairs: []};
+const assignedThemes = new Map(Object.entries(library.ids).flatMap(([code, ids]) =>
+  ids.map(id => [id, library.labels[code]])));
+for (const entry of library.entries) {
+  const book = library.books[entry.book];
+  baseQuotes.push({...entry, category: library.labels[entry.theme],
+    source: [book.by, book.name, book.when].join(" · "),
+    reference: {author: book.by, work: book.name, date: book.when, originalLanguage: book.lang, url: entry.url}});
+}
+const booksByArchiveId = new Map(Object.values(library.books).flatMap(book =>
+  book.archive.map(id => [id, book])));
+const readingRoom = document.querySelector("#readingRoom");
 let userQuotes = JSON.parse(localStorage.getItem("userQuotes") || "[]");
 let publicVisitorQuotes = [];
 let quotes = [];
@@ -1228,47 +1241,19 @@ function mergePublicReactions(counts = {}, myReactions = {}) {
 
 rebuildQuotes();
 
-if (localStorage.getItem("reactionResetV4") !== "done") {
-  localStorage.removeItem("quoteFavorites");
-  localStorage.removeItem("quoteReactions");
-  localStorage.removeItem("quoteReactionCounts");
-  localStorage.setItem("reactionResetV4", "done");
-}
-
 let reactions = JSON.parse(localStorage.getItem("quoteReactions") || "{}");
 let reactionCounts = JSON.parse(localStorage.getItem("quoteReactionCounts") || "{}");
 let publicComments = JSON.parse(localStorage.getItem("quotePublicComments") || "{}");
 
-Object.values(reactions).forEach((reaction) => {
-  delete reaction.resonate;
-  delete reaction.save;
-});
-
 Object.entries(reactions).forEach(([index, reaction]) => {
   reactionCounts[index] = reactionCounts[index] || {};
-  delete reactionCounts[index].save;
   if (reaction.like && !reactionCounts[index].like) reactionCounts[index].like = 1;
 });
 
 const allCategory = "All";
 const artOfWarThemeId = "The Art of War";
 const daoDeJingThemeId = "Dao De Jing";
-const themeGroups = [
-  { id: artOfWarThemeId, label: "Sun Tzu’s Strategy" },
-  { id: "Wisdom", label: "Wisdom" },
-  { id: "Self", label: "Self" },
-  { id: "Growth", label: "Growth" },
-  { id: "Life", label: "Life" },
-  { id: "Relationships", label: "Relationships" },
-  { id: "Reading", label: "Reading" },
-  { id: "Others", label: "Others" },
-  { id: "Attention", label: "Attention" },
-  { id: "Uncertainty", label: "Uncertainty" },
-  { id: "Time", label: "Time" },
-  { id: "Nature", label: "Nature" },
-  { id: "Creativity", label: "Creativity" },
-  { id: daoDeJingThemeId, label: "Tao Te Ching" }
-];
+const themeGroups = Object.values(library.labels).map(label => ({id: label, label}));
 const groupIds = themeGroups.map((group) => group.id);
 const artOfWarSections = [
   {
@@ -1495,20 +1480,21 @@ function escapeHtml(value) {
     .replaceAll("'", "&#039;");
 }
 
-function groupForQuote(quote) {
-  return categoryGroups[quote.category] || (groupIds.includes(quote.category) ? quote.category : "Others");
+function groupForQuote(quote, id = quote.id) {
+  return assignedThemes.get(id) || resolveGroup(quote.category);
 }
 
-function categoryLabel(category) {
-  if (category === allCategory || category === "全部") return allCategory;
-  if (category === daoDeJingThemeId) return "Tao Te Ching";
-  return categoryGroups[category] || (groupIds.includes(category) ? category : "Others");
-}
-
+// Older bookmarks, reader submissions and immutable batches may use an earlier label.
+const legacyThemes = {
+  Wisdom: "J", Uncertainty: "J", Self: "S", Growth: "S", Life: "T",
+  Relationships: "R", Reading: "C", Creativity: "C", Attention: "N", Nature: "N",
+  Time: "T", Others: "S", "The Art of War": "P", "Dao De Jing": "N"
+};
 function resolveGroup(value) {
   if (value === allCategory || value === "全部") return allCategory;
   if (groupIds.includes(value)) return value;
-  return categoryGroups[value] || "Others";
+  const code = legacyThemes[categoryGroups[value] || value];
+  return library.labels[code] || library.labels.S;
 }
 
 function updateStats() {
@@ -1626,10 +1612,8 @@ function renderFilters() {
 function renderCategoryCards() {
   categoryGrid.innerHTML = themeGroups
     .map((group) => {
-      const slug = classicSlugForTheme(group.id);
-      const count = slug
-        ? classicCollections[slug].sections.reduce((total, section) => total + section.notes.length, 0)
-        : quotes.filter((quote) => groupForQuote(quote) === group.id).length;
+      const count = quotes.filter(quote => groupForQuote(quote) === group.id).length
+        + getClassicNoteEntries().filter(entry => groupForQuote(entry.note, entry.id) === group.id).length;
       return `
         <a class="theme-link" href="${themeHref(group)}" aria-label="${escapeHtml(group.label)} · ${count} notes">
           <strong>${escapeHtml(group.label)}</strong>
@@ -1856,17 +1840,18 @@ function chineseTranslation(quote, translationId, additionalTranslations = [], o
   if (!quote.zh) return "";
   const sourceLanguage = quote.reference?.originalLanguage || sourceAudit(quote)?.originalLanguage || "";
   const isOriginal = originalIsChinese || /chinese|中文|汉语|古汉语/i.test(sourceLanguage);
-  const showLabel = isOriginal ? "Show Chinese original" : "Show Chinese translation";
-  const hideLabel = isOriginal ? "Hide Chinese original" : "Hide Chinese translation";
-  const hasAdditionalTranslations = additionalTranslations.some(({ text }) => text);
-  const panelLabel = hasAdditionalTranslations ? "Chinese original and reading notes" : showLabel.replace("Show ", "");
+  const panelLabel = isOriginal ? "Chinese original" : "Chinese translation";
+  const edition = quote.book && quote.id?.startsWith("reading-")
+    ? (isOriginal ? "Classical Chinese original" : "Chinese translation by MiniGrowLab")
+    : "";
   return `
     <div class="translation-control">
-      <button class="translation-toggle" type="button" data-translation-toggle aria-expanded="false" aria-controls="${escapeHtml(translationId)}" data-show-label="${showLabel}" data-hide-label="${hideLabel}">
-        <span class="translation-toggle-label">${showLabel}</span>
+      <button class="translation-toggle" type="button" data-translation-toggle aria-label="Chinese" aria-expanded="false" aria-controls="${escapeHtml(translationId)}">
+        <span class="translation-toggle-label">Chinese</span>
         <span class="translation-toggle-mark" aria-hidden="true">+</span>
       </button>
       <div class="translation-panel" id="${escapeHtml(translationId)}" role="region" aria-label="${escapeHtml(panelLabel)}" hidden>
+        ${edition ? `<span class="translation-edition">${edition}</span>` : ""}
         <p class="quote-text quote-zh" lang="zh">${escapeHtml(quote.zh)}</p>
         ${additionalTranslations.filter(({ text }) => text).map(({ label, text }) => `
           <section class="translation-extra">
@@ -1883,15 +1868,18 @@ function setTranslationExpanded(button, expanded) {
   const panel = document.getElementById(button.getAttribute("aria-controls"));
   if (!panel) return;
   button.setAttribute("aria-expanded", String(expanded));
-  button.querySelector(".translation-toggle-label").textContent = expanded
-    ? button.dataset.hideLabel
-    : button.dataset.showLabel;
   button.querySelector(".translation-toggle-mark").textContent = expanded ? "−" : "+";
   button.closest(".translation-control").classList.toggle("is-open", expanded);
   panel.hidden = !expanded;
 }
 
 function sourceNotes(quote, fallbackSource = "", auditId = "") {
+  if (quote.book && library.books[quote.book] && quote.id?.startsWith("reading-")) {
+    const book = library.books[quote.book];
+    const title = `<a href="${escapeHtml(safeSourceUrl(quote.url))}" target="_blank" rel="noopener noreferrer">${escapeHtml(book.name)}</a>`;
+    const parts = [escapeHtml(book.by), title, escapeHtml(book.when), escapeHtml(quote.locator), escapeHtml(book.version)];
+    return `<p class="quote-credit quote-source">${quote.fragment ? "Excerpt" : "Source"} · ${parts.join(" · ")}</p>`;
+  }
   const audit = sourceAudit(quote, auditId);
   if (audit) {
     if (audit.status === "unverified") {
@@ -1921,6 +1909,7 @@ function quoteCard(quote, index) {
   return `
     <article class="quote-card" id="quote-${index}">
       ${quoteReadingBody(quote)}
+      ${quote.book && library.books[quote.book] ? `<a class="reading-link" href="#book/${encodeURIComponent(quote.book)}">Read in context ↗</a>` : ""}
       <div class="quote-tools">
         ${chineseTranslation(quote, `translation-quote-${index}`)}
         <div class="reader-actions" aria-label="Reader actions">
@@ -1945,7 +1934,10 @@ function getVisibleQuotes() {
     .filter(({ quote }) => {
       if (!keyword) return true;
       const audit = sourceAudit(quote);
-      return normalize(`${quote.zh || ""}${audit?.correctedEnglish || quote.en || ""}${categoryLabel(quote.category)}${quote.category}${audit ? `${audit.author} ${audit.work} ${audit.locator}` : englishDisplayLabel(quote.source)}`).includes(keyword);
+      const book = library.books[quote.book] || booksByArchiveId.get(quote.id);
+      return normalize([quote.zh, audit?.correctedEnglish || quote.en, groupForQuote(quote), quote.category,
+        audit?.author, audit?.work, audit?.locator, quote.source, quote.reference?.work, quote.reference?.author,
+        book?.cn, book?.name, quote.locator, quote.title].filter(Boolean).join(" ")).includes(keyword);
     });
 }
 
@@ -1966,6 +1958,12 @@ function classicNoteCard(entry) {
 }
 
 function renderQuotes() {
+  if (collectionMode === "reading") {
+    readingRoom.querySelectorAll("[data-reaction-id]").forEach(button => {
+      button.outerHTML = reactionButtonForId(button.dataset.reactionId, "like", "Like", likeIconPath);
+    });
+    return;
+  }
   if (classicCollections[collectionMode]) {
     renderClassicSections(collectionMode);
     return;
@@ -1989,8 +1987,9 @@ function renderQuotes() {
     emptyState.classList.toggle("is-visible", items.length === 0);
     return;
   }
-  const classicItems = activeCategory === allCategory && collectionMode === "category"
-    ? getClassicNoteEntries().filter(classicNoteMatches)
+  const classicItems = collectionMode === "category"
+    ? getClassicNoteEntries().filter(entry => (activeCategory === allCategory
+        || groupForQuote(entry.note, entry.id) === activeCategory) && classicNoteMatches(entry))
     : [];
   quoteGrid.innerHTML = visibleQuotes.map(({ quote, index }) => quoteCard(quote, index)).join("")
     + classicItems.map(classicNoteCard).join("");
@@ -2013,7 +2012,8 @@ function getClassicNote(slug, sectionIndex, noteIndex) {
   const section = classicCollections[slug]?.sections[Number(sectionIndex)];
   const note = section?.notes[Number(noteIndex)];
   if (!section || !note) return null;
-  return { section, note, sectionIndex: Number(sectionIndex), noteIndex: Number(noteIndex), slug };
+  return { section, note, sectionIndex: Number(sectionIndex), noteIndex: Number(noteIndex), slug,
+    id: classicNoteKey(slug, Number(sectionIndex), Number(noteIndex)) };
 }
 
 function classicNoteKey(slug, sectionIndex, noteIndex) {
@@ -2040,7 +2040,10 @@ function classicNoteMatches(entry) {
   const keyword = normalize(searchInput.value.trim());
   if (!keyword) return true;
   const { section, note, slug } = entry;
-  return normalize(`${note.zh} ${note.en} ${note.source || ""} ${note.reference?.author || ""} ${classicCollections[slug].label} ${section.title}`).includes(keyword);
+  const audit = sourceAudit(note, entry.id);
+  return normalize([note.zh, audit?.correctedEnglish || note.en, note.source, note.reference?.author,
+    audit?.author, audit?.work, audit?.locator, library.books[slug]?.cn, library.books[slug]?.name,
+    classicCollections[slug].label, section.title, groupForQuote(note, entry.id)].filter(Boolean).join(" ")).includes(keyword);
 }
 
 function classicChineseNotes(note) {
@@ -2077,7 +2080,7 @@ function classicSectionCard(section, sectionIndex, slug) {
   const label = classicCollections[slug].label;
   const notes = section.notes
     .map((note, noteIndex) => ({note, noteIndex}))
-    .filter(({note}) => classicNoteMatches({section, note, slug}))
+    .filter(({note, noteIndex}) => classicNoteMatches({section, note, slug, id: classicNoteKey(slug, sectionIndex, noteIndex)}))
     .map(({note, noteIndex}) => {
       const id = classicNoteKey(slug, sectionIndex, noteIndex);
       return `
@@ -2146,7 +2149,8 @@ function renderClassicDetail(slug, sectionIndex, noteIndex, detailType) {
   emptyState.classList.remove("is-visible");
 }
 
-quoteGrid.addEventListener("click", async (event) => {
+async function handleReadingClick(event) {
+  const host = event.currentTarget;
   const translationButton = event.target.closest("[data-translation-toggle]");
   if (translationButton) {
     const isOpen = translationButton.getAttribute("aria-expanded") === "true";
@@ -2165,13 +2169,14 @@ quoteGrid.addEventListener("click", async (event) => {
 
   const button = event.target.closest("[data-reaction]");
   if (!button) return;
+  button.disabled = true;
   const key = button.dataset.reaction;
   const index = button.dataset.index;
   const id = button.dataset.reactionId || quoteKey(index);
   const nextValue = !reactions[id]?.[key];
-  const openTranslations = new Set([...quoteGrid.querySelectorAll(".translation-toggle[aria-expanded='true']")]
+  const openTranslations = new Set([...host.querySelectorAll(".translation-toggle[aria-expanded='true']")]
     .map((translation) => translation.getAttribute("aria-controls")));
-  const openClassicNotes = new Set([...quoteGrid.querySelectorAll(".classic-passage[open]")]
+  const openClassicNotes = new Set([...host.querySelectorAll(".classic-passage[open]")]
     .map((passage) => passage.dataset.classicNote));
   try {
     await togglePublicLikeById(id, nextValue);
@@ -2187,16 +2192,23 @@ quoteGrid.addEventListener("click", async (event) => {
   }
   saveFavorites();
   updateStats();
+  if (!button.isConnected) return;
+  if (host === readingRoom) {
+    button.outerHTML = reactionButtonForId(id, "like", "Like", likeIconPath);
+    return;
+  }
   route();
-  quoteGrid.querySelectorAll("[data-translation-toggle]").forEach((translation) => {
+  host.querySelectorAll("[data-translation-toggle]").forEach((translation) => {
     if (openTranslations.has(translation.getAttribute("aria-controls"))) {
       setTranslationExpanded(translation, true);
     }
   });
-  quoteGrid.querySelectorAll(".classic-passage").forEach((passage) => {
+  host.querySelectorAll(".classic-passage").forEach((passage) => {
     if (openClassicNotes.has(passage.dataset.classicNote)) passage.open = true;
   });
-});
+}
+quoteGrid.addEventListener("click", handleReadingClick);
+readingRoom.addEventListener("click", handleReadingClick);
 
 function closeProofreadDialog() {
   proofreadModal.hidden = true;
@@ -2426,19 +2438,16 @@ function showHome() {
 }
 
 function showCategory(category) {
+  const oldBook = classicSlugForTheme(category);
+  if (oldBook) return showClassicCollection(oldBook);
   activeCategory = resolveGroup(category);
   if (activeCategory !== allCategory) searchInput.value = "";
-  const classicSlug = classicSlugForTheme(activeCategory);
-  if (classicSlug) {
-    showClassicCollection(classicSlug);
-    return;
-  }
   collectionMode = "category";
   categoryHome.hidden = true;
   collection.hidden = false;
-  collectionTitle.textContent = activeCategory === allCategory ? "Search Results" : `${categoryLabel(activeCategory)} Notes`;
+  collectionTitle.textContent = activeCategory === allCategory ? (searchInput.value.trim() ? "Search results" : "All reflections") : activeCategory;
   document.title = `${collectionTitle.textContent} | Notes Garden`;
-  collectionNote.textContent = "Read the note in English. Select Show Chinese to reveal its Chinese translation.";
+  collectionNote.textContent = "Select Chinese to read the original or translation.";
   updateStats();
   filters.hidden = false;
   renderFilters();
@@ -2493,6 +2502,28 @@ function showClassicDetail(slug, sectionIndex, noteIndex, detailType) {
 
 function route() {
   const hash = window.location.hash;
+  const section = hash.split("/")[0];
+  const bookKey = hash.split("/")[1];
+  const book = section === "#book" && Object.hasOwn(library.books, bookKey) ? library.books[bookKey] : null;
+  const current = book ? (book.shelf === "society" ? "#society" : "#wisdom")
+    : section === "#category" ? "#themes" : section;
+  document.querySelectorAll(".reading-nav a").forEach(link => {
+    if (link.hash.split("/")[0] === current) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+  const reader = ["#wisdom", "#society", "#pairs"].includes(section) || Boolean(book);
+  readingRoom.hidden = !reader;
+  contributeForm.closest("section").hidden = reader;
+  if (reader) {
+    categoryHome.hidden = true;
+    collection.hidden = true;
+    collectionMode = "reading";
+    searchInput.value = "";
+    renderReadingRoom(section.slice(1), hash.split("/")[1]);
+    return;
+  }
+  readingRoom.replaceChildren();
+  if (section !== "#category") searchInput.value = "";
   if (hash === "#collection/most-popular") {
     showSpecialCollection("popular");
     return;
@@ -2517,9 +2548,7 @@ function route() {
     return;
   }
   showHome();
-  if (hash === "#top") {
-    document.querySelector("#top").scrollIntoView({ behavior: "smooth", block: "start" });
-  }
+  if (hash === "#themes" || hash === "#share-note") document.querySelector(hash).scrollIntoView({block: "start"});
 }
 
 function focusQuoteFromHash() {
@@ -2534,12 +2563,14 @@ function focusQuoteFromHash() {
 document.querySelector("#searchForm").addEventListener("submit", (event) => {
   event.preventDefault();
   window.location.hash = `#category/${allCategory}`;
-  showCategory(allCategory);
 });
 themeBtn.addEventListener("click", () => {
   document.body.dataset.theme = document.body.dataset.theme === "evening" ? "" : "evening";
 });
-window.addEventListener("hashchange", route);
+window.addEventListener("hashchange", () => {
+  route();
+  if (!/^#(themes|share-note)$|quote-\d+/.test(location.hash)) window.scrollTo({top: 0, behavior: "instant"});
+});
 
 updateStats();
 renderContributionThemes();

@@ -23,7 +23,7 @@ def sample_batch(day="2026-10-24", prefix=""):
             "id": f"daily-{day}-{number:02d}",
             "zh": f"{prefix}独立测试样例{letter}。",
             "en": original,
-            "category": "Life",
+            "category": "Time & Loss",
             "source": f"Test author {letter} · Fixture work",
             "reference": {
                 "author": f"Test author {letter}", "work": "Fixture work", "date": "1900",
@@ -60,6 +60,40 @@ class DailyQuoteTests(unittest.TestCase):
         saved = json.loads((self.root / "data/quote-batches/2026-10-24.json").read_text())
         self.assertEqual(len(saved["notes"]), 10)
         self.assertTrue(all("nl" not in note for note in saved["notes"]))
+
+    def test_new_batches_only_accept_one_current_topic_and_keep_the_topic_on_rebuild(self):
+        batch = sample_batch("2026-12-20")
+        for label in ("Life", "Others", "Wisdom", "Ancient Wisdom", "", ["Relationships"]):
+            batch["notes"][3]["category"] = label
+            with self.subTest(label=label), self.assertRaisesRegex(importer.ValidationError, "choose one topic"):
+                importer.process(self.root, self.candidate_file(batch))
+            self.assertFalse((self.root / "daily-quotes.js").exists())
+        labels = sorted(importer.READING_THEMES)
+        for index, note in enumerate(batch["notes"]):
+            note["category"] = labels[index % len(labels)]
+        importer.process(self.root, self.candidate_file(batch))
+        expected = importer.validate_batch(batch)
+        self.assertEqual(importer.read_batches(self.root), [expected])
+        self.assertEqual([q["category"] for q in expected["notes"]], [q["category"] for q in batch["notes"]])
+        self.assertEqual((self.root / "daily-quotes.js").read_text(), importer.daily_script([expected]))
+        self.assertEqual(importer.process(self.root, rebuild=True)["status"], "unchanged")
+
+    def test_legacy_replay_preserves_history_but_cannot_seed_a_new_batch(self):
+        batch = sample_batch("2026-12-19")
+        batch["notes"][0]["category"] = "Life"
+        path = self.candidate_file(batch)
+        with self.assertRaisesRegex(importer.ValidationError, "choose one topic"):
+            importer.process(self.root, path)
+        archive = self.root / "data/quote-batches/2026-12-19.json"
+        archive.parent.mkdir(parents=True, exist_ok=True)
+        archive.write_bytes(path.read_bytes())
+        importer.process(self.root, rebuild=True)
+        self.assertEqual(importer.process(self.root, path)["status"], "unchanged")
+        self.assertEqual(archive.read_bytes(), path.read_bytes())
+        later = sample_batch("2026-12-20")
+        later["notes"][0]["category"] = "Life"
+        with self.assertRaisesRegex(importer.ValidationError, "choose one topic"):
+            importer.validate_batch(later, archived=True)
 
     def test_nine_notes_cannot_create_any_batch_or_script(self):
         batch = sample_batch()

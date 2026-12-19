@@ -19,7 +19,15 @@ from urllib.parse import urlsplit
 
 TIMEZONE = "Europe/Amsterdam"
 COUNT = 10
-CATEGORIES = {
+# The daily agent and its draft helper may only assign the eight public themes.
+READING_THEMES = {
+    "Logic & Judgment", "Strategy & Power", "Self & Growth", "Relationships",
+    "Time & Loss", "Attention & Nature", "Reading & Creativity", "Freedom & Justice",
+}
+CATEGORIES = READING_THEMES
+# Older labels are allowed when reading or replaying existing immutable history.
+LAST_LEGACY_BATCH = "2026-12-19"
+ARCHIVED_CATEGORIES = READING_THEMES | {
     "Wisdom", "Self", "Growth", "Life", "Relationships", "Reading", "Others",
     "Attention", "Uncertainty", "Time", "Nature", "Creativity",
 }
@@ -59,7 +67,7 @@ def source_url(value: object, label: str) -> str:
     return value
 
 
-def validate_batch(raw: object, label: str = "batch") -> dict:
+def validate_batch(raw: object, label: str = "batch", *, archived: bool = False) -> dict:
     require(isinstance(raw, dict), f"{label}: JSON object required")
     require(set(raw) == BATCH_FIELDS, f"{label}: expected fields {sorted(BATCH_FIELDS)}")
     require(type(raw["schema_version"]) is int and raw["schema_version"] == 1,
@@ -76,6 +84,7 @@ def validate_batch(raw: object, label: str = "batch") -> dict:
     notes = raw["notes"]
     require(isinstance(notes, list) and len(notes) == COUNT,
             f"{label}: a complete batch must contain exactly {COUNT} notes")
+    categories = ARCHIVED_CATEGORIES if archived and batch_date <= LAST_LEGACY_BATCH else READING_THEMES
     clean_notes = []
     for index, note in enumerate(notes, 1):
         note_label = f"{label}.notes[{index}]"
@@ -83,7 +92,8 @@ def validate_batch(raw: object, label: str = "batch") -> dict:
                 f"{note_label}: expected fields {sorted(NOTE_FIELDS)}; new notes are Chinese and English only")
         expected_id = f"daily-{batch_date}-{index:02d}"
         require(note["id"] == expected_id, f"{note_label}: id must be {expected_id}")
-        require(note["category"] in CATEGORIES, f"{note_label}: use an existing ordinary theme")
+        require(isinstance(note["category"], str) and note["category"] in categories,
+                f"{note_label}: choose one topic from {', '.join(sorted(categories))}")
         reference = note["reference"]
         require(isinstance(reference, dict), f"{note_label}.reference: object required")
         require(set(reference) <= set(REFERENCE_FIELDS) | {"additionalSources"}
@@ -184,6 +194,29 @@ def legacy_notes(root: Path) -> list[dict]:
     return [{**note, "id": f"base-{index}"} for index, note in enumerate(base)] + sourced
 
 
+def reading_notes(root: Path) -> list[dict]:
+    """Include the book excerpts in duplicate checks without altering daily output."""
+    path = root / "library-data.js"
+    if not path.exists():
+        require(not (root / "reading.js").exists(), "Missing reading library")
+        return []
+    raw = path.read_text(encoding="utf-8").strip()
+    prefix = "window.MGL_LIBRARY = "
+    require(raw.startswith(prefix) and raw.endswith(";"), "Invalid reading library")
+    data = json.loads(raw[len(prefix):-1])
+    require(set(data["labels"].values()) == READING_THEMES, "Reading themes are out of sync")
+    notes = []
+    for entry in data["entries"]:
+        book = data["books"][entry["book"]]
+        notes.append({
+            "id": entry["id"], "zh": entry["zh"], "en": entry["en"],
+            "source": f'{book["by"]} · {book["name"]} · {book["when"]}',
+            "reference": {"author": book["by"], "work": book["name"], "date": book["when"],
+                          "locator": entry["locator"], "url": entry["url"], "edition": book["version"]},
+        })
+    return notes
+
+
 def normalize_quote(value: str) -> str:
     return "".join(char for char in unicodedata.normalize("NFKC", value).casefold()
                    if unicodedata.category(char)[0] in {"L", "N"})
@@ -222,7 +255,7 @@ def validate_unique(legacy: list[dict], batches: list[dict]) -> None:
 def read_batches(root: Path) -> list[dict]:
     batches = []
     for path in sorted((root / "data" / "quote-batches").glob("*.json")):
-        batch = validate_batch(read_json(path), str(path))
+        batch = validate_batch(read_json(path), str(path), archived=True)
         require(path.name == batch["date"] + ".json", f"{path}: filename must match the batch date")
         batches.append(batch)
     return batches
@@ -278,13 +311,15 @@ def import_lock(root: Path):
 
 def catalog(root: Path) -> dict:
     legacy = legacy_notes(root)
+    readings = reading_notes(root)
     batches = read_batches(root)
-    validate_unique(legacy, batches)
-    all_notes = legacy + [note for batch in batches for note in batch["notes"]]
+    validate_unique(legacy + readings, batches)
+    all_notes = legacy + [note for batch in batches for note in batch["notes"]] + readings
     return {
         "timezone": TIMEZONE,
         "completed_dates": [batch["date"] for batch in batches],
         "legacy_count": len(legacy),
+        "reading_count": len(readings),
         "daily_count": sum(len(batch["notes"]) for batch in batches),
         "notes": [{"id": note["id"], "zh": note.get("zh", ""), "en": note.get("en", ""),
                    "source": note.get("source", ""), "reference": note.get("reference", {})}
@@ -294,11 +329,15 @@ def catalog(root: Path) -> dict:
 
 def process(root: Path, input_path: Path | None = None, *, check: bool = False,
             rebuild: bool = False) -> dict:
-    legacy = legacy_notes(root)
+    legacy = legacy_notes(root) + reading_notes(root)
     batches = read_batches(root)
     validate_unique(legacy, batches)
-    candidate = validate_batch(read_json(input_path), str(input_path)) if input_path else None
-    existing = next((batch for batch in batches if candidate and batch["date"] == candidate["date"]), None)
+    candidate = existing = None
+    if input_path:
+        raw = read_json(input_path)
+        if isinstance(raw, dict):
+            existing = next((batch for batch in batches if batch["date"] == raw.get("date")), None)
+        candidate = validate_batch(raw, str(input_path), archived=existing is not None)
     if existing:
         require(existing == candidate,
                 f"{candidate['date']}: completed batch is immutable; do not replace it or add another 10")

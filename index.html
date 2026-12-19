@@ -4,10 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>MiniGrowLab - Notes Garden</title>
-    <meta name="description" content="A personal notes garden for ideas from books, conversations, and everyday life — arranged by theme." />
+    <meta name="description" content="Explore eight themes, ancient wisdom and paired readings in economics, society and philosophy." />
     <meta name="theme-color" content="#f4f2ea" />
     <link rel="icon" href="assets/minigrowlab-logo.png" />
     <link rel="stylesheet" href="styles.css?v=20261102-translation-button" />
+    <link rel="stylesheet" href="reading.css?v=1" />
     <script
       defer
       src="https://static.cloudflareinsights.com/beacon.min.js"
@@ -22,10 +23,15 @@
             <span class="brand-mark"><img src="assets/minigrowlab-logo.png" alt="" /></span>
             <span>MiniGrowLab</span>
           </a>
+          <div class="reading-nav">
+            <a href="#themes">Themes</a>
+            <a href="#wisdom">Ancient Wisdom</a>
+            <a href="#society">Economy &amp; Society</a>
+            <a href="#pairs/price">East &amp; West</a>
+          </div>
           <div class="nav-actions">
-            <a class="nav-link" href="#themes">Themes</a>
             <a class="nav-link" href="#share-note">Contribute</a>
-            <button class="private-entry" id="privateLabsEntry" type="button" aria-haspopup="dialog">
+            <button class="private-entry" id="privateLabsEntry" aria-label="Private labs" type="button" aria-haspopup="dialog">
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg>
               <span>Private labs</span>
             </button>
@@ -38,64 +44,36 @@
 
       <main>
         <section class="category-home" id="categories">
-          <section class="home-landing" id="top" aria-label="MiniGrowLab landing">
-            <div class="home-landing-copy">
-              <p class="eyebrow">A PERSONAL NOTES GARDEN</p>
-              <h1>Ideas, kept<br />in good light.</h1>
-              <p class="landing-intro">A quiet collection of thoughts from books, conversations, and ordinary days — gathered here to be revisited and grown.</p>
-              <div class="home-landing-actions">
-                <a class="primary-link" href="#themes">Explore the themes</a>
-                <span class="collection-count"><b id="totalCount">0</b> notes · <b id="categoryCount">0</b> themes</span>
-              </div>
+          <section class="garden-heading" id="top">
+            <div>
+              <p class="room-kicker">A personal notes garden</p>
+              <h1>Ideas, kept in good light.</h1>
+            </div>
+            <div class="garden-numbers">
+              <span><b id="totalCount">0</b> notes · <b id="categoryCount">0</b> themes</span>
               <p class="daily-quotes-status" id="dailyQuotesStatus" hidden></p>
             </div>
-            <aside class="home-note-card" aria-label="Featured thought">
-              <span class="note-index">NOTE / 01</span>
-              <p>“Reading is a refuge you can carry with you.”</p>
-              <small>On reading</small>
-            </aside>
           </section>
-
-          <section class="mapkai-film" aria-labelledby="mapkai-film-title">
-            <div class="mapkai-film-copy">
-              <p class="eyebrow">FEATURED FILM</p>
-              <h2 id="mapkai-film-title">Leave a Little<br />Room</h2>
-              <p class="mapkai-film-description">For a voice beside your own.</p>
-            </div>
-            <figure class="mapkai-film-player">
-              <video controls preload="metadata" playsinline aria-label="Leave a Little Room">
-                <source src="assets/mapkai-x-minigrowlab.mp4" type="video/mp4" />
-                <p class="mapkai-film-fallback">Your browser cannot play this video. <a href="assets/mapkai-x-minigrowlab.mp4">Open the video file</a>.</p>
-              </video>
-            </figure>
-          </section>
-
-          <section class="stats-band" aria-label="Curated paths">
-            <button type="button" data-stat-link="art-of-war">
-              <span class="path-number">01</span>
-              <strong>Sun Tzu’s Strategy</strong>
-              <span>A focused reading of judgment, resources, and decisions.</span>
-            </button>
-            <button type="button" data-stat-link="dao-de-jing">
-              <span class="path-number">02</span>
-              <strong lang="en">Tao Te Ching</strong>
-              <span>Readings on nature, balance, and the art of not forcing.</span>
-            </button>
-            <button type="button" data-stat-link="all">
-              <span class="path-number">03</span>
-              <strong>All reflections</strong>
-              <span>Wander through the complete personal collection.</span>
-            </button>
-            <button type="button" data-stat-link="popular">
-              <span class="path-number">04</span>
-              <strong>Reader favorites</strong>
-              <span><b id="favoriteCount">0</b> appreciations across the garden.</span>
-            </button>
-            <button type="button" data-stat-link="reader-added">
-              <span class="path-number">05</span>
-              <strong>Visitor notes</strong>
-              <span><b id="readerAddedCount">0</b> thoughts shared by readers.</span>
-            </button>
+          <section class="reading-paths" aria-label="Reading collections">
+            <a class="lead-pair" href="#pairs/price">
+              <p class="room-kicker">East &amp; West &nbsp; / &nbsp; Reading pairs</p>
+              <h2>What does a price tag leave out?</h2>
+              <p>Mozi &amp; Karl Marx</p>
+              <span>Read side by side &nbsp; ↗</span>
+              <div id="coverStudy" aria-hidden="true"></div>
+            </a>
+            <a class="shelf-path" href="#wisdom">
+              <span class="room-kicker">The classics &nbsp; / &nbsp; 01</span>
+              <h2>Ancient Wisdom <span>↗</span></h2>
+              <p>Zhuangzi, Han Feizi, Mozi and more</p>
+              <svg class="art" viewBox="0 0 240 96" fill="none" aria-hidden="true"><circle cx="170" cy="33" r="22" fill="#e9b083"/><g stroke="#728877" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 56Q27 48 43 33T71 29Q88 41 93 39T116 45L122 49M77 36Q96 17 111 14Q118 13 143 37L173 51M123 49Q131 40 140 39Q151 39 158 45L174 50M178 49Q197 32 209 39L232 50M13 68h65m94-10h63M144 76h73m-108 4h31m-88 2h30m-55-8h36m99 13h20m-89 2h20" /><path d="M23 56q25-11 35-20M39 54l30-17m-11 19 18-11m7 4 16-18 17-9m-19 27 17-18m2 12 3-4m-46 19h35m-44 4h24" opacity=".47"/></g><path d="M91 59Q124 69 162 56L151 68Q134 73 103 69Z" fill="#285342"/><g stroke="#285342" stroke-linecap="round"><path d="M130 61V29L109 60Z" fill="#f3f0e0"/><path d="M133 36l13 22h-13ZM100 74h59"/></g></svg>
+            </a>
+            <a class="shelf-path" href="#society">
+              <span class="room-kicker">The classics &nbsp; / &nbsp; 02</span>
+              <h2>Economy &amp; Society <span>↗</span></h2>
+              <p>Marx, Smith, Durkheim and more</p>
+              <div id="townStudy" aria-hidden="true"></div>
+            </a>
           </section>
 
           <section class="theme-directory" id="themes" aria-label="Browse by theme">
@@ -112,8 +90,39 @@
             </div>
             <div class="category-grid" id="categoryGrid"></div>
           </section>
+
+          <section class="stats-band" aria-label="Curated paths">
+            <button type="button" data-stat-link="all">
+              <strong>All reflections</strong>
+              <span>Wander through the complete personal collection.</span>
+            </button>
+            <button type="button" data-stat-link="popular">
+              <strong>Reader favorites</strong>
+              <span><b id="favoriteCount">0</b> appreciations across the garden.</span>
+            </button>
+            <button type="button" data-stat-link="reader-added">
+              <strong>Visitor notes</strong>
+              <span><b id="readerAddedCount">0</b> thoughts shared by readers.</span>
+            </button>
+          </section>
+
+          <section class="mapkai-film" aria-labelledby="mapkai-film-title">
+            <div class="mapkai-film-copy">
+              <p class="eyebrow">FEATURED FILM</p>
+              <h2 id="mapkai-film-title">Leave a Little<br />Room</h2>
+              <p class="mapkai-film-description">For a voice beside your own.</p>
+            </div>
+            <figure class="mapkai-film-player">
+              <video controls preload="metadata" playsinline aria-label="Leave a Little Room">
+                <source src="assets/mapkai-x-minigrowlab.mp4" type="video/mp4" />
+                <p class="mapkai-film-fallback">Your browser cannot play this video. <a href="assets/mapkai-x-minigrowlab.mp4">Open the video file</a>.</p>
+              </video>
+            </figure>
+          </section>
+
         </section>
 
+        <section id="readingRoom" aria-labelledby="roomTitle" hidden></section>
         <section class="collection" id="collection" hidden>
           <div class="section-heading">
             <div>
@@ -125,7 +134,7 @@
               <p id="resultCount"></p>
             </div>
           </div>
-          <p class="source-note" id="collectionNote">Read in English. Select Chinese for Chinese.</p>
+          <p class="source-note" id="collectionNote">Select Chinese to read the original or translation.</p>
           <div class="filters" id="filters" aria-label="Theme navigation"></div>
           <div class="quote-grid" id="quoteGrid"></div>
           <p class="empty-state" id="emptyState">No matching notes found. Try another keyword.</p>
@@ -248,6 +257,8 @@
     <script src="daodejing.js?v=20261004-classic-collections"></script>
     <script src="daily-quotes.js"></script>
     <script src="source-audit.js?v=20261024"></script>
-    <script src="script.js?v=20261102-translation-button"></script>
+    <script src="library-data.js?v=1"></script>
+    <script src="reading.js?v=1"></script>
+    <script src="script.js?v=20261219-reading"></script>
   </body>
 </html>

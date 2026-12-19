@@ -54,8 +54,10 @@ for (const quote of existing) {
   const line = sourceNotes(quote);
   if (line.includes("undefined") || line.includes("<details") || /[\\u3400-\\u9fff]/.test(line.replace(/href="[^"]*"/g,""))) throw Error("Source rendering leaked untranslated labels or invalid content");
 }
-const chinese = chineseTranslation(baseQuotes[0]);
-if (!chinese.includes('aria-label="Chinese"') || /<details[^>]* open/.test(chinese)) throw Error("Chinese disclosure changed");
+const chinese = chineseTranslation(baseQuotes[0], "translation-quote-0");
+if (!chinese.includes('class="translation-toggle-label">Chinese</span>') ||
+    !chinese.includes('aria-expanded="false" aria-controls="translation-quote-0"') ||
+    !/id="translation-quote-0"[^>]+hidden>/.test(chinese)) throw Error("Chinese disclosure changed");
 if (before !== JSON.stringify(baseQuotes)) throw Error("Rendering mutated archived records");
 `, context);
 '''
