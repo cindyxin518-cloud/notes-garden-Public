@@ -37,6 +37,12 @@ REFERENCE_FIELDS = (
     "chineseStatus", "englishStatus", "originalText", "context", "question", "verification",
 )
 BATCH_FIELDS = {"schema_version", "date", "timezone", "expected_count", "notes"}
+PAIR_FIELDS = {"id", "name", "nameZh", "title", "zh", "comparison", "comparisonZh",
+               "metaphor", "metaphorZh", "modern", "modernZh", "ask", "askzh", "east", "west"}
+PASSAGE_FIELDS = {"author", "authorZh", "work", "workZh", "date", "dateZh", "locator",
+                  "locatorZh", "originalLanguage", "version", "versionZh", "url",
+                  "en", "zh", "context", "zhContext", "verification"}
+HAN = re.compile(r"[\u3400-\u9fff\uf900-\ufaff\U00020000-\U000323af]")
 ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -67,9 +73,41 @@ def source_url(value: object, label: str) -> str:
     return value
 
 
+def validate_pair(raw: object, day: str) -> dict:
+    """A dated comparison has two separately sourced passages and two complete readings."""
+    label = f"pair-{day}"
+    require(isinstance(raw, dict) and set(raw) == PAIR_FIELDS, f"{label}: one complete pair required")
+    require(raw["id"] == label, f"{label}: wrong pair ID")
+
+    def field(key, value, path):
+        if key == "url":
+            return source_url(value, path)
+        text = text_field(value, path)
+        if key in {"id", "verification"}:
+            return text
+        if key in {"zh", "askzh", "zhContext"} or key.endswith("Zh"):
+            require(HAN.search(text) or (key in {"dateZh", "locatorZh"} and text[0].isdigit()),
+                    f"{path}: Chinese text required")
+        else:
+            require(not HAN.search(text) and (key in {"date", "locator"} or re.search("[A-Za-z]", text)),
+                    f"{path}: English text required")
+        return text
+
+    pair = {k: field(k, v, f"{label}.{k}") for k, v in raw.items() if k not in ("east", "west")}
+    for side in ("east", "west"):
+        passage = raw[side]
+        require(isinstance(passage, dict) and set(passage) == PASSAGE_FIELDS,
+                f"{label}.{side}: incomplete source or unexpected fields")
+        pair[side] = {k: field(k, v, f"{label}.{side}.{k}") for k, v in passage.items()}
+    for key in ("author", "work", "url", "en", "zh"):
+        require(normalize_quote(pair["east"][key]) != normalize_quote(pair["west"][key]),
+                f"{label}: the two readings need distinct {key} values")
+    return pair
+
+
 def validate_batch(raw: object, label: str = "batch", *, archived: bool = False) -> dict:
     require(isinstance(raw, dict), f"{label}: JSON object required")
-    require(set(raw) == BATCH_FIELDS, f"{label}: expected fields {sorted(BATCH_FIELDS)}")
+    require(set(raw) in (BATCH_FIELDS, BATCH_FIELDS | {"pair"}), f"{label}: invalid batch fields")
     require(type(raw["schema_version"]) is int and raw["schema_version"] == 1,
             f"{label}: schema_version must be 1")
     require(isinstance(raw["date"], str), f"{label}: date must be YYYY-MM-DD")
@@ -78,6 +116,8 @@ def validate_batch(raw: object, label: str = "batch", *, archived: bool = False)
     except ValueError as exc:
         raise ValidationError(f"{label}: invalid date") from exc
     require(batch_date == raw["date"], f"{label}: date must be YYYY-MM-DD")
+    require(("pair" in raw) == (batch_date > LAST_LEGACY_BATCH),
+            f"{label}: one dated East & West pair required after {LAST_LEGACY_BATCH} only")
     require(raw["timezone"] == TIMEZONE, f"{label}: timezone must be {TIMEZONE}")
     require(type(raw["expected_count"]) is int and raw["expected_count"] == COUNT,
             f"{label}: expected_count must be {COUNT}")
@@ -124,8 +164,11 @@ def validate_batch(raw: object, label: str = "batch", *, archived: bool = False)
             "source": text_field(note["source"], f"{note_label}.source", 1000),
             "reference": clean_reference,
         })
-    return {"schema_version": 1, "date": batch_date, "timezone": TIMEZONE,
-            "expected_count": COUNT, "notes": clean_notes}
+    result = {"schema_version": 1, "date": batch_date, "timezone": TIMEZONE,
+              "expected_count": COUNT, "notes": clean_notes}
+    if "pair" in raw:
+        result["pair"] = validate_pair(raw["pair"], batch_date)
+    return result
 
 
 def read_json(path: Path) -> object:
@@ -191,7 +234,26 @@ def legacy_notes(root: Path) -> list[dict]:
     base = javascript_array(source, "baseQuotes")
     sourced = javascript_array(source, "sourcedNotes")
     require(all(isinstance(note, dict) for note in base + sourced), "Unexpected legacy note format")
-    return [{**note, "id": f"base-{index}"} for index, note in enumerate(base)] + sourced
+    notes = [{**note, "id": f"base-{index}"} for index, note in enumerate(base)] + sourced
+    for i, section in enumerate(javascript_array(source, "artOfWarSections")):
+        for j, note in enumerate(section["notes"]):
+            notes.append({"id": f"art-{i}-{j}", "en": note["en"], "zh": note["zh"], "source": "The Art of War"})
+    dao = root / "daodejing.js"
+    if dao.is_file():
+        for section in javascript_array(dao.read_text(encoding="utf-8"), "daoDeJingSections"):
+            for note in section["notes"]:
+                notes.append({"id": f"dao-chapter-{note['chapter']}", "en": note["en"], "zh": note["zh"],
+                              "source": "Tao Te Ching"})
+    else:
+        require(not (root / "reading-pairs.js").exists(), "Missing Tao Te Ching collection")
+    audit = root / "data" / "source-audit.json"
+    if audit.is_file():
+        records = read_json(audit)["records"]
+        for note in notes:
+            corrected = records.get(note["id"], {}).get("correctedEnglish")
+            if corrected:
+                note["correctedEnglish"] = corrected
+    return notes
 
 
 def reading_notes(root: Path) -> list[dict]:
@@ -217,13 +279,36 @@ def reading_notes(root: Path) -> list[dict]:
     return notes
 
 
+def pair_texts(pair: dict) -> list[dict]:
+    # Check titles and excerpts against history without counting them as regular quotes.
+    return [{"id": pair["id"], "en": pair["title"], "zh": pair["zh"]}] + [
+        {"id": pair["id"] + "-" + side, "en": pair[side]["en"], "zh": pair[side]["zh"],
+         "source": pair[side]["author"] + " · " + pair[side]["work"]} for side in ("east", "west")]
+
+
+def comparison_baseline(root: Path) -> list[dict]:
+    path = root / "pair-guide.js"
+    if not path.is_file():
+        require(not (root / "reading-pairs.js").exists(), "Missing comparison guide")
+        return []
+    raw = path.read_text(encoding="utf-8").strip()
+    prefix = "window.MGL_PAIR_GUIDE = "
+    require(raw.startswith(prefix) and raw.endswith(";"), "Invalid comparison guide")
+    launch = validate_pair(json.loads(raw[len(prefix):-1])["launch"], LAST_LEGACY_BATCH)
+    data = (root / "library-data.js").read_text(encoding="utf-8").strip()
+    original = json.loads(data[len("window.MGL_LIBRARY = "):-1])["pairs"]
+    # The original sides already exist in legacy_notes and reading_notes.
+    return [{"id": "pair-" + p["slug"], "en": p["title"], "zh": p["zh"]}
+            for p in original] + pair_texts(launch)
+
+
 def normalize_quote(value: str) -> str:
     return "".join(char for char in unicodedata.normalize("NFKC", value).casefold()
                    if unicodedata.category(char)[0] in {"L", "N"})
 
 
 def quote_texts(note: dict) -> set[str]:
-    values = [note.get("zh", ""), note.get("en", ""),
+    values = [note.get("zh", ""), note.get("en", ""), note.get("correctedEnglish", ""),
               note.get("reference", {}).get("originalText", "")]
     return {normalize_quote(value) for value in values if isinstance(value, str) and value.strip()}
 
@@ -236,7 +321,7 @@ def validate_unique(legacy: list[dict], batches: list[dict]) -> None:
         for value in quote_texts(note):
             fingerprints.setdefault(value, note["id"])
     for batch in sorted(batches, key=lambda item: item["date"]):
-        for note in batch["notes"]:
+        for note in batch["notes"] + (pair_texts(batch["pair"]) if "pair" in batch else []):
             require(note["id"] not in ids, f"Duplicate note ID: {note['id']}")
             texts = quote_texts(note)
             for value in texts:
@@ -273,6 +358,9 @@ def daily_script(batches: list[dict]) -> str:
         "batches": [{"date": batch["date"], "count": len(batch["notes"])} for batch in ordered],
         "notes": notes,
     }
+    pairs = [batch["pair"] for batch in ordered if "pair" in batch]
+    if pairs:
+        payload["pairs"] = pairs
     encoded = json.dumps(payload, ensure_ascii=False, indent=2)
     encoded = encoded.replace("<", "\\u003c").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
     return ("// Generated by tools/import_daily_quotes.py; edit complete data/quote-batches files instead.\n"
@@ -313,7 +401,8 @@ def catalog(root: Path) -> dict:
     legacy = legacy_notes(root)
     readings = reading_notes(root)
     batches = read_batches(root)
-    validate_unique(legacy + readings, batches)
+    comparisons = comparison_baseline(root)
+    validate_unique(legacy + readings + comparisons, batches)
     all_notes = legacy + [note for batch in batches for note in batch["notes"]] + readings
     return {
         "timezone": TIMEZONE,
@@ -321,7 +410,9 @@ def catalog(root: Path) -> dict:
         "legacy_count": len(legacy),
         "reading_count": len(readings),
         "daily_count": sum(len(batch["notes"]) for batch in batches),
+        "comparison_texts": comparisons + [item for b in batches if "pair" in b for item in pair_texts(b["pair"])],
         "notes": [{"id": note["id"], "zh": note.get("zh", ""), "en": note.get("en", ""),
+                   **({"correctedEnglish": note["correctedEnglish"]} if "correctedEnglish" in note else {}),
                    "source": note.get("source", ""), "reference": note.get("reference", {})}
                   for note in all_notes],
     }
@@ -329,7 +420,7 @@ def catalog(root: Path) -> dict:
 
 def process(root: Path, input_path: Path | None = None, *, check: bool = False,
             rebuild: bool = False) -> dict:
-    legacy = legacy_notes(root) + reading_notes(root)
+    legacy = legacy_notes(root) + reading_notes(root) + comparison_baseline(root)
     batches = read_batches(root)
     validate_unique(legacy, batches)
     candidate = existing = None

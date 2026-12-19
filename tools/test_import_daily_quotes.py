@@ -15,6 +15,24 @@ REPOSITORY = Path(__file__).resolve().parent.parent
 NODE = os.environ.get("NODE_BINARY") or shutil.which("node")
 
 
+def sample_pair(day):
+    pair = {"id": "pair-" + day, "name": "Fixture", "nameZh": "测试",
+            "title": f"Question for {day}?", "zh": f"测试题目{day}？",
+            "comparison": "Comparison", "comparisonZh": "对照解读",
+            "metaphor": "A test bridge", "metaphorZh": "测试用的一座桥",
+            "modern": "Modern example", "modernZh": "现代场景",
+            "ask": "A question?", "askzh": "反思问题？"}
+    for side, label in (("east", "东"), ("west", "西")):
+        pair[side] = {
+            "author": "Writer " + side, "authorZh": label + "方作者",
+            "work": "Test " + side, "workZh": label + "方作品", "date": "1800", "dateZh": "1800 年",
+            "locator": "Part I", "locatorZh": "第一节", "originalLanguage": "English",
+            "version": "Offline fixture", "versionZh": "测试译文", "url": "https://example.org/" + side,
+            "en": f"Offline excerpt {side} {day}.", "zh": f"{label}方的测试选段{day}。",
+            "context": "Fixture context", "zhContext": "测试背景", "verification": "Offline test only."}
+    return pair
+
+
 def sample_batch(day="2026-10-24", prefix=""):
     notes = []
     for number, letter in enumerate("ABCDEFGHIJ", 1):
@@ -34,8 +52,11 @@ def sample_batch(day="2026-10-24", prefix=""):
                 "question": "这是测试问题？", "verification": "仅为离线测试数据。",
             },
         })
-    return {"schema_version": 1, "date": day, "timezone": importer.TIMEZONE,
-            "expected_count": 10, "notes": notes}
+    batch = {"schema_version": 1, "date": day, "timezone": importer.TIMEZONE,
+             "expected_count": 10, "notes": notes}
+    if day > importer.LAST_LEGACY_BATCH:
+        batch["pair"] = sample_pair(day)
+    return batch
 
 
 class DailyQuoteTests(unittest.TestCase):
@@ -102,6 +123,43 @@ class DailyQuoteTests(unittest.TestCase):
             importer.process(self.root, self.candidate_file(batch))
         self.assertFalse((self.root / "daily-quotes.js").exists())
         self.assertFalse((self.root / "data").exists())
+
+    def test_incomplete_or_unusable_reading_cannot_publish_the_ten_notes(self):
+        for damage in (lambda b: b.pop("pair"), lambda b: b.update(pair=[b["pair"]]),
+                       lambda b: b["pair"].update(id="pair-2026-12-19"),
+                       lambda b: b["pair"].pop("modernZh"), lambda b: b["pair"].update(askzh="English"),
+                       lambda b: b["pair"]["east"].update(url="javascript:invalid"),
+                       lambda b: b["pair"]["west"].update(context="仅有中文"),
+                       lambda b: b["pair"]["west"].pop("verification"),
+                       lambda b: b["pair"]["east"].update(zh=b["notes"][0]["zh"])):
+            batch = sample_batch("2026-12-20")
+            damage(batch)
+            with self.assertRaises(importer.ValidationError):
+                importer.process(self.root, self.candidate_file(batch))
+            self.assertFalse((self.root / "daily-quotes.js").exists())
+            self.assertFalse((self.root / "data").exists())
+
+    def test_paired_history_is_append_only_and_regenerates_with_quotes(self):
+        first = sample_batch("2026-12-20")
+        second = sample_batch("2026-12-21", "Another ")
+        importer.process(self.root, self.candidate_file(first))
+        for key in ("title", "east", "west"):
+            duplicate = dict(second, pair={**second["pair"], key: first["pair"][key]})
+            with self.assertRaisesRegex(importer.ValidationError, "duplicates"):
+                importer.process(self.root, self.candidate_file(duplicate))
+        importer.process(self.root, self.candidate_file(second))
+        self.assertEqual(importer.process(self.root, self.candidate)["status"], "unchanged")
+        js = self.root / "daily-quotes.js"
+        original = js.read_bytes()
+        data = json.loads(original.decode().split(" = ", 1)[1].strip()[:-1])
+        self.assertEqual([first["pair"], second["pair"]], data["pairs"])
+        self.assertEqual(len(data["notes"]), 20)
+        first["pair"]["modernZh"] = "不应覆盖已有内容。"
+        with self.assertRaisesRegex(importer.ValidationError, "immutable"):
+            importer.process(self.root, self.candidate_file(first))
+        js.write_text("partial")
+        importer.process(self.root, rebuild=True)
+        self.assertEqual(original, js.read_bytes())
 
     def test_same_day_retry_changes_neither_file_nor_ids(self):
         self.candidate_file(sample_batch())

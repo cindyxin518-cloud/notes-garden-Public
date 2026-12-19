@@ -62,3 +62,21 @@ class ReadingLibraryTests(unittest.TestCase):
                 note[key] = readings[0][key]
                 with self.assertRaisesRegex(importer.ValidationError, "duplicates"):
                     importer.validate_unique(readings, [dict(batch, notes=[note])])
+
+    def test_all_original_pairs_have_two_languages_and_launch_is_protected(self):
+        raw = (ROOT / "pair-guide.js").read_text(encoding="utf-8").strip()
+        guide = json.loads(raw[len("window.MGL_PAIR_GUIDE = "):-1])
+        known = {note["id"] for note in importer.catalog(ROOT)["notes"]}
+        self.assertTrue(set(guide["credits"]) <= known)
+        self.assertEqual(set(guide["guide"]), {p["slug"] for p in self.library["pairs"]})
+        for p in self.library["pairs"]:
+            for entry in p["ids"]:
+                self.assertEqual(len(guide["credits"][entry]), 3)
+            for key in ("nameZh", "comparison", "comparisonZh", "metaphor", "metaphorZh", "modern", "modernZh"):
+                self.assertTrue(guide["guide"][p["slug"]][key].strip())
+        baseline = importer.comparison_baseline(ROOT)
+        self.assertEqual(len(baseline), len(self.library["pairs"]) + 3)
+        batch = sample_batch("2026-12-20")
+        batch["pair"]["west"] = guide["launch"]["west"]
+        with self.assertRaisesRegex(importer.ValidationError, "duplicates"):
+            importer.validate_unique(baseline, [batch])

@@ -43,34 +43,33 @@ function renderReadingRoom(view, key) {
   const shelfFor = book => book.shelf === "society" ? "society" : "wisdom";
   const pairHref = p => `#pairs/${p.slug}`;
   const pairsFor = slug => pairs.filter(p => p.ids.some(id => owners.get(id) === slug));
-  const pairName = p => p.ids.map(id => title(owners.get(id))).join(" & ");
   const sideNote = id => pairs.map(p => p.archive?.[id]).find(Boolean);
   function openRoom(name, content) {
     document.title = name + " · MiniGrowLab";
     readingRoom.innerHTML = content;
   }
-  function passage(id, inPair) {
+  function passage(id) {
     const quote = index.get(id);
     const slug = owners.get(id);
     const book = books[slug];
     const note = quote.book ? quote : sideNote(id);
     const translated = [
       {label:"Reading note", text:note?.zhContext},
-      {label:"To consider", text:inPair ? "" : note?.zhQuestion}
+      {label:"To consider", text:note?.zhQuestion}
     ];
     const related = pairs.find(p => p.ids.includes(id));
-    const label = inPair ? link(slug, title(slug)) : e(quote.title || sourceAudit(quote, id)?.locator || book.name);
+    const label = e(quote.title || sourceAudit(quote, id)?.locator || book.name);
     const theme = groupForQuote(quote,id);
     return `<article class="passage" data-passage="${e(id)}">
       <header class="passage-head"><h3>${label}</h3>
-        ${inPair ? "" : `<a class="passage-topic" href="#category/${encodeURIComponent(theme)}">${e(theme)}</a>`}
+        <a class="passage-topic" href="#category/${encodeURIComponent(theme)}">${e(theme)}</a>
       </header>
       ${quoteReadingBody(quote, book.name, id)}
       ${note?.context ? `<p class="passage-context">${e(note.context)}</p>` : ""}
-      ${inPair || !note?.question ? "" : `<p class="passage-question">${e(note.question)}</p>`}
+      ${!note?.question ? "" : `<p class="passage-question">${e(note.question)}</p>`}
       <div class="passage-tools">
         ${chineseTranslation(quote, "reader-" + id, translated, book.lang === "Classical Chinese")}
-        ${!inPair && related ? `<a href="${pairHref(related)}">Read together ↗</a>` : ""}
+        ${related ? `<a href="${pairHref(related)}">Read together ↗</a>` : ""}
         ${reactionButtonForId(id, "like", "Like", likeIconPath)}
       </div>
     </article>`;
@@ -121,47 +120,9 @@ function renderReadingRoom(view, key) {
       </div>
       ${related.length ? `<nav class="book-pairs" aria-label="Related reading pairs"><strong>Read with</strong>
         ${related.map(p => `<a href="${pairHref(p)}">${e(title(owners.get(p.ids.find(id => owners.get(id) !== slug))))} · ${e(p.name)} ↗</a>`).join("")}</nav>` : ""}
-      <div class="passage-grid ${ids.length === 1 ? "solo" : ""}">${ids.map(id => passage(id,false)).join("")}</div>`);
-  }
-  function pairPage(slug) {
-    const p = pairs.find(item => item.slug === slug) || pairs[0];
-    const n = pairs.indexOf(p);
-    const next = pairs[(n+1)%pairs.length];
-    const prev = pairs[(n+pairs.length-1)%pairs.length];
-    const menu = ["society","wisdom"].map(group => `<div>
-      <p class="room-kicker">${e(shelfName(group))}</p>
-      ${pairs.filter(item => item.section === group).map(item =>
-        `<a href="${pairHref(item)}" ${item===p ? 'aria-current="page"' : ""}><span>${num(pairs.indexOf(item)+1)}</span>${e(item.name)}</a>`).join("")}</div>`).join("");
-    const art = p.slug === "price" ? readingArt.coat : p.section === "society" ? readingArt.town : readingArt.mountain;
-    openRoom(p.title,`
-      <div class="pair-layout">
-        <aside class="pair-menu"><h2>Reading pairs</h2><nav aria-label="Reading pairs">${menu}</nav></aside>
-        <div class="paired-reading">
-          <div class="pair-picker">
-            <label for="pairSelect">Reading pairs</label>
-            <select id="pairSelect" aria-label="Choose a reading pair">${pairs.map((item,i) => `<option value="${item.slug}" ${item === p ? "selected" : ""}>${num(i+1)} · ${e(item.name)} — ${e(pairName(item))}</option>`).join("")}</select>
-          </div>
-          <div class="pair-heading">
-            <div><p class="room-kicker">East &amp; West &nbsp; / &nbsp; ${num(n+1)} of ${pairs.length}</p>
-              <h1 id="roomTitle">${e(p.title)}</h1></div>
-            <div class="pair-art ${p.slug === "price" ? "coat" : ""}">${art}</div>
-          </div>
-          <div class="passage-grid">${p.ids.map(id => passage(id,true)).join("")}</div>
-          <aside class="question-box">
-            <div><h2 class="room-kicker">For reflection</h2><p>${e(p.ask)}</p></div>
-            ${chineseTranslation({zh:p.zh+"\n"+p.askzh}, "reflect-"+p.slug)}
-          </aside>
-          <nav class="pager" aria-label="Turn the page">
-            <a href="${pairHref(prev)}" aria-label="Previous pair, ${e(prev.name)}">← &nbsp; Previous</a>
-            <a href="${pairHref(next)}">Next &nbsp; · &nbsp; ${e(next.name)} &nbsp; →</a>
-          </nav>
-        </div>
-      </div>`);
-    readingRoom.querySelector("#pairSelect").addEventListener("change", event => {
-      location.hash = "#pairs/" + event.target.value;
-    });
+      <div class="passage-grid ${ids.length === 1 ? "solo" : ""}">${ids.map(passage).join("")}</div>`);
   }
   if (view === "book" && Object.hasOwn(books,key)) bookPage(key);
-  else if (view === "pairs") pairPage(key);
+  else if (view === "pairs") showReadingPair(key, {index, owners, title, sideNote});
   else shelfPage(view === "society" ? "society" : "wisdom");
 }

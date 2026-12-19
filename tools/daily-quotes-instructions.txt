@@ -1,12 +1,12 @@
-MiniGrowLab 每日金句任务（本机 Codex，Europe/Amsterdam 每天 09:00）
+MiniGrowLab 每日金句与 East & West 经典对读（本机 Codex，Europe/Amsterdam 每天 09:00）
 
 任务与边界
-每天为 https://www.minigrowlab.com/ 新增一个完整的 10 条中英双语批次，累积保留历史。
+每天为 https://www.minigrowlab.com/ 同步发布 10 条中英双语金句和 1 组 East & West 中西经典对读，累积保留历史。每个阿姆斯特丹日期只发布一个完整批次。2026-12-19 的对读首期单独保存在 pair-guide.js 中，原来的 14 组和既有批次保持原样。从 2026-12-20 起，每批必须有 10 条金句和 1 组对读。
 从全球经典文学、影视、访谈中找有深刻影响、值得反思的短句或短段落。注重思想深度、具体背景及来源多样性；不要连续多日偏向同一国家、作者或体裁。兼顾文学、影视和访谈，不为类别配额牺牲可靠性。
-新增只含中文和英文。页面界面文字全部使用英文，包含栏目名称、更新提示与来源说明；道德经显示为 Tao Te Ching。中文只通过每条金句内标为“Chinese”的按钮展开，默认不显示。Source 必须以简短英文作者、作品和可用来源链接，直接列在英文金句下方，不使用 Source 折叠按钮，不铺开长背景。新增记录的 source、reference.author、reference.work 和 reference.date 使用清晰英文，便于直接显示；其余核验资料保留完整。已有荷兰语仅保留在原数据中，不显示。旧金句顺序、ID、点赞、收藏、评论、古籍和私密实验室保持原样，不恢复多语全文铺开的旧界面。
+新增只含中文和英文。普通金句与书架的页面界面文字使用英文，包含栏目名称、更新提示与来源说明；道德经显示为 Tao Te Ching。中文只通过每条金句内标为“Chinese”的按钮展开，默认不显示。Source 必须以简短英文作者、作品和可用来源链接，直接列在英文金句下方，不使用 Source 折叠按钮，不铺开长背景。新增记录的 source、reference.author、reference.work 和 reference.date 使用清晰英文，便于直接显示；其余核验资料保留完整。已有荷兰语仅保留在原数据中，不显示。旧金句顺序、ID、点赞、收藏、评论、古籍和私密实验室保持原样，不恢复多语全文铺开的旧界面。
 优先选择英语原作、英语原始访谈/台词或作者本人的英译。非英语作品若采用可靠出版英译，须注明所核英译版本与译者，不把英文译文称作英语原版。中文标明原文或本次翻译。
-用户已授权该每日任务及准确更新后的主页发布。仅更新每日金句数据及其必要生成文件；不要使用旧 publish-to-github.sh 整站覆盖，不更改其他网站或恢复 Video Lab 自动搜片任务。
-正常成功时安静运行；只有有意义的失败、无法补齐 10 条、发布受阻或需要用户处理时通知。
+用户已授权该每日任务及准确更新后的主页发布。仅更新每日金句与对读的合并数据及其必要生成文件；不要使用旧 publish-to-github.sh 整站覆盖，不更改其他网站或恢复 Video Lab 自动搜片任务。
+正常成功时安静运行；只有有意义的失败、金句或对读无法补齐、发布受阻或需要用户处理时通知。
 
 工作目录与同步
 仓库：https://github.com/cindyxin518-cloud/notes-garden-Public.git ，分支 main。
@@ -19,8 +19,8 @@ MiniGrowLab 每日金句任务（本机 Codex，Europe/Amsterdam 每天 09:00）
 开始前与去重
 使用 Europe/Amsterdam 的当前日期 YYYY-MM-DD 作为批次日；不要用执行机默认时区推定日期。
 先运行 python3 tools/import_daily_quotes.py --check。失败时检查原因；生成文件不一致可执行 --rebuild，再 --check。
-运行 python3 tools/import_daily_quotes.py --list，读取现有原始金句、已核验笔记、library-data.js 中的新增经典选段和所有已完成批次作为去重基准。
-如果 data/quote-batches/当天日期.json 已存在，该日内容不可更换、删除、重排、再追加 10 条。完成情况应通过远端提交和 GitHub Pages 部署核实；有发布中断则恢复同一批，不研究第二批。
+运行 python3 tools/import_daily_quotes.py --list，同时查看 notes 与 comparison_texts，覆盖原始金句、来源更正、两部古籍、已有书架、对读题目与选段和所有已完成批次。检查 library-data.js、pair-guide.js 与历史批次中的作者组合和问题，避免用相近选段重讲同一件事。
+如果 data/quote-batches/当天日期.json 已存在，该日内容不可更换、删除、重排、再追加金句或对读。完成情况应通过远端提交和 GitHub Pages 部署核实；有发布中断则恢复同一批，不研究第二批。
 同一原句、译句或近似摘录都不应再收录。导入器能拦截标准化后相同的中英文或源语文本，以及高度重叠的长摘录；你还要人工判断改写、别译、同一段落和语义重复，不能仅靠换译文绕过去重。
 
 研究与质量
@@ -36,10 +36,10 @@ context 和 question 是编辑背景与反思问题，不冒充作者观点；�
 verification 记录具体核验了哪一份文本及位置，不能只写“已核验”或虚构查看过程。
 
 候选文件格式（放临时目录，草稿不要放进 data/quote-batches）
-JSON 顶层恰好为：schema_version:1，date:YYYY-MM-DD，timezone:"Europe/Amsterdam"，expected_count:10，notes:含恰好10条对象的数组。
+新增批次的 JSON 顶层恰好包含 schema_version（1）、date（YYYY-MM-DD）、timezone（Europe/Amsterdam）、expected_count（10）、notes（恰好 10 条金句的数组）和 pair（单个对读对象）。
 每条恰好包含 id、zh、en、category、source、reference。
 id 按当天数组顺序固定为 daily-YYYY-MM-DD-01 至 daily-YYYY-MM-DD-10，发布后永久保留。
-category 从 Logic & Judgment、Strategy & Power、Self & Growth、Relationships、Time & Loss、Attention & Nature、Reading & Creativity、Freedom & Justice 中选择。按摘录的核心问题选一个话题。古籍与经济社会书架、对读组合由编辑维护，日更只添加话题笔记。旧主题名称仅用于兼容已保存的历史批次。
+category 从 Logic & Judgment、Strategy & Power、Self & Growth、Relationships、Time & Loss、Attention & Nature、Reading & Creativity、Freedom & Justice 中选择。按摘录的核心问题选一个话题。对读的两段引文单列在 pair 中，不计入这 10 条，不改动已有书架。旧主题名称仅用于兼容已保存的历史批次。
 每条先读原文及上下文，判断读者最值得思考的核心问题，自动归入唯一最贴切的英文话题。按内容选择，作者、国家、体裁和书架不决定分类。无需每日均分或覆盖全部八类。写入私有草稿前即确定 category，发布后逐条核对线上 10 个 ID 对应的话题与候选一致。
 Logic & Judgment 关注证据、推理、偏见与判断。Strategy & Power 关注策略、博弈、激励与权力。Self & Growth 关注自我认知、习惯和成长。Relationships 关注信任、亲密、沟通与共处。
 Time & Loss 关注时间、记忆、衰老和失去。Attention & Nature 关注感知、专注、自然与环境。Reading & Creativity 关注阅读、写作、想象与创造。Freedom & Justice 关注自由、尊严、公平与社会正义。
@@ -48,6 +48,13 @@ source 是简短作者/作品/年份显示文字。
 reference 必填非空字段：author、work、date、locator、url、sourceType、originalLanguage、chineseStatus、englishStatus、originalText、context、question、verification。
 reference.additionalSources 可省略或为 [{"label":"来源说明","url":"https://..."}]。
 不添加 nl、dutchStatus 或未规定的字段。url 必须是实际打开并支持引文的 HTTP(S) 页面，不能是搜索结果页。
+
+East & West 每日对读
+围绕一个具体问题，一边选东方经典，一边选西方经典。可从文学、哲学、经济学、社会学等角度切入，轮换作者和作品。实际打开两边可靠原典或可追溯的权威译本，分别核对原句、译者、位置和语境。两段均与历史和当天 10 条去重，不用改写或编造的引文。编辑解读须与原作分开。先说清两者在哪一点呼应、又在哪一点有分歧，避免把现代观点安在古人身上。
+以 pair-guide.js 的 launch 对象为字段示例，使用新内容，勿编辑该文件。对读页默认英文，点“中文”后整组切换，包括作者、出处、背景与解读。英文和中文表达应独立通顺、含义对应。
+pair.id 固定为 pair-YYYY-MM-DD。name 和 nameZh 是简短目录名，title 和 zh 是同一个核心问题。comparison 和 comparisonZh 写两段如何相互启发或质疑。metaphor 和 metaphorZh 是现代隐喻的小标题，modern 和 modernZh 用一个当代生活细节呈现选择、冲突和意义。ask 和 askzh 用一个能联系自身经历的问题收尾。
+east 与 west 各为一个对象。author / authorZh、work / workZh、date / dateZh、locator / locatorZh、version / versionZh 分别写作者、书名、原作年代、章节或页码和所读版本。originalLanguage 用英文注明原作语言，url 直达可靠来源。en 与 zh 为两种语言的短摘录，说明原文、所据译本或本站自译。context 与 zhContext 各用两三句话交代写作背景和段落语境。verification 记录核验位置、版本、翻译依据及局限，不额外添加第三种语言的正文。
+草稿先保存已核实的金句或完整对读。缺对读的 10 条金句只能留在私有草稿中，未完成的对读不得填入占位内容。全部通过才导入。每个新 JSON 只含一个 pair，导入器按日期将所有后续对读累积到 daily-quotes.js 的 pairs 数组，主页自动显示最新一期，往期可从 All readings 进入。
 
 导入与验证（均无需网络）
 python3 tools/import_daily_quotes.py --input /绝对路径/候选.json --check
@@ -60,12 +67,12 @@ JS兼容性测试需要Node；PATH没有Node时可通过Codex load_workspace_dep
 
 发布与成功确认
 每日普通更新的预期变更只有当天 JSON 和 daily-quotes.js；若同步恢复使其他每日批次生成文件变化，应逐一核对历史未丢失。
-检查 diff：新增正好10条、无旧记录变化、无新荷语、所有来源准确、无意外文件和敏感数据。仅暂存本任务这两个路径，正常提交并推送 main；提交消息包含批次日期。
+检查 diff，确认只新增 10 条金句和 1 组对读、无旧记录变化、无新荷语、所有来源准确、无意外文件和敏感数据。仅暂存本任务这两个路径，正常提交并推送 main；提交消息包含批次日期。
 如果推送因远端前进被拒绝，刷新 main 并在最新数据上重新验证、重建，必要时新 clone 再重做同一批次；若当天批次已由另一个运行完成，停止新增并核对其部署，不覆盖它。
-GitHub commit/push 成功不等于网站已更新。检查 GitHub Pages 部署/Actions，确认与本次提交SHA对应的部署成功；再读取线上 daily-quotes.js，核对当天日期、10个ID及累计历史。只看到主页旧缓存时不要再次新增内容。
+GitHub commit/push 成功不等于网站已更新。检查 GitHub Pages 部署/Actions，确认与本次提交SHA对应的部署成功；再读取线上 daily-quotes.js，核对当天日期、10 个金句 ID 和各自话题、pairs 里唯一的 pair-YYYY-MM-DD 及其两段双语内容与本地相同，确认历史完整。打开 /#pairs 和当天链接 /#pairs/YYYY-MM-DD，确认首页直达最新一期、默认英文，点击“中文”后可读两侧作品背景、对照解读、现代隐喻与反思问题，并能切回英文。只看到主页旧缓存时不要再次新增内容。
 只有已部署并核验线上数据后，才把该日记为已上线。若GitHub或部署服务暂时失败，保留同一提交/候选并在下次恢复；不要把失败报成成功。
 
-不足10条或其他失败
+缺少金句或完整对读，或发布失败
 先继续换来源研究，不用伪引语、重复句、无出处内容或凭空生成的“名人名言”凑足10条。
-仍不足时将已核验候选保存在临时草稿中，保留旧主页，记录日期、已合格数量、还缺几条及具体障碍，并告知用户。不要发布部分批次，不声称该日完成。
+仍不足时将已核验候选保存在临时草稿中，保留旧主页，记录日期、已合格数量、金句与对读各自的缺口及具体障碍，并告知用户。不要发布部分批次，不声称该日完成。
 需要额外授权、登录失效或工具访问受限时，停止依赖该权限的步骤并清楚说明；其余已授权离线准备可继续。

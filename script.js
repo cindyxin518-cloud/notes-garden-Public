@@ -1960,7 +1960,7 @@ function classicNoteCard(entry) {
 function renderQuotes() {
   if (collectionMode === "reading") {
     readingRoom.querySelectorAll("[data-reaction-id]").forEach(button => {
-      button.outerHTML = reactionButtonForId(button.dataset.reactionId, "like", "Like", likeIconPath);
+      button.outerHTML = reactionButtonForId(button.dataset.reactionId, "like", button.getAttribute("aria-label"), likeIconPath);
     });
     return;
   }
@@ -2194,7 +2194,7 @@ async function handleReadingClick(event) {
   updateStats();
   if (!button.isConnected) return;
   if (host === readingRoom) {
-    button.outerHTML = reactionButtonForId(id, "like", "Like", likeIconPath);
+    button.outerHTML = reactionButtonForId(id, "like", button.getAttribute("aria-label"), likeIconPath);
     return;
   }
   route();
@@ -2503,6 +2503,10 @@ function showClassicDetail(slug, sectionIndex, noteIndex, detailType) {
 function route() {
   const hash = window.location.hash;
   const section = hash.split("/")[0];
+  if (section !== "#pairs") {
+    readingRoom.removeAttribute("lang");
+    pairLanguage = "en";
+  }
   const bookKey = hash.split("/")[1];
   const book = section === "#book" && Object.hasOwn(library.books, bookKey) ? library.books[bookKey] : null;
   const current = book ? (book.shelf === "society" ? "#society" : "#wisdom")
@@ -2575,6 +2579,7 @@ window.addEventListener("hashchange", () => {
 updateStats();
 renderContributionThemes();
 renderCategoryCards();
+featureLatestPair();
 route();
 initVisitorCounter();
 loadPublicState();
