@@ -26,20 +26,20 @@ class SourceAuditTests(unittest.TestCase):
         program = r'''
 const fs = require("node:fs"), vm = require("node:vm"), path = require("node:path");
 const root = process.argv[1], source = fs.readFileSync(path.join(root, "script.js"), "utf8");
-const context = vm.createContext({window: {}, document: {querySelector: () => ({})}, URL});
-for (const name of ["daodejing.js", "daily-quotes.js", "source-audit.js"]) vm.runInContext(fs.readFileSync(path.join(root, name), "utf8"), context);
-vm.runInContext(source.slice(0, source.indexOf("let userQuotes =")), context);
-vm.runInContext(source.slice(source.indexOf("const allCategory ="), source.indexOf("function classicSlugForTheme(")), context);
-vm.runInContext(source.slice(source.indexOf("function escapeHtml("), source.indexOf("function groupForQuote(")), context);
-vm.runInContext(source.slice(source.indexOf("function safeSourceUrl("), source.indexOf("function quoteCard(")), context);
-vm.runInContext(source.slice(source.indexOf("function artNoteKey("), source.indexOf("function getClassicNote(")), context);
-vm.runInContext(source.slice(source.indexOf("function classicNoteKey("), source.indexOf("function classicNoteMatches(")), context);
+const context = vm.createContext({window: {}, document: {querySelector: () => ({})}, URL,
+  localStorage: {getItem: () => null}, datedPairs: () => []});
+for (const name of ["daodejing.js", "daily-quotes.js", "source-audit.js", "library-data.js", "reading-zh.js", "pair-guide.js"]) {
+  vm.runInContext(fs.readFileSync(path.join(root, name), "utf8"), context);
+}
+vm.runInContext(source.slice(0, source.indexOf("async function handleReadingClick(")), context);
+const reader = fs.readFileSync(path.join(root, "bilingual.js"), "utf8");
+vm.runInContext("const pairGuide = window.MGL_PAIR_GUIDE;"+reader.slice(0,reader.indexOf("function quoteView(")),context);
 vm.runInContext(`
 const reviewed = window.MINIGROW_SOURCE_AUDIT.records;
-const existing = [...baseQuotes.filter(q => !q.id.startsWith("daily-") || q.id.startsWith("daily-2026-10-24-")), ...getClassicNoteEntries().map(entry => ({...entry.note, id: entry.id}))];
+const existing = [...baseQuotes.filter(q => (!q.id.startsWith("daily-") && !q.id.startsWith("reading-")) || q.id.startsWith("daily-2026-10-24-")), ...getClassicNoteEntries().map(entry => ({...entry.note, id: entry.id}))];
 if (existing.length !== 153 || existing.some(q => !reviewed[q.id])) throw Error("An existing entry was omitted from the review");
 const before = JSON.stringify(baseQuotes);
-const durant = quoteReadingBody(baseQuotes.find(q => q.id === "base-45"));
+const durant = quoteBody(baseQuotes.find(q => q.id === "base-45"),"base-45");
 if (!durant.includes("Will Durant") || !durant.includes("We are what we repeatedly do.") || durant.includes("Source: Aristotle")) throw Error("Durant correction missing");
 const picasso = sourceNotes(baseQuotes.find(q => q.id === "base-5"));
 if (!picasso.includes("Attribution unverified")) throw Error("Unverified attribution looks certain");
@@ -54,10 +54,23 @@ for (const quote of existing) {
   const line = sourceNotes(quote);
   if (line.includes("undefined") || line.includes("<details") || /[\\u3400-\\u9fff]/.test(line.replace(/href="[^"]*"/g,""))) throw Error("Source rendering leaked untranslated labels or invalid content");
 }
-const chinese = chineseTranslation(baseQuotes[0], "translation-quote-0");
-if (!chinese.includes('class="translation-toggle-label">Chinese</span>') ||
-    !chinese.includes('aria-expanded="false" aria-controls="translation-quote-0"') ||
-    !/id="translation-quote-0"[^>]+hidden>/.test(chinese)) throw Error("Chinese disclosure changed");
+for (const {q,id} of entries) {
+  locale="en";
+  const en = quoteBody(q,id), lines=fixedText(q,id);
+  locale="zh";
+  const zh = quoteBody(q,id);
+  if (!lines.includes('lang="en"') || !lines.includes('lang="zh-Hans"') ||
+      !lines.includes('translate="no"') || /<[^>]*\\shidden\\b/.test(lines) ||
+      !en.includes(lines) || !zh.includes(lines) || /undefined|translation-toggle/.test(en+zh)) throw Error("Lost bilingual lines for "+id);
+  if(!/[\\u3400-\\u9fff]/.test(sourceZh(q,id))) throw Error("No Chinese credit for "+id);
+}
+const fresh={en:"Sample",zh:"示例",reference:{author:"Author",work:"Title",date:"1835",url:"https://example.com/",
+   authorZh:"作者",workZh:"《书名》",dateZh:"1835 年"}};
+const newCredit=quoteBody(fresh,"daily-future-01");
+if (!newCredit.includes("《书名》") || !newCredit.includes("作者") || !newCredit.includes("1835 年") ||
+    !newCredit.includes("https://example.com/")) throw Error("Missing inline daily credit");
+locale="en";
+if (!quoteBody(fresh,"daily-future-01").includes("Title")) throw Error("Cannot switch back to English");
 if (before !== JSON.stringify(baseQuotes)) throw Error("Rendering mutated archived records");
 `, context);
 '''

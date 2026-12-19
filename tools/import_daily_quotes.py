@@ -36,6 +36,7 @@ REFERENCE_FIELDS = (
     "author", "work", "date", "locator", "url", "sourceType", "originalLanguage",
     "chineseStatus", "englishStatus", "originalText", "context", "question", "verification",
 )
+BILINGUAL_FIELDS = ("authorZh", "workZh", "dateZh")
 BATCH_FIELDS = {"schema_version", "date", "timezone", "expected_count", "notes"}
 PAIR_FIELDS = {"id", "name", "nameZh", "title", "zh", "comparison", "comparisonZh",
                "metaphor", "metaphorZh", "modern", "modernZh", "ask", "askzh", "east", "west"}
@@ -105,6 +106,19 @@ def validate_pair(raw: object, day: str) -> dict:
     return pair
 
 
+def validate_bilingual_note(note: dict, label: str = "note") -> None:
+    """Validate visible copy when saving partial drafts and importing new issues."""
+    reference = note["reference"]
+    for key in ("en", "source", "author", "work", "date"):
+        value = text_field((note if key in {"en", "source"} else reference).get(key), f"{label}.{key}")
+        require(not HAN.search(value) and (key == "date" or re.search("[A-Za-z]", value)),
+                f"{label}.{key}: English text required")
+    for key in ("zh", *BILINGUAL_FIELDS):
+        value = text_field((note if key == "zh" else reference).get(key), f"{label}.{key}")
+        require(HAN.search(value) or (key == "dateZh" and re.fullmatch(r"[\d .–—/-]+", value)),
+                f"{label}.{key}: Chinese text required")
+
+
 def validate_batch(raw: object, label: str = "batch", *, archived: bool = False) -> dict:
     require(isinstance(raw, dict), f"{label}: JSON object required")
     require(set(raw) in (BATCH_FIELDS, BATCH_FIELDS | {"pair"}), f"{label}: invalid batch fields")
@@ -125,6 +139,7 @@ def validate_batch(raw: object, label: str = "batch", *, archived: bool = False)
     require(isinstance(notes, list) and len(notes) == COUNT,
             f"{label}: a complete batch must contain exactly {COUNT} notes")
     categories = ARCHIVED_CATEGORIES if archived and batch_date <= LAST_LEGACY_BATCH else READING_THEMES
+    fields = REFERENCE_FIELDS + (BILINGUAL_FIELDS if batch_date > LAST_LEGACY_BATCH else ())
     clean_notes = []
     for index, note in enumerate(notes, 1):
         note_label = f"{label}.notes[{index}]"
@@ -136,13 +151,15 @@ def validate_batch(raw: object, label: str = "batch", *, archived: bool = False)
                 f"{note_label}: choose one topic from {', '.join(sorted(categories))}")
         reference = note["reference"]
         require(isinstance(reference, dict), f"{note_label}.reference: object required")
-        require(set(reference) <= set(REFERENCE_FIELDS) | {"additionalSources"}
-                and set(REFERENCE_FIELDS) <= set(reference),
-                f"{note_label}.reference: required fields are {list(REFERENCE_FIELDS)}; no Dutch fields")
+        require(set(reference) <= set(fields) | {"additionalSources"}
+                and set(fields) <= set(reference),
+                f"{note_label}.reference: required fields are {list(fields)}; no Dutch fields")
+        if batch_date > LAST_LEGACY_BATCH:
+            validate_bilingual_note(note, note_label)
         clean_reference = {
             key: source_url(reference[key], f"{note_label}.reference.{key}") if key == "url"
             else text_field(reference[key], f"{note_label}.reference.{key}")
-            for key in REFERENCE_FIELDS
+            for key in fields
         }
         extra_sources = reference.get("additionalSources", [])
         require(isinstance(extra_sources, list) and len(extra_sources) <= 10,

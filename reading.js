@@ -17,112 +17,68 @@ const readingArt = (() => {
     <path stroke="#f7e9c8" d="M99 35l8 13 8-13m-4 41h1m-1 11h1m-1 12h1m-1 12h1m-1 12h1" stroke-width="2.6"/>
     <path d="M131 39q19 1 30 18m-6 0 6-3 15 5 9 23-19 7-10-23z" fill="#f3e5c4" stroke="#734f35"/><circle cx="163" cy="62" r="2" fill="#734f35" stroke="none"/>
     <path d="m165 72 9-4m-7 9 9-4" stroke="#734f35"/>`, "0 0 210 151");
-  const mountain = document.querySelector(".shelf-path .art").outerHTML;
-  document.querySelector("#coverStudy").innerHTML = coat;
-  document.querySelector("#townStudy").innerHTML = town;
+  const mountain = '<svg class="art" viewBox="0 0 240 96" fill="none" aria-hidden="true"><circle cx="170" cy="33" r="22" fill="#e9b083"/><g stroke="#728877" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 56Q27 48 43 33T71 29Q88 41 93 39T116 45L122 49M77 36Q96 17 111 14Q118 13 143 37L173 51M123 49Q131 40 140 39Q151 39 158 45L174 50M178 49Q197 32 209 39L232 50M13 68h65m94-10h63M144 76h73m-108 4h31m-88 2h30m-55-8h36m99 13h20m-89 2h20" /><path d="M23 56q25-11 35-20M39 54l30-17m-11 19 18-11m7 4 16-18 17-9m-19 27 17-18m2 12 3-4m-46 19h35m-44 4h24" opacity=".47"/></g><path d="M91 59Q124 69 162 56L151 68Q134 73 103 69Z" fill="#285342"/><g stroke="#285342" stroke-linecap="round"><path d="M130 61V29L109 60Z" fill="#f3f0e0"/><path d="M133 36l13 22h-13ZM100 74h59"/></g></svg>';
+
+
   return {town, coat, mountain};
 })();
 
-function renderReadingRoom(view, key) {
-  const {books, pairs} = library;
-  const e = escapeHtml;
-  const num = n => String(n).padStart(2, "0");
-  const byBook = new Map(Object.keys(books).map(id => [id, []]));
-  const index = new Map();
-  for (const quote of baseQuotes) index.set(quote.id, quote);
-  for (const {id, note} of getClassicNoteEntries()) index.set(id, note);
-  const owners = new Map();
-  for (const note of library.entries) byBook.get(note.book).push(note.id);
-  for (const [slug, book] of Object.entries(books)) {
-    byBook.get(slug).push(...book.archive);
-    for (const id of byBook.get(slug)) owners.set(id, slug);
-  }
-  const link = (slug, text) => `<a href="#book/${e(slug)}">${e(text)} <span aria-hidden="true">↗</span></a>`;
-  const title = slug => ["zhuangzi", "mozi", "han-feizi", "gita", "arrow"].includes(slug) ? books[slug].name : books[slug].by;
-  const shelfName = shelf => shelf === "society" ? "Economy & Society" : "Ancient Wisdom";
-  const shelfFor = book => book.shelf === "society" ? "society" : "wisdom";
-  const pairHref = p => `#pairs/${p.slug}`;
-  const pairsFor = slug => pairs.filter(p => p.ids.some(id => owners.get(id) === slug));
-  const sideNote = id => pairs.map(p => p.archive?.[id]).find(Boolean);
-  function openRoom(name, content) {
-    document.title = name + " · MiniGrowLab";
-    readingRoom.innerHTML = content;
-  }
-  function passage(id) {
-    const quote = index.get(id);
-    const slug = owners.get(id);
-    const book = books[slug];
-    const note = quote.book ? quote : sideNote(id);
-    const translated = [
-      {label:"Reading note", text:note?.zhContext},
-      {label:"To consider", text:note?.zhQuestion}
-    ];
-    const related = pairs.find(p => p.ids.includes(id));
-    const label = e(quote.title || sourceAudit(quote, id)?.locator || book.name);
-    const theme = groupForQuote(quote,id);
-    return `<article class="passage" data-passage="${e(id)}">
-      <header class="passage-head"><h3>${label}</h3>
-        <a class="passage-topic" href="#category/${encodeURIComponent(theme)}">${e(theme)}</a>
-      </header>
-      ${quoteReadingBody(quote, book.name, id)}
-      ${note?.context ? `<p class="passage-context">${e(note.context)}</p>` : ""}
-      ${!note?.question ? "" : `<p class="passage-question">${e(note.question)}</p>`}
-      <div class="passage-tools">
-        ${chineseTranslation(quote, "reader-" + id, translated, book.lang === "Classical Chinese")}
-        ${related ? `<a href="${pairHref(related)}">Read together ↗</a>` : ""}
-        ${reactionButtonForId(id, "like", "Like", likeIconPath)}
-      </div>
-    </article>`;
-  }
-  function bookCard(slug, i) {
-    const book = books[slug];
-    const size = byBook.get(slug).length;
-    const match = pairsFor(slug)[0];
-    return `<article class="shelf-volume">
-      <div class="volume-order"><span>${num(i+1)} / ${e(book.when)}</span><span>${size} passages</span></div>
-      <h2>${link(slug, book.name)}</h2>
-      <div class="book-author">${e(book.by)}</div>
-      <p>${e(book.desc)}</p>
-      ${match ? `<a class="pair-hint" href="${pairHref(match)}">Pair with ${e(title(owners.get(match.ids.find(id => owners.get(id)!==slug))))} →</a>` : ""}
-    </article>`;
-  }
-  function shelfPage(shelf) {
-    const list = Object.keys(books).filter(slug => books[slug].shelf === shelf);
-    const wisdom = shelf === "wisdom";
-    const companions = Object.keys(books).filter(slug => books[slug].shelf === "companion");
-    const headings = wisdom ? "A crooked tree, a broken wall, a coat. Start with a story and follow the question it raises." :
-      "Five books on work, exchange, social pressure and the ways people come together.";
-    openRoom(shelfName(shelf), `
-      <div class="shelf-title">
-        <div><p class="room-kicker">The classics &nbsp; / &nbsp; ${wisdom ? "01" : "02"}</p>
-          <h1 id="roomTitle">${e(shelfName(shelf))}</h1>
-          <p>${headings}</p>
-        </div>
-        <div class="title-art">${wisdom ? readingArt.mountain : readingArt.town}</div>
-      </div>
-      <div class="shelf-grid">${list.map(bookCard).join("")}
-        <a class="to-pairs" href="${pairHref(pairs.find(p => p.section === shelf))}"><span class="room-kicker">East &amp; West</span>
-        <h2>Read two classics together ↗</h2><p>${e(pairs.find(p => p.section === shelf).title)}</p></a>
-      </div>
-      ${wisdom ? `<section class="companions"><h2>More ancient voices</h2>
-        <div>${companions.map(slug => link(slug, (["analects", "mencius","arrow","gita"].includes(slug) ? "" : books[slug].by+" · ") + books[slug].name)).join("")}</div></section>` : ""}`);
-  }
-  function bookPage(slug) {
-    const b = books[slug], shelf = shelfFor(b), ids = byBook.get(slug);
-    const related = pairsFor(slug);
-    const traditionalView = ["art-of-war", "dao-de-jing"].includes(slug);
-    openRoom(b.name,`
-      <div class="volume-head">
-        <a class="return-link" href="#${shelf}">← ${e(shelfName(shelf))}</a>
-        <h1 id="roomTitle">${e(b.name)}</h1>
-        <p>${e(b.by)} · ${e(b.when)} · Originally in ${e(b.lang)} · ${ids.length} ${ids.length === 1 ? "passage" : "passages"}</p>
-        ${traditionalView ? `<a class="reading-link" href="#collection/${slug}">Explore the original chapters and commentary ↗</a>` : ""}
-      </div>
-      ${related.length ? `<nav class="book-pairs" aria-label="Related reading pairs"><strong>Read with</strong>
-        ${related.map(p => `<a href="${pairHref(p)}">${e(title(owners.get(p.ids.find(id => owners.get(id) !== slug))))} · ${e(p.name)} ↗</a>`).join("")}</nav>` : ""}
-      <div class="passage-grid ${ids.length === 1 ? "solo" : ""}">${ids.map(passage).join("")}</div>`);
-  }
-  if (view === "book" && Object.hasOwn(books,key)) bookPage(key);
-  else if (view === "pairs") showReadingPair(key, {index, owners, title, sideNote});
-  else shelfPage(view === "society" ? "society" : "wisdom");
+const paired=id=>library.pairs.find(p=>p.ids.includes(id));
+const sideNote=id=>paired(id)?.archive?.[id];
+const bookTitle=slug=>["zhuangzi","mozi","han-feizi","arrow","gita","mencius","analects"].includes(slug)?bookData(slug).name:bookData(slug).by;
+const shelfFor=slug=>library.books[slug].shelf;
+const pairsFor=slug=>library.pairs.filter(p=>p.ids.some(id=>owners.get(id)===slug));
+const relatedName=(p,slug)=>bookTitle(owners.get(p.ids.find(id=>owners.get(id)!==slug)));
+const pairName=p=>L(p.name,pairGuide.guide[p.slug].nameZh);
+function bookCard(slug,i){
+ const b=bookData(slug),n=contents.get(slug).length,other=pairsFor(slug)[0];
+ return `<article class="shelf-volume">
+  <div class="volume-order"><span>${num(i+1)} / ${e(b.when)}</span><span>${n} ${L(n===1?"passage":"passages","篇选段")}</span></div>
+  <h2><a href="#book/${slug}">${e(b.name)} ${tagArrow}</a></h2>
+  <div class="book-author">${e(b.by)}</div><p>${e(b.desc)}</p>
+  ${other?`<a class="pair-hint" href="#pairs/${other.slug}">${e(L("Pair with "+relatedName(other,slug),"与"+relatedName(other,slug)+"对读"))} →</a>`:""}</article>`;
+}
+function shelfPage(shelf){
+ const wisdom=shelf==="wisdom",title=titleOf(shelf),list=Object.keys(library.books).filter(id=>shelfFor(id)===shelf);
+ const companions=Object.keys(library.books).filter(id=>shelfFor(id)==="companion");
+ const teaser=library.pairs.find(p=>p.section===shelf);
+ const introduction=wisdom?L("A crooked tree, a broken wall, a coat. Start with a story and follow the question it raises.","一棵歪树、一堵坏墙、一件外衣。从故事读起，看看它们留下了什么问题。"):L("Five books on work, exchange, social pressure and the ways people come together.","从劳动、交换和社会压力，到陌生人如何走到一起，五部经典带你看社会。");
+ document.title=title+" · MiniGrowLab";
+ readingRoom.innerHTML=`<a class="crumb" href="#classics">← ${L("All classics","全部经典")}</a>
+  <div class="shelf-title"><div><p class="room-kicker">${L("The classics","经典书架")} &nbsp; / &nbsp; ${wisdom?"01":"02"}</p>
+   <h1 id="roomTitle">${e(title)}</h1><p>${e(introduction)}</p></div>
+   <div class="title-art">${wisdom?readingArt.mountain:readingArt.town}</div></div>
+  <div class="shelf-grid">${list.map(bookCard).join("")}
+   <a class="to-pairs" href="#pairs/${teaser.slug}"><span class="room-kicker">${L("East &amp; West","中西对读")}</span><h2>${L("Read two classics together","对读两部经典")} ↗</h2><p>${e(issueT(teaser))}</p></a></div>
+  ${wisdom?`<section class="companions"><h2>${L("More ancient voices","更多古代经典")}</h2><div>
+  ${companions.map(slug=>`<a href="#book/${slug}">${e((["analects","mencius","arrow","gita"].includes(slug)?"":bookData(slug).by+" · ")+bookData(slug).name)} ${tagArrow}</a>`).join("")}</div></section>`:""}`;
+}
+function bookPassage(id){
+ const q=index.get(id),slug=owners.get(id),b=bookData(slug),a=sourceAudit(q,id),notes=q.book?q:sideNote(id);
+ const theme=groupForQuote(q,id),caption=L(q.title||a?.locator||b.name,zhData.titles[id]||b.name);
+ const ctx=notes&&L(notes.context,notes.zhContext),ask=notes&&L(notes.question,notes.zhQuestion);
+ const lnk=paired(id);
+ return `<article class="passage" data-passage="${e(id)}">
+   <header class="passage-head"><h3>${e(caption)}</h3><a class="passage-topic" href="${themeURL(theme)}">${e(label(theme))}</a></header>
+   ${quoteBody(q,id)}
+   ${ctx?`<p class="passage-context">${e(ctx)}</p>`:""}
+   ${ask?`<p class="passage-question">${e(ask)}</p>`:""}
+   ${feedback(id)}
+   ${lnk?`<div class="passage-tools"><a href="#pairs/${lnk.slug}">${L("Read together","中西对读")} ↗</a></div>`:""}
+ </article>`;
+}
+function bookPage(slug){
+ const b=bookData(slug),shelf=sideFor(slug),ids=contents.get(slug),related=pairsFor(slug);
+ document.title=b.name+" · MiniGrowLab";
+ readingRoom.innerHTML=`<div class="volume-head"><a class="return-link" href="#${shelf}">← ${e(titleOf(shelf))}</a>
+  <h1 id="roomTitle">${e(b.name)}</h1>
+  <p>${e(b.by)} · ${e(b.when)} · ${e(L("Originally in "+b.lang,"原作语言为"+b.lang))} · ${ids.length} ${L(ids.length===1?"passage":"passages","篇选段")}</p>
+  ${["art-of-war","dao-de-jing"].includes(slug)?`<a class="reading-link" href="#collection/${slug}">${L("Explore the original chapters and commentary","阅读选章与解读")} ↗</a>`:""}</div>
+  ${related.length?`<nav class="book-pairs" aria-label="${L("Related reading pairs","相关对读")}"><strong>${L("Read with","关联对读")}</strong>${related.map(p=>`<a href="#pairs/${p.slug}">${e(relatedName(p,slug))} · ${e(pairName(p))} ↗</a>`).join("")}</nav>`:""}
+  <div class="passage-grid ${ids.length===1?"solo":""}">${ids.map(bookPassage).join("")}</div>`;
+}
+function renderReadingRoom(view,key) {
+ if(view==="pairs")showReadingPair(key,{index,owners,title:bookTitle,sideNote});
+ else if(view==="book"&&Object.hasOwn(library.books,key))bookPage(key);
+ else shelfPage(view==="society"?"society":"wisdom");
 }

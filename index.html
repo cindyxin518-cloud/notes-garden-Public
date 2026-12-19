@@ -9,6 +9,7 @@
     <link rel="icon" href="assets/minigrowlab-logo.png" />
     <link rel="stylesheet" href="styles.css?v=20261102-translation-button" />
     <link rel="stylesheet" href="reading.css?v=20261219-pairs" />
+    <link rel="stylesheet" href="bilingual.css?v=20261219-bilingual" />
     <script
       defer
       src="https://static.cloudflareinsights.com/beacon.min.js"
@@ -16,131 +17,35 @@
     ></script>
   </head>
   <body>
-    <div class="page-shell">
-      <header class="hero">
-        <nav class="topbar" aria-label="Main navigation">
-          <a class="brand" href="#top" aria-label="MiniGrowLab home">
-            <span class="brand-mark"><img src="assets/minigrowlab-logo.png" alt="" /></span>
-            <span>MiniGrowLab</span>
-          </a>
-          <div class="reading-nav">
-            <a href="#themes">Themes</a>
-            <a href="#wisdom">Ancient Wisdom</a>
-            <a href="#society">Economy &amp; Society</a>
-            <a href="#pairs">East &amp; West</a>
-          </div>
-          <div class="nav-actions">
-            <a class="nav-link" href="#share-note">Contribute</a>
-            <button class="private-entry" id="privateLabsEntry" aria-label="Private labs" type="button" aria-haspopup="dialog">
+<header class="hero"><nav class="topbar" aria-label="Main navigation">
+<a class="brand" href="#home" aria-label="MiniGrowLab home"><span class="brand-mark"><img alt="" src="assets/minigrowlab-logo.png"></span><span>MiniGrowLab</span></a>
+<div class="reading-nav"><a href="#quotes">Quotes</a><a href="#classics">Classics</a><a href="#pairs">East &amp; West</a></div>
+<div class="extras">
+<button id="find" aria-label="Search the collection" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></svg><span>Search</span></button>
+<button type="button" id="language" aria-label="中文 · Switch page to Chinese"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span lang="zh-Hans">中文</span></button>
+<button id="light" title="Switch theme" aria-label="Switch theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+<button title="Private labs" id="privateLabsEntry" aria-label="Private labs" type="button" aria-haspopup="dialog">
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg>
-              <span>Private labs</span>
-            </button>
-            <button class="icon-button" id="themeBtn" type="button" aria-label="Switch theme" title="Switch theme">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2M12 19v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M3 12h2M19 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" /><circle cx="12" cy="12" r="4" /></svg>
-            </button>
-          </div>
-        </nav>
-      </header>
 
-      <main>
-        <section class="category-home" id="categories">
-          <section class="garden-heading" id="top">
-            <div>
-              <p class="room-kicker">A personal notes garden</p>
-              <h1>Ideas, kept in good light.</h1>
-            </div>
-            <div class="garden-numbers">
-              <span><b id="totalCount">0</b> notes · <b id="categoryCount">0</b> themes</span>
-              <p class="daily-quotes-status" id="dailyQuotesStatus" hidden></p>
-            </div>
-          </section>
-          <section class="reading-paths" aria-label="Reading collections">
-            <a class="lead-pair" href="#pairs">
-              <p class="room-kicker">East &amp; West &nbsp; / &nbsp; Daily readings</p>
-              <h2>Two classics, one question</h2>
-              <p>Explore the latest reading and the archive</p>
-              <span>Read side by side &nbsp; ↗</span>
-              <div id="coverStudy" aria-hidden="true"></div>
-            </a>
-            <a class="shelf-path" href="#wisdom">
-              <span class="room-kicker">The classics &nbsp; / &nbsp; 01</span>
-              <h2>Ancient Wisdom <span>↗</span></h2>
-              <p>Zhuangzi, Han Feizi, Mozi and more</p>
-              <svg class="art" viewBox="0 0 240 96" fill="none" aria-hidden="true"><circle cx="170" cy="33" r="22" fill="#e9b083"/><g stroke="#728877" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 56Q27 48 43 33T71 29Q88 41 93 39T116 45L122 49M77 36Q96 17 111 14Q118 13 143 37L173 51M123 49Q131 40 140 39Q151 39 158 45L174 50M178 49Q197 32 209 39L232 50M13 68h65m94-10h63M144 76h73m-108 4h31m-88 2h30m-55-8h36m99 13h20m-89 2h20" /><path d="M23 56q25-11 35-20M39 54l30-17m-11 19 18-11m7 4 16-18 17-9m-19 27 17-18m2 12 3-4m-46 19h35m-44 4h24" opacity=".47"/></g><path d="M91 59Q124 69 162 56L151 68Q134 73 103 69Z" fill="#285342"/><g stroke="#285342" stroke-linecap="round"><path d="M130 61V29L109 60Z" fill="#f3f0e0"/><path d="M133 36l13 22h-13ZM100 74h59"/></g></svg>
-            </a>
-            <a class="shelf-path" href="#society">
-              <span class="room-kicker">The classics &nbsp; / &nbsp; 02</span>
-              <h2>Economy &amp; Society <span>↗</span></h2>
-              <p>Marx, Smith, Durkheim and more</p>
-              <div id="townStudy" aria-hidden="true"></div>
-            </a>
-          </section>
-
-          <section class="theme-directory" id="themes" aria-label="Browse by theme">
-            <div class="collection-tools home-tools">
-              <div class="themes-title">
-                <p class="eyebrow">BROWSE THE GARDEN</p>
-                <h2>Read by theme</h2>
-              </div>
-              <form class="search-box" id="searchForm" role="search">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m16.5 16.5 4 4" /></svg>
-                <input id="searchInput" type="search" placeholder="Search notes & classics" aria-label="Search all notes and classics" autocomplete="off" />
-                <button class="search-submit" type="submit" aria-label="Search">Search</button>
-              </form>
-            </div>
-            <div class="category-grid" id="categoryGrid"></div>
-          </section>
-
-          <section class="stats-band" aria-label="Curated paths">
-            <button type="button" data-stat-link="all">
-              <strong>All reflections</strong>
-              <span>Wander through the complete personal collection.</span>
             </button>
-            <button type="button" data-stat-link="popular">
-              <strong>Reader favorites</strong>
-              <span><b id="favoriteCount">0</b> appreciations across the garden.</span>
-            </button>
-            <button type="button" data-stat-link="reader-added">
-              <strong>Visitor notes</strong>
-              <span><b id="readerAddedCount">0</b> thoughts shared by readers.</span>
-            </button>
-          </section>
-
-          <section class="mapkai-film" aria-labelledby="mapkai-film-title">
+</div></nav></header>
+    <main>
+      <section id="browse"></section>
+      <section id="readingRoom" hidden aria-labelledby="roomTitle"></section>
+      <section hidden id="film" class="mapkai-film" aria-labelledby="mapkai-film-title">
             <div class="mapkai-film-copy">
               <p class="eyebrow">FEATURED FILM</p>
               <h2 id="mapkai-film-title">Leave a Little<br />Room</h2>
               <p class="mapkai-film-description">For a voice beside your own.</p>
             </div>
             <figure class="mapkai-film-player">
-              <video controls preload="metadata" playsinline aria-label="Leave a Little Room">
+              <video controls preload="none" playsinline aria-label="Leave a Little Room">
                 <source src="assets/mapkai-x-minigrowlab.mp4" type="video/mp4" />
                 <p class="mapkai-film-fallback">Your browser cannot play this video. <a href="assets/mapkai-x-minigrowlab.mp4">Open the video file</a>.</p>
               </video>
             </figure>
           </section>
-
-        </section>
-
-        <section id="readingRoom" aria-labelledby="roomTitle" hidden></section>
-        <section class="collection" id="collection" hidden>
-          <div class="section-heading">
-            <div>
-              <p class="eyebrow">Collection</p>
-              <h2 id="collectionTitle">My Notes</h2>
-            </div>
-            <div class="section-actions">
-              <a class="back-link" href="#top">Back to home</a>
-              <p id="resultCount"></p>
-            </div>
-          </div>
-          <p class="source-note" id="collectionNote">Select Chinese to read the original or translation.</p>
-          <div class="filters" id="filters" aria-label="Theme navigation"></div>
-          <div class="quote-grid" id="quoteGrid"></div>
-          <p class="empty-state" id="emptyState">No matching notes found. Try another keyword.</p>
-        </section>
-
-        <section class="contribute-panel" id="share-note" aria-label="Open contributions">
+        <section class="contribute-panel" id="share-note" hidden aria-label="Open contributions">
           <div class="contribute-copy">
             <p class="eyebrow">OPEN CONTRIBUTIONS</p>
             <h2>Leave a thought<br />in the garden.</h2>
@@ -170,19 +75,18 @@
           </form>
         </section>
 
-        <footer class="site-footer" aria-label="Copyright notice">
-          <div>
-            <strong>MiniGrowLab</strong>
-            <p>A small garden for thoughts that deserve another look.</p>
-          </div>
-          <div class="footer-meta">
-            <p>© 2026 MiniGrowLab. All rights reserved.</p>
-            <button class="founder-entry" id="founderEntry" type="button">Founder mode</button>
-          </div>
-        </footer>
-      </main>
-    </div>
-
+    </main>
+    <footer class="sig">
+      <a href="#home">© 2026 MiniGrowLab</a>
+      <nav class="community-links" aria-label="Readers">
+        <a href="#collection/most-popular">Reader favorites</a>
+        <a href="#collection/visitor-added">Visitor notes</a>
+        <a href="#share-note">Contribute</a>
+        <a href="#film">Featured film</a>
+        <button class="founder-entry" id="founderEntry" type="button">Founder mode</button>
+      </nav>
+    </footer>
+<dialog id="finder" aria-labelledby="findTitle"><div class="findtop"><h2 id="findTitle">Search the collection</h2><button aria-label="Close search" id="closeFind">×</button></div><input id="query" type="search" autocomplete="off" placeholder="Search quotes, books and paired readings" aria-label="Search quotes, books and paired readings"><div id="results"></div></dialog>
     <div class="modal-backdrop private-labs-modal" id="privateLabsModal" hidden>
       <section class="private-labs-dialog" role="dialog" aria-modal="true" aria-labelledby="privateLabsTitle">
         <div class="dialog-head">
@@ -259,8 +163,10 @@
     <script src="source-audit.js?v=20261024"></script>
     <script src="library-data.js?v=1"></script>
     <script src="pair-guide.js?v=20261219"></script>
-    <script src="reading.js?v=20261219-pairs"></script>
-    <script src="reading-pairs.js?v=20261219"></script>
-    <script src="script.js?v=20261219-pairs"></script>
+    <script src="reading-zh.js?v=20261219-bilingual"></script>
+    <script src="reading.js?v=20261219-bilingual"></script>
+    <script src="reading-pairs.js?v=20261219-bilingual"></script>
+    <script src="script.js?v=20261219-bilingual"></script>
+    <script src="bilingual.js?v=20261219-bilingual"></script>
   </body>
 </html>

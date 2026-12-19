@@ -1,5 +1,5 @@
 // The original collection keeps its IDs. New issues travel with their ten-note batch.
-let pairLanguage = "en";
+
 const pairGuide = window.MGL_PAIR_GUIDE;
 const compassArt = `<svg viewBox="0 0 180 134" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
   <circle cx="125" cy="39" r="29" fill="#ecb17b" stroke="none"/>
@@ -18,20 +18,10 @@ function issueDate(day, zh = false) {
     {year:"numeric",month:"short",day:"numeric",timeZone:"UTC"}).format(new Date(day + "T12:00:00Z"));
 }
 
-function featureLatestPair() {
-  const latest = datedPairs()[0];
-  const lead = document.querySelector(".lead-pair");
-  lead.querySelector(".room-kicker").textContent = "East & West   /   " + issueDate(latest.date);
-  lead.querySelector("h2").textContent = latest.title;
-  lead.querySelector("p:not(.room-kicker)").textContent = latest.east.author + " & " + latest.west.author;
-  lead.querySelector("#coverStudy").innerHTML = compassArt;
-  lead.setAttribute("href", "#pairs/" + latest.slug);
-}
-
 function showReadingPair(key, scope) {
   const {index, owners, title, sideNote} = scope;
   const e = escapeHtml;
-  const zh = pairLanguage === "zh";
+  const zh = CN();
   const t = (en, cn) => zh ? cn : en;
   const daily = datedPairs();
   const original = library.pairs.map((record,i) =>
@@ -47,44 +37,31 @@ function showReadingPair(key, scope) {
     : p.ids.map(id => t(title(owners.get(id)),pairGuide.credits[id][0]))).join(t(" & "," × "));
   const href = p => "#pairs/" + p.slug;
   const bookLink = (slug, text) => `<a href="#book/${e(slug)}">${e(text)} <span aria-hidden="true">↗</span></a>`;
-  const sourceLink = (url, text) => `<a href="${e(safeSourceUrl(url))}" target="_blank" rel="noopener noreferrer">${e(text)}</a>`;
   function passage(side) {
-    const dailySide = pair.date && pair[side];
-    const id = pair.date ? pair.id+"-"+side : pair.ids[side==="east" ? 0 : 1];
-    let by, text, credit, background;
-    if (dailySide) {
-      const q = dailySide;
-      by = e(t(q.author,q.authorZh));
-      text = t(q.en,q.zh);
-      credit = [sourceLink(q.url,t(q.work,q.workZh)), e(t(q.date,q.dateZh)), e(t(q.locator,q.locatorZh)), e(t(q.version,q.versionZh))].join(" · ");
-      background = t(q.context,q.zhContext);
-    } else {
-      const quote = index.get(id), slug = owners.get(id), book = library.books[slug];
-      const details = quote.book ? quote : sideNote(id);
-      const audit = sourceAudit(quote,id);
-      const [author, work, date] = pairGuide.credits[id];
-      by = bookLink(slug,t(title(slug),author));
-      text = t(audit?.correctedEnglish || quote.en,quote.zh);
-      background = t(details.context,details.zhContext);
-      if (zh) {
-        const version = book.lang === "Classical Chinese" ? "古文原文" :
-          book.lang === "English" ? "本站中译" : "本站据英译本转译";
-        credit = [sourceLink(audit?.url || quote.url,work),e(date),version].join(" · ");
-      } else {
-        credit = sourceNotes(quote,book.name,id);
-      }
+    const id=pair.date?pair.id+"-"+side:pair.ids[side==="east"?0:1];
+    const q=pair.date?pair[side]:index.get(id);
+    const notes=pair.date||q.book?q:sideNote(id);
+    let by,source;
+    if(pair.date){
+      by=e(t(q.author,q.authorZh));
+      const version=side==="east"&&q.originalLanguage==="Classical Chinese"&&q.versionZh==="古文原文"?"古文原文，本站英译":q.versionZh;
+      const credit=[linkOut(q.url,t(q.work,q.workZh)),e(t(q.date,q.dateZh)),e(t(q.locator,q.locatorZh)),e(t(q.version,version))].join(" · ");
+      source=`<p class="quote-credit quote-source">${credit}</p>`;
+    }else{
+      const slug=owners.get(id),book=library.books[slug];
+      const [author,work,date]=pairGuide.credits[id];
+      by=bookLink(slug,t(title(slug),author));
+      if(zh) {
+        const version=book.lang==="Classical Chinese"?"古文原文，本站英译":book.lang==="English"?"英文原文，本站中译":"据英译本转译";
+        const audit=sourceAudit(q,id);
+        source=`<p class="quote-credit quote-source">${linkOut(audit?.url||q.url,work)} · ${e(date)} · ${version}</p>`;
+      }else source=sourceNotes(q,book.name,id);
     }
-    const source = !pair.date && !zh ? credit : `<p class="quote-credit quote-source">${credit}</p>`;
     return `<article class="passage pair-passage" data-passage="${e(id)}">
-      <header class="passage-head"><h3>${by}</h3>
-        ${reactionButtonForId(id,"like",t("Like","喜欢"),likeIconPath)}
-      </header>
-      <div class="quote-body">
-        <blockquote class="quote-text ${zh ? "quote-zh" : "quote-en"}">${e(text)}</blockquote>
-        ${source}
-      </div>
+      <header class="passage-head"><h3>${by}</h3>${feedback(id,false)}</header>
+      ${quoteBody(q,id,source)}
       <div class="passage-context"><h4 class="pair-label">${t("Background","作品背景")}</h4>
-        <p>${e(background)}</p></div>
+        <p>${e(t(notes.context,notes.zhContext))}</p></div>
     </article>`;
   }
   const link = p => `<a href="${href(p)}" ${p===pair ? 'aria-current="page"' : ""} title="${e(heading(p))}">
@@ -118,10 +95,6 @@ function showReadingPair(key, scope) {
           ${archiveButton}
           <div class="pair-edition"><p class="room-kicker">${t("East & West","中西对读")}</p>
           <span>${e(date)}</span></div>
-          <button type="button" class="pair-language" aria-label="${t("Switch to Chinese","切换为英文")}" title="${t("Switch to Chinese","切换为英文")}">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
-            <span lang="${t("zh-Hans","en")}">${t("中文","English")}</span>
-          </button>
         </div>
         <div class="pair-heading">
           <div><p class="pair-mobile-date">${e(date)}</p>
@@ -152,19 +125,13 @@ function showReadingPair(key, scope) {
       <input type="search" autocomplete="off" placeholder="${t("Search a title, author or date","搜索题目、作者或日期")}" aria-label="${t("Find a reading","搜索对读")}"/>
       <div class="archive-list"></div>
     </dialog>`;
-  const toggle = readingRoom.querySelector(".pair-language");
-  toggle.addEventListener("click", () => {
-    pairLanguage = zh ? "en" : "zh";
-    showReadingPair(pair.slug,scope);
-    readingRoom.querySelector(".pair-language").focus({preventScroll:true});
-  });
   const dialog = readingRoom.querySelector(".pair-archive");
   const input = dialog.querySelector("input"), list = dialog.querySelector(".archive-list");
   function fillArchive() {
     const term = input.value.toLocaleLowerCase().trim();
     const matches = all.filter(p => {
       const names = p.date ? [p.east,p.west].flatMap(s=>[s.author,s.authorZh,s.work,s.workZh])
-        : p.ids.flatMap(id=>[title(owners.get(id)),...pairGuide.credits[id],library.books[owners.get(id)].name]);
+        : p.ids.flatMap(id=>[title(owners.get(id)),...pairGuide.credits[id],library.books[owners.get(id)].name,library.books[owners.get(id)].by,library.books[owners.get(id)].cn]);
       return [p.title,p.zh,p.name,p.nameZh,p.date,...names].join(" ").toLocaleLowerCase().includes(term);
     });
     list.innerHTML = matches.map(p=>`<a href="${href(p)}" ${p===pair?'aria-current="page"':""}>

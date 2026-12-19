@@ -55,6 +55,8 @@ def sample_batch(day="2026-10-24", prefix=""):
     batch = {"schema_version": 1, "date": day, "timezone": importer.TIMEZONE,
              "expected_count": 10, "notes": notes}
     if day > importer.LAST_LEGACY_BATCH:
+        for i, note in enumerate(notes, 1):
+            note["reference"].update(authorZh=f"测试作者{i}", workZh="《测试作品》", dateZh="1900 年")
         batch["pair"] = sample_pair(day)
     return batch
 
@@ -98,6 +100,21 @@ class DailyQuoteTests(unittest.TestCase):
         self.assertEqual([q["category"] for q in expected["notes"]], [q["category"] for q in batch["notes"]])
         self.assertEqual((self.root / "daily-quotes.js").read_text(), importer.daily_script([expected]))
         self.assertEqual(importer.process(self.root, rebuild=True)["status"], "unchanged")
+
+    def test_dated_credits_are_required_in_both_languages_before_writing(self):
+        for field in importer.BILINGUAL_FIELDS:
+            batch = sample_batch("2026-12-20")
+            del batch["notes"][4]["reference"][field]
+            with self.subTest(missing=field), self.assertRaisesRegex(importer.ValidationError, field):
+                importer.process(self.root, self.candidate_file(batch))
+        for key, value in [("author", "作者"), ("workZh", "An English title"), ("dateZh", "1900 AD"),
+                           ("en", "只有中文"), ("zh", "English only"), ("source", "中文来源")]:
+            batch = sample_batch("2026-12-20")
+            note = batch["notes"][3]
+            (note if key in note else note["reference"])[key] = value
+            with self.subTest(field=key), self.assertRaisesRegex(importer.ValidationError, key):
+                importer.process(self.root, self.candidate_file(batch))
+        self.assertFalse((self.root / "daily-quotes.js").exists())
 
     def test_legacy_replay_preserves_history_but_cannot_seed_a_new_batch(self):
         batch = sample_batch("2026-12-19")
@@ -248,7 +265,7 @@ if (oldNotes !== JSON.stringify(after.result.slice(0, before.result.length))) th
 if (after.result.length !== before.result.length + 10) throw Error("Batch was not appended exactly once");
 if (after.result.slice(-10).some(note => "nl" in note)) throw Error("New notes unexpectedly have Dutch");
 vm.runInContext(source.slice(source.indexOf("function escapeHtml("), source.indexOf("function groupForQuote(")), after);
-vm.runInContext(source.slice(source.indexOf("function safeSourceUrl("), source.indexOf("function quoteCard(")), after);
+vm.runInContext(source.slice(source.indexOf("function safeSourceUrl("), source.indexOf("function artNoteKey(")), after);
 vm.runInContext("globalThis.rendered = sourceNotes(baseQuotes[baseQuotes.length - 1]);", after);
 if (after.rendered.includes("undefined") || !after.rendered.includes('Source: ') || after.rendered.includes('<details')) throw Error("Inline source note rendering failed");
 if (status.hidden || !status.textContent.includes("2026-10-24") || !status.textContent.includes("10")) throw Error("Latest update is absent");
