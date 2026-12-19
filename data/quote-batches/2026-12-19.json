@@ -1,0 +1,253 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-19",
+  "timezone": "Europe/Amsterdam",
+  "expected_count": 10,
+  "notes": [
+    {
+      "id": "daily-2026-12-19-01",
+      "zh": "记述人生容易，亲身经历却令人困惑。",
+      "en": "Life is easy to chronicle, but bewildering to practice",
+      "category": "Uncertainty",
+      "source": "E. M. Forster · A Room with a View · 1908",
+      "reference": {
+        "author": "E. M. Forster",
+        "work": "A Room with a View",
+        "date": "1908 first publication",
+        "locator": "Chapter XIV, How Lucy Faced the External Situation Bravely. Opening clause of the third sentence in the paragraph beginning “It is obvious enough for the reader”.",
+        "url": "https://www.gutenberg.org/cache/epub/2641/pg2641-images.html",
+        "sourceType": "Project Gutenberg, eBook 2641, English novel.",
+        "originalLanguage": "English",
+        "chineseStatus": "本次根据所列英语文本翻译，非原文或官方译文。",
+        "englishStatus": "英语原作长句的开头分句，在原文逗号前截取，未补句号。",
+        "originalText": "Life is easy to chronicle, but bewildering to practice",
+        "context": "读者一眼就看出露西爱上了谁。叙述者却提醒我们，身在其中的露西连自己的紧张意味着什么都还没弄明白。",
+        "question": "最近一次觉得别人的选择很简单时，我忽略了哪些只有当事人才知道的难处？",
+        "verification": "2026-12-19 核验。核读古登堡计划英文版第十四章，定位到叙述者比较读者与露西处境的段落，摘至 practice，后接逗号及下文。首版年份与大英图书馆作品条目一致。",
+        "additionalSources": [
+          {
+            "label": "British Library, first edition and publication history",
+            "url": "https://www.britishlibrary.cn/en/works/e-m-forster-s-a-room-with-a-view/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "daily-2026-12-19-02",
+      "zh": "在那里，心灵无所畏惧，人们昂首挺立；\n在那里，知识向所有人开放；",
+      "en": "Where the mind is without fear and the head is held high;\nWhere knowledge is free;",
+      "category": "Wisdom",
+      "source": "Rabindranath Tagore · Gitanjali 35 (author’s English translation) · 1913",
+      "reference": {
+        "author": "Rabindranath Tagore",
+        "work": "Gitanjali 35 (author’s English translation)",
+        "date": "1913 Macmillan English edition, pp. 27–28",
+        "locator": "Song Offerings, poem 35, lines 1–2. The University of Toronto text cites the 1913 London edition, pp. 27–28.",
+        "url": "https://www.gutenberg.org/cache/epub/7164/pg7164-images.html",
+        "sourceType": "Project Gutenberg, eBook 7164, and University of Toronto Libraries, Representative Poetry Online.",
+        "originalLanguage": "Bengali",
+        "chineseStatus": "本次根据作者的英语自译本翻译，未直接译自孟加拉语。",
+        "englishStatus": "泰戈尔本人从孟加拉语译出的英文版本，摘录首两行。年份指所核英译版本。",
+        "originalText": "Where the mind is without fear and the head is held high;\nWhere knowledge is free;",
+        "context": "诗人祈愿祖国能从狭隘的隔阂与僵化的习惯中醒来。开头两行把抬头的勇气和求知的自由放在一起。",
+        "question": "身边的人能否安心提问，坦然说出自己还不懂的事？",
+        "verification": "2026-12-19 核验。核读古登堡计划卷首的作者自译说明及第35首全文，并与多伦多大学诗歌档案的前两行、分号和1913年版本书目逐项比对。未核读孟加拉语底本。",
+        "additionalSources": [
+          {
+            "label": "University of Toronto, text and edition of Gitanjali 35",
+            "url": "https://rpo.library.utoronto.ca/content/gitanjali-35"
+          }
+        ]
+      }
+    },
+    {
+      "id": "daily-2026-12-19-03",
+      "zh": "明天，\n客人来时，\n我会坐在餐桌旁。",
+      "en": "Tomorrow,\nI’ll be at the table\nWhen company comes.",
+      "category": "Self",
+      "source": "Langston Hughes · I, Too (Collected Poems edition) · 1994",
+      "reference": {
+        "author": "Langston Hughes",
+        "work": "I, Too (Collected Poems edition)",
+        "date": "1994 copyright of The Collected Poems of Langston Hughes edition",
+        "locator": "Third stanza, first three lines, immediately after the stanza about being sent to the kitchen.",
+        "url": "https://poets.org/poem/i-too",
+        "sourceType": "Academy of American Poets, authorized text from The Collected Poems of Langston Hughes.",
+        "originalLanguage": "English",
+        "chineseStatus": "本次根据所列英语文本翻译，非原文或官方译文。",
+        "englishStatus": "英语原诗节选，沿用美国诗人学会获授权刊载的诗集版本。",
+        "originalText": "Tomorrow,\nI’ll be at the table\nWhen company comes.",
+        "context": "来客时，诗中的黑人叙述者被打发到厨房吃饭。他把自己重新写进明天的餐桌，也写进了美国的故事。",
+        "question": "在我们习以为常的座次里，谁还没有自己的位置？",
+        "verification": "2026-12-19 核验。核读美国诗人学会刊载的全诗，按 Tomorrow 起首的三行保留换行和标点。页脚列出诗集、遗产管理方版权及授权信息。1994年指诗集版权年份，不作为诗的首发年。",
+        "additionalSources": []
+      }
+    },
+    {
+      "id": "daily-2026-12-19-04",
+      "zh": "记住，你就是所有人，\n所有人也都是你。",
+      "en": "Remember you are all people and all people\nare you.",
+      "category": "Nature",
+      "source": "Joy Harjo · Remember · 1983",
+      "reference": {
+        "author": "Joy Harjo",
+        "work": "Remember",
+        "date": "1983 copyright in She Had Some Horses, reprinted on 2016-04-21",
+        "locator": "Poem in Your Pocket Day 2016, PDF p. 7, two lines between the passages about the wind and the universe.",
+        "url": "https://poets.org/sites/default/files/PoemInPocketDay_2016.pdf",
+        "sourceType": "Academy of American Poets, authorized reprint from She Had Some Horses, by permission of W. W. Norton.",
+        "originalLanguage": "English",
+        "chineseStatus": "本次根据所列英语文本翻译，非原文或官方译文。",
+        "englishStatus": "英语原诗节选，按2016年授权重印页保留分行。",
+        "originalText": "Remember you are all people and all people\nare you.",
+        "context": "诗人从出生时的天空写到家人、土地、风和语言。在这一连串提醒里，人也能从别人的生命中认出自己。",
+        "question": "如果那件事发生在我身上，我希望旁人怎么做？",
+        "verification": "2026-12-19 核验。核读美国诗人学会2016年诗歌选页第7页原图，确认作者、风与宇宙两段之间的分行、1983年版权和诺顿授权。所核版本在 Remember 后没有 that。",
+        "additionalSources": []
+      }
+    },
+    {
+      "id": "daily-2026-12-19-05",
+      "zh": "偏见无论出现在哪里，都会遮蔽真相。",
+      "en": "And no matter where you run into it, prejudice obscures the truth.",
+      "category": "Wisdom",
+      "source": "Juror No. 8 · Twelve Angry Men (screenplay) · 1957",
+      "reference": {
+        "author": "Juror No. 8",
+        "work": "Twelve Angry Men (screenplay)",
+        "date": "1957 film, screenplay by Reginald Rose",
+        "locator": "Reginald Rose, shot 315, medium close-up of Juror No. 8 after Juror No. 10’s outburst. Printed p. 316, PDF p. 159, second sentence.",
+        "url": "https://assets.scriptslug.com/live/pdf/scripts/12-angry-men-1957.pdf",
+        "sourceType": "English film screenplay by Reginald Rose, scanned text archived by Script Slug.",
+        "originalLanguage": "English",
+        "chineseStatus": "本次根据所列英语文本翻译，非原文或官方译文。",
+        "englishStatus": "英语电影剧本中八号陪审员的台词，按扫描本摘录。",
+        "originalText": "And no matter where you run into it, prejudice obscures the truth.",
+        "context": "十号陪审员发表带有偏见的言论，其他人陆续转身离开。八号陪审员让大家重新想想，成见会怎样左右他们对证据的判断。",
+        "question": "若把当事人的身份换掉，面对同样的证据，我还会得出相同的结论吗？",
+        "verification": "2026-12-19 核验。逐字对照剧本扫描页第316页第315镜的角色编号与第二句，并核对封面编剧和剧本档案所列影片年份。所引为英语剧本台词，未按成片字幕改写。",
+        "additionalSources": [
+          {
+            "label": "Script Slug, film year and screenwriter",
+            "url": "https://www.scriptslug.com/script/12-angry-men-1957"
+          }
+        ]
+      }
+    },
+    {
+      "id": "daily-2026-12-19-06",
+      "zh": "我们爱着已经离世的人……这又有什么社会效用呢？",
+      "en": "We love people who’ve died ... where’s the social utility in that?",
+      "category": "Relationships",
+      "source": "Amelia Brand · Interstellar (published screenplay) · 2014",
+      "reference": {
+        "author": "Amelia Brand",
+        "work": "Interstellar (published screenplay)",
+        "date": "2014-11 Faber & Faber screenplay edition",
+        "locator": "Jonathan Nolan and Christopher Nolan, printed p. 85, PDF p. 86. BRAND replies to COOPER during the debate over Edmunds’ planet.",
+        "url": "https://assets.scriptslug.com/live/pdf/scripts/interstellar-2014.pdf",
+        "sourceType": "Script Slug copy of Interstellar: The Complete Screenplay with Selected Storyboards, Faber & Faber, 2014.",
+        "originalLanguage": "English",
+        "chineseStatus": "本次根据所列英语文本翻译，非原文或官方译文。",
+        "englishStatus": "英语出版剧本中的角色台词，未将剧本当作成片录音逐字稿。",
+        "originalText": "We love people who’ve died ... where’s the social utility in that?",
+        "context": "船员们争论下一站该去哪里。库珀说爱有抚养孩子、维系关系的作用，布兰德以对逝者的爱追问这个解释的限度。",
+        "question": "你为一位已经离去的人保留了什么习惯？它对你意味着什么？",
+        "verification": "2026-12-19 核验。核对剧本封面的两位编剧、出版社与版本日期，并逐字查看印刷页85的 BRAND 与 COOPER 对话。原句中间保留两侧带空格的三个英文句点。",
+        "additionalSources": []
+      }
+    },
+    {
+      "id": "daily-2026-12-19-07",
+      "zh": "我们可以敞开心怀，接收来自四面八方的信息，来自我们周围整个世界的信息。",
+      "en": "We’re able to be open to information that’s coming from lots of different sources, information that’s coming from the world all around us.",
+      "category": "Attention",
+      "source": "Alison Gopnik · The Evolutionary Power of Children and Teenagers (On Being) · 2020",
+      "reference": {
+        "author": "Alison Gopnik",
+        "work": "The Evolutionary Power of Children and Teenagers (On Being)",
+        "date": "2020-01-23 official transcript update",
+        "locator": "Krista Tippett interview, Ms. Gopnik’s reply beginning “Absolutely. That’s right.” after the exchange about civilization and focused attention.",
+        "url": "https://onbeing.org/programs/alison-gopnik-the-evolutionary-power-of-children-and-teenagers/",
+        "sourceType": "On Being with Krista Tippett, official English interview transcript.",
+        "originalLanguage": "English",
+        "chineseStatus": "本次根据所列英语文本翻译，非原文或官方译文。",
+        "englishStatus": "英语访谈原话，按节目官方文字稿摘录。",
+        "originalText": "We’re able to be open to information that’s coming from lots of different sources, information that’s coming from the world all around us.",
+        "context": "戈普尼克谈到，成年人专心完成任务时，注意的范围会变窄。暂时放下下一步要做什么的问题，我们便有余地像孩子那样探索。",
+        "question": "上一次没有带着任务去散步时，你留意到了什么？",
+        "verification": "2026-12-19 核验。核读 On Being 节目逐字稿中戈普尼克对探索和专注两种状态的说明，对照发言人标签及完整句子。日期采用节目页的更新日期，未推定录制日期。",
+        "additionalSources": []
+      }
+    },
+    {
+      "id": "daily-2026-12-19-08",
+      "zh": "有时候，爱需要勇气。哪怕只是在你关心的人身边，成为自己应该成为的那个人。",
+      "en": "Sometimes it takes courage to love, to just be who you should be to the people you care about.",
+      "category": "Relationships",
+      "source": "Bryan Stevenson · Finding the Courage for What’s Redemptive (On Being) · 2020",
+      "reference": {
+        "author": "Bryan Stevenson",
+        "work": "Finding the Courage for What’s Redemptive (On Being)",
+        "date": "2020-12-03 original broadcast, transcript updated 2021-11-04",
+        "locator": "Krista Tippett interview, end of Stevenson’s response about Rosa Parks and Johnnie Carr, just before Tippett asks about his dedication to his work.",
+        "url": "https://onbeing.org/programs/bryan-stevenson-finding-the-courage-for-whats-redemptive/",
+        "sourceType": "On Being with Krista Tippett, official English interview transcript.",
+        "originalLanguage": "English",
+        "chineseStatus": "本次根据所列英语文本翻译，非原文或官方译文。",
+        "englishStatus": "英语访谈原话，按节目官方文字稿摘录。",
+        "originalText": "Sometimes it takes courage to love, to just be who you should be to the people you care about.",
+        "context": "史蒂文森回忆罗莎·帕克斯和约翰妮·卡尔提醒他，争取公正既让人疲倦，也需要勇气。他由此谈到亲密关系里同样需要的勇气。",
+        "question": "有哪一句该对亲近的人说的话，我一直没有勇气开口？",
+        "verification": "2026-12-19 核验。核对 On Being 标注的首播日与更新日，读至访谈中讲述两位前辈的段落结尾。此句是史蒂文森自己的感想，前面两人的引语未收入摘录。",
+        "additionalSources": []
+      }
+    },
+    {
+      "id": "daily-2026-12-19-09",
+      "zh": "别怕去争取和平，哪怕你的声音很微弱。",
+      "en": "Be not afraid to seek peace, even if your voice may be small.",
+      "category": "Growth",
+      "source": "Ellen Johnson Sirleaf · A Voice for Freedom! (Nobel Lecture) · 2011",
+      "reference": {
+        "author": "Ellen Johnson Sirleaf",
+        "work": "A Voice for Freedom! (Nobel Lecture)",
+        "date": "2011-12-10 Nobel Peace Prize lecture, Oslo City Hall",
+        "locator": "Oslo City Hall, paragraph addressing her sisters and brothers, between the appeals to denounce injustice and to demand peace.",
+        "url": "https://www.nobelprize.org/prizes/peace/2011/johnson_sirleaf/lecture/",
+        "sourceType": "NobelPrize.org, official English text of the 2011 Nobel Peace Prize lecture.",
+        "originalLanguage": "English",
+        "chineseStatus": "本次根据所列英语文本翻译，非原文或官方译文。",
+        "englishStatus": "英语演讲原句，依据诺贝尔奖官网正文。",
+        "originalText": "Be not afraid to seek peace, even if your voice may be small.",
+        "context": "回顾利比里亚女性为和平付出的努力时，瑟利夫向那些担心自己人微言轻的人发出邀请，希望她们也能参与和平进程。",
+        "question": "当分歧让人不愿开口时，我能说哪一句话，让双方愿意继续听下去？",
+        "verification": "2026-12-19 核验。核对诺贝尔奖官网的演讲标题、讲者、奥斯陆地点与日期，核读面向听众的连续呼吁，选取其中关于寻求和平的一整句。",
+        "additionalSources": []
+      }
+    },
+    {
+      "id": "daily-2026-12-19-10",
+      "zh": "人类自身已成为我们最大的危险，也是我们唯一的希望。",
+      "en": "Man himself has become our greatest hazard and our only hope.",
+      "category": "Wisdom",
+      "source": "John Steinbeck · Nobel Banquet Speech · 1962",
+      "reference": {
+        "author": "John Steinbeck",
+        "work": "Nobel Banquet Speech",
+        "date": "1962-12-10 Nobel Banquet, Stockholm City Hall",
+        "locator": "Stockholm City Hall, near the end of the banquet speech, immediately after the appeal to seek responsibility and wisdom in ourselves.",
+        "url": "https://www.nobelprize.org/prizes/literature/1962/steinbeck/speech/",
+        "sourceType": "NobelPrize.org, official English text of the Nobel Banquet speech.",
+        "originalLanguage": "English",
+        "chineseStatus": "本次根据所列英语文本翻译，非原文或官方译文。",
+        "englishStatus": "英语晚宴致辞原句，依据诺贝尔奖官网正文。",
+        "originalText": "Man himself has become our greatest hazard and our only hope.",
+        "context": "斯坦贝克谈到人类掌握的破坏力，追问人的责任和智慧能否跟得上自己获得的力量。",
+        "question": "最近我获得了什么新的能力？用好它，需要我多承担哪一份责任？",
+        "verification": "2026-12-19 核验。核对诺贝尔奖官网所列晚宴致辞的日期和地点，核读末段关于人类力量与责任的论述，摘录结尾改述《约翰福音》之前的句子。",
+        "additionalSources": []
+      }
+    }
+  ]
+}
