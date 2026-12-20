@@ -2,9 +2,9 @@
 window.MINIGROW_DAILY_QUOTES = {
   "schema_version": 1,
   "timezone": "Europe/Amsterdam",
-  "updated_on": "2026-12-19",
+  "updated_on": "2026-12-20",
   "latest_count": 10,
-  "total_count": 160,
+  "total_count": 170,
   "batches": [
     {
       "date": "2026-10-24",
@@ -68,6 +68,10 @@ window.MINIGROW_DAILY_QUOTES = {
     },
     {
       "date": "2026-12-19",
+      "count": 10
+    },
+    {
+      "date": "2026-12-20",
       "count": 10
     }
   ],
@@ -3982,6 +3986,360 @@ window.MINIGROW_DAILY_QUOTES = {
         "question": "最近我获得了什么新的能力？用好它，需要我多承担哪一份责任？",
         "verification": "2026-12-19 核验。核对诺贝尔奖官网所列晚宴致辞的日期和地点，核读末段关于人类力量与责任的论述，摘录结尾改述《约翰福音》之前的句子。",
         "additionalSources": []
+      }
+    },
+    {
+      "id": "daily-2026-12-20-01",
+      "zh": "关心世人，才是我的本职。",
+      "en": "Mankind was my business.",
+      "category": "Freedom & Justice",
+      "source": "Jacob Marley (Charles Dickens) · A Christmas Carol · 1843",
+      "reference": {
+        "author": "Jacob Marley (Charles Dickens)",
+        "work": "A Christmas Carol",
+        "date": "1843",
+        "locator": "Stave One, Marley’s Ghost. Marley replies to Scrooge’s praise of his business sense, immediately after the exclamation “Business!”",
+        "url": "https://www.gutenberg.org/files/46/46-h/46-h.htm",
+        "sourceType": "Project Gutenberg eBook 46, English novella, illustrated by John Leech.",
+        "originalLanguage": "English",
+        "chineseStatus": "本站据所引英文原文翻译。",
+        "englishStatus": "英语原作中马利鬼魂的对白，摘取一个完整句子。",
+        "originalText": "Mankind was my business.",
+        "context": "斯克鲁奇夸亡故的合伙人马利生前很会做生意。马利听见“生意”二字，却想起自己一生从多少穷人身边低着头走过。",
+        "question": "哪一件我惯说“不归我管”的事，其实有人正等我搭把手？",
+        "verification": "2026-12-20 核验。核对古登堡计划第 46 号电子书的初版书影说明、序言日期及第一节对话。说话者为马利的鬼魂，下一句说的是公共福祉。译文取 business 的职责义，背景交代双关。",
+        "authorZh": "雅各布·马利（查尔斯·狄更斯笔下的人物）",
+        "workZh": "《圣诞颂歌》",
+        "dateZh": "1843 年",
+        "additionalSources": []
+      }
+    },
+    {
+      "id": "daily-2026-12-20-02",
+      "zh": "要是她没来，准会有人留意到的。毕竟，这场演出也有她一份。",
+      "en": "No doubt somebody would have noticed if she hadn’t been there; she was part of the performance after all.",
+      "category": "Relationships",
+      "source": "Katherine Mansfield · “Miss Brill” in The Garden Party and Other Stories · 1922 collection",
+      "reference": {
+        "author": "Katherine Mansfield",
+        "work": "“Miss Brill” in The Garden Party and Other Stories",
+        "date": "1922 collection",
+        "locator": "“Miss Brill”, park concert, second sentence of the paragraph beginning “Even she had a part”.",
+        "url": "https://www.gutenberg.org/files/1429/1429-h/1429-h.htm",
+        "sourceType": "Project Gutenberg eBook 1429, English short story. Collection date checked against the Constable edition.",
+        "originalLanguage": "English",
+        "chineseStatus": "本站据所引英文原文翻译。",
+        "englishStatus": "英语原作，以第三人称写出布里尔小姐心里的确信。",
+        "originalText": "No doubt somebody would have noticed if she hadn’t been there; she was part of the performance after all.",
+        "context": "每周日坐在公园长椅上的布里尔小姐，忽然觉得大家都在同一出戏里。随后她却听见身边的年轻人嫌她碍事。",
+        "question": "那个每次聚会都坐在边上的人，上一次缺席时，有谁给她打了电话？",
+        "verification": "2026-12-20 核验。核读古登堡计划第 1429 号电子书〈Miss Brill〉，对照乐队演奏、舞台想象与随后长椅上的对话。核对 Constable 版版权页和目录，1922 年指作品集初版，目录列该篇始于第 199 页。",
+        "authorZh": "凯瑟琳·曼斯菲尔德",
+        "workZh": "《园会及其他故事》中的〈布里尔小姐〉",
+        "dateZh": "1922 年结集",
+        "additionalSources": [
+          {
+            "label": "Constable edition, publication page and contents",
+            "url": "https://en.wikisource.org/wiki/The_Garden_Party"
+          }
+        ]
+      }
+    },
+    {
+      "id": "daily-2026-12-20-03",
+      "zh": "啊，有巨人般的力量固然好，\n可要是像巨人那样动用它，\n就是暴虐了。",
+      "en": "O, it is excellent\nTo have a giant’s strength, but it is tyrannous\nTo use it like a giant.",
+      "category": "Strategy & Power",
+      "source": "Isabella (William Shakespeare) · Measure for Measure · c. 1603–1604",
+      "reference": {
+        "author": "Isabella (William Shakespeare)",
+        "work": "Measure for Measure",
+        "date": "c. 1603–1604",
+        "locator": "Act 2, scene 2, lines 135–137, Folger through lines 0870–0872. Isabella to Angelo.",
+        "url": "https://www.folger.edu/explore/shakespeares-works/measure-for-measure/read/2/2/",
+        "sourceType": "Folger Shakespeare Library, online English play text.",
+        "originalLanguage": "English",
+        "chineseStatus": "本站据所引英文原文翻译。",
+        "englishStatus": "据福尔杰莎士比亚图书馆英文版摘录，保留诗行，省去排版行号。",
+        "originalText": "O, it is excellent\nTo have a giant’s strength, but it is tyrannous\nTo use it like a giant.",
+        "context": "安哲鲁坚持次日处死伊莎贝拉的哥哥。她当面提醒这位掌权者，有权判决和非得把权力用到尽头，是两件事。",
+        "question": "最近一次我有权说了算的时候，给对方留下了多少申辩的余地？",
+        "verification": "2026-12-20 核验。核对福尔杰版第二幕第二场，确认伊莎贝拉从第 135 行中段起的完整一句及前后说话人。皇家莎士比亚剧团将创作时间定在 1603 年末或 1604 年，最早有记录的演出在 1604 年，初刊于 1623 年。",
+        "authorZh": "伊莎贝拉（威廉·莎士比亚笔下的人物）",
+        "workZh": "《一报还一报》",
+        "dateZh": "约 1603 至 1604 年",
+        "additionalSources": [
+          {
+            "label": "Royal Shakespeare Company, dating and first performance",
+            "url": "https://www.rsc.org.uk/measure-for-measure/about-the-play/dates-and-sources"
+          }
+        ]
+      }
+    },
+    {
+      "id": "daily-2026-12-20-04",
+      "zh": "就连春天自己，在黎明醒来时，\n也几乎不会察觉我们已经消失。",
+      "en": "And Spring herself, when she woke at dawn,\nWould scarcely know that we were gone.",
+      "category": "Attention & Nature",
+      "source": "Sara Teasdale · “There Will Come Soft Rains” · 1920 collection",
+      "reference": {
+        "author": "Sara Teasdale",
+        "work": "“There Will Come Soft Rains”",
+        "date": "1920 collection",
+        "locator": "“There Will Come Soft Rains” (War Time), lines 11–12, final couplet. Section VIII of Flame and Shadow.",
+        "url": "https://poets.org/poem/there-will-come-soft-rains",
+        "sourceType": "Academy of American Poets, text from The Language of Spring, ed. Robert Atwan, Beacon Press, 2003. Also checked in Flame and Shadow.",
+        "originalLanguage": "English",
+        "chineseStatus": "本站据所引英文原文翻译。",
+        "englishStatus": "英语原诗末两行，保留原分行和 Spring 的大写。",
+        "originalText": "And Spring herself, when she woke at dawn,\nWould scarcely know that we were gone.",
+        "context": "雨落下来，燕子盘旋，青蛙夜鸣。直到诗的后半段，读者才发现，这个春天可能来在一场让人类彻底消失的战争之后。",
+        "question": "今天经过家门口时，我留意到哪一种生灵正按自己的时令生活？",
+        "verification": "2026-12-20 核验。对照美国诗人学会全文与古登堡计划第 591 号电子书第八部分首诗，两版结尾一致。另核麦克米伦版《火与影》书名页的 1920 年。页面标示的 2003 年是后出的选本年份。",
+        "authorZh": "萨拉·蒂斯代尔",
+        "workZh": "《细雨将至》",
+        "dateZh": "1920 年结集",
+        "additionalSources": [
+          {
+            "label": "Flame and Shadow, section VIII, Project Gutenberg",
+            "url": "https://www.gutenberg.org/cache/epub/591/pg591.html.utf8"
+          },
+          {
+            "label": "Macmillan collection, 1920 title page",
+            "url": "https://en.wikisource.org/wiki/Flame_and_Shadow"
+          }
+        ]
+      }
+    },
+    {
+      "id": "daily-2026-12-20-05",
+      "zh": "塔利先生，历史不只是过去。它也是对当下的一种解释。",
+      "en": "History is not merely the past, Mr. Tully. It’s an explanation of the present.",
+      "category": "Logic & Judgment",
+      "source": "Paul Hunham · The Holdovers · 2023",
+      "reference": {
+        "author": "Paul Hunham",
+        "work": "The Holdovers",
+        "date": "2023",
+        "locator": "David Hemingson, screenplay p. 78 (PDF p. 79). Boston Fine Arts Museum, Paul to Angus Tully by the Greek ceramics.",
+        "url": "https://assets.scriptslug.com/live/pdf/scripts/the-holdovers-2023.pdf#page=79",
+        "sourceType": "Film screenplay by David Hemingson, HOLDOVERS – FOCUS112923, preserved by Script Slug.",
+        "originalLanguage": "English",
+        "chineseStatus": "本站据所引英文原文翻译。",
+        "englishStatus": "英语剧本原对白，合并排版折行，未以成片字幕替代剧本文字。",
+        "originalText": "History is not merely the past, Mr. Tully. It’s an explanation of the present.",
+        "context": "安格斯只想快点逛完博物馆。洪纳姆指着一只希腊陶瓶，让他看看自以为这一代人才有的冲动，早已被人画在了上面。",
+        "question": "眼下困扰我的一条规定，当初是为了解决什么问题才定下来的？",
+        "verification": "2026-12-20 核验。核对剧本标题页、保罗出场时的全名和第 77 至 78 页博物馆场景。摘录保罗指向展品后这段话的末两句。发行方 Focus Features 的影片页列明编剧及 2023 年上映日期。",
+        "authorZh": "保罗·洪纳姆",
+        "workZh": "《留校联盟》",
+        "dateZh": "2023 年",
+        "additionalSources": [
+          {
+            "label": "Focus Features, film credits and release date",
+            "url": "https://www.focusfeatures.com/the-holdovers"
+          }
+        ]
+      }
+    },
+    {
+      "id": "daily-2026-12-20-06",
+      "zh": "我想做那个展开想象的人，而不是别人想象出来的那个形象。",
+      "en": "I want to be the one imagining, not the idea itself.",
+      "category": "Self & Growth",
+      "source": "Barbie · Barbie · 2023",
+      "reference": {
+        "author": "Barbie",
+        "work": "Barbie",
+        "date": "2023",
+        "locator": "Greta Gerwig and Noah Baumbach, final shooting script p. 112 (PDF p. 113). Barbie to Ruth, just before asking permission to become human.",
+        "url": "https://assets.scriptslug.com/live/pdf/scripts/barbie-2023.pdf#page=113",
+        "sourceType": "Film screenplay by Greta Gerwig and Noah Baumbach, final shooting script, Script Slug copy.",
+        "originalLanguage": "English",
+        "chineseStatus": "本站据所引英文原文翻译。",
+        "englishStatus": "英语拍摄剧本中芭比的原对白，合并排版折行。",
+        "originalText": "I want to be the one imagining, not the idea itself.",
+        "context": "露丝刚说完做人会有多不舒服，也会有生命的终点。芭比说出想自己想象的愿望，下一刻却又问创造她的人，自己有没有这个许可。",
+        "question": "我已经想清楚要做的哪件事，还在等一个其实不必等的许可？",
+        "verification": "2026-12-20 核验。核对剧本署名和第 112 页 BARBIE MARGOT 对露丝的回答，与华纳颁奖季剧本存档的相应句子一致。所链接的剧本副本可直接打开。美国电影艺术与科学学院第 96 届记录确认两位编剧及影片所属的 2023 年。",
+        "authorZh": "芭比",
+        "workZh": "《芭比》",
+        "dateZh": "2023 年",
+        "additionalSources": [
+          {
+            "label": "Academy of Motion Picture Arts and Sciences, 2023 films and screenplay credits",
+            "url": "https://www.oscars.org/oscars/ceremonies/2024"
+          }
+        ]
+      }
+    },
+    {
+      "id": "daily-2026-12-20-07",
+      "zh": "翻开书页，寂静已经在那里了。",
+      "en": "When you open the page, there’s already silence.",
+      "category": "Reading & Creativity",
+      "source": "Ada Limón · “To Be Made Whole” · On Being · February 16, 2023",
+      "reference": {
+        "author": "Ada Limón",
+        "work": "“To Be Made Whole” · On Being",
+        "date": "February 16, 2023",
+        "locator": "Interview with Krista Tippett. In the answer about the physical experience of poetry, after the discussion of pauses, line breaks and blank spaces.",
+        "url": "https://onbeing.org/programs/ada-limon-to-be-made-whole/",
+        "sourceType": "The On Being Project, published English interview transcript, original air date.",
+        "originalLanguage": "English",
+        "chineseStatus": "本站据所引英文原文翻译。",
+        "englishStatus": "节目英文访谈实录中的一句谈话，不是诗行。",
+        "originalText": "When you open the page, there’s already silence.",
+        "context": "主持人谈到读诗时身体也在参与。利蒙从换气和断行说起，讲到纸上的空白如何给读者留出走进诗里的地方。",
+        "question": "上一次读诗时，哪一处停顿让我听见了字面以外的东西？",
+        "verification": "2026-12-20 核验。核对节目原播日期、嘉宾及克里斯塔·蒂佩特谈阅读感受后的答话。原句在利蒙谈诗页的留白之后、问读者如何面对安静之前。",
+        "authorZh": "阿达·利蒙",
+        "workZh": "《论存在》访谈〈成为完整的人〉",
+        "dateZh": "2023 年 2 月 16 日",
+        "additionalSources": []
+      }
+    },
+    {
+      "id": "daily-2026-12-20-08",
+      "zh": "想为环境做点什么，得先看清哪些联系被切断了。",
+      "en": "If you’re going to do anything for the environment, you have to see what has been disconnected.",
+      "category": "Attention & Nature",
+      "source": "Wangari Maathai · “Marching with Trees” · On Being · April 6, 2006",
+      "reference": {
+        "author": "Wangari Maathai",
+        "work": "“Marching with Trees” · On Being",
+        "date": "April 6, 2006",
+        "locator": "Interview with Krista Tippett. Last sentence of the reply about the two trees that survived in downtown Nairobi, after the question about planting seven trees.",
+        "url": "https://onbeing.org/programs/wangari-maathai-marching-with-trees/",
+        "sourceType": "The On Being Project, English interview transcript. First broadcast April 6, 2006, page updated April 18, 2019.",
+        "originalLanguage": "English",
+        "chineseStatus": "本站据所引英文原文翻译。",
+        "englishStatus": "英文访谈实录原句，日期为节目首播日。",
+        "originalText": "If you’re going to do anything for the environment, you have to see what has been disconnected.",
+        "context": "马塔伊回忆在内罗毕种下七棵树，活下来两棵。她接着讲种树怎样同时回应水土流失、妇女缺柴和家庭食物不足的问题。",
+        "question": "一条街上的树被砍掉后，除了少了树荫，还有谁的日常路线会跟着变？",
+        "verification": "2026-12-20 核验。核读节目页首播与更新日期、主持人克里斯塔·蒂佩特问及七棵树的段落，以及马塔伊谈护土、柴薪和果树的下一段回答。所引为访谈中的独立句子，与此前收录的获奖演讲不同。",
+        "authorZh": "旺加里·马塔伊",
+        "workZh": "《论存在》访谈〈带着树苗去游行〉",
+        "dateZh": "2006 年 4 月 6 日",
+        "additionalSources": []
+      }
+    },
+    {
+      "id": "daily-2026-12-20-09",
+      "zh": "没有同胞情谊，平等与自由就只有几层油漆那么薄。",
+      "en": "Without fraternity equality and liberty will be no deeper than coats of paint.",
+      "category": "Freedom & Justice",
+      "source": "B. R. Ambedkar · Closing Speech to the Constituent Assembly of India · November 25, 1949",
+      "reference": {
+        "author": "B. R. Ambedkar",
+        "work": "Closing Speech to the Constituent Assembly of India",
+        "date": "November 25, 1949",
+        "locator": "Constituent Assembly Debates, volume XI, 25 November 1949, intervention 11.165.328, final sentence.",
+        "url": "https://www.constitutionofindia.net/debates/25-nov-1949/#130321",
+        "sourceType": "Constitution of India, digital Constituent Assembly Debates, checked against the Supreme Court of India transcript.",
+        "originalLanguage": "English",
+        "chineseStatus": "本站据所引英文原文翻译。",
+        "englishStatus": "英文会议记录原句，依照所核两份文本保留标点。",
+        "originalText": "Without fraternity equality and liberty will be no deeper than coats of paint.",
+        "context": "安贝德卡尔刚谈到种姓如何把人隔开。他担心，即使每人手中都有一票，日常生活里也未必有人愿意把彼此当作平等的同胞。",
+        "question": "在一个人人都有发言权的场合，谁一开口就容易被打断？我上次做了什么？",
+        "verification": "2026-12-20 核验。核对 1949 年 11 月 25 日制宪会议英文记录 11.165.325 至 11.165.328 及印度最高法院存档，摘取 11.165.328 末句。两版在 fraternity 后都没有逗号，发言人为 B. R. Ambedkar。",
+        "authorZh": "比·拉·安贝德卡尔",
+        "workZh": "《在印度制宪会议上的总结发言》",
+        "dateZh": "1949 年 11 月 25 日",
+        "additionalSources": [
+          {
+            "label": "Supreme Court of India, closing speech transcript",
+            "url": "https://api.sci.gov.in/AMB/pdf/Closing%20speech%2025%20Nov%201949.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "daily-2026-12-20-10",
+      "zh": "一个国家的记忆究竟是什么？它们存放在哪里？又是怎样被塑造和掌控的？",
+      "en": "What exactly are the memories of a nation? Where are they kept? How are they shaped and controlled?",
+      "category": "Time & Loss",
+      "source": "Kazuo Ishiguro · My Twentieth Century Evening – and Other Small Breakthroughs · December 7, 2017",
+      "reference": {
+        "author": "Kazuo Ishiguro",
+        "work": "My Twentieth Century Evening – and Other Small Breakthroughs",
+        "date": "December 7, 2017",
+        "locator": "Nobel Lecture in Literature, Stockholm. Three consecutive questions in the paragraph beginning “I found myself giving a quite unprepared answer”, on an exchange with a Tokyo audience.",
+        "url": "https://www.nobelprize.org/prizes/literature/2017/ishiguro/lecture/",
+        "sourceType": "Nobel Prize, official English lecture and Nobel Foundation text, printed p. 11.",
+        "originalLanguage": "English",
+        "chineseStatus": "本站据所引英文原文翻译。",
+        "englishStatus": "英语演讲稿连续三问，出自作者回述的一次现场问答。",
+        "originalText": "What exactly are the memories of a nation? Where are they kept? How are they shaped and controlled?",
+        "context": "一位东京听众问，石黑一雄今后还会不会写那些不愿面对往事的人。他脱口而出，想把这个问题放大到一个群体，甚至整个国家。",
+        "question": "如果只看我长大的地方留下的纪念碑，谁的故事会从记忆里消失？",
+        "verification": "2026-12-20 核验。核读诺贝尔奖官网演讲正文及英文讲稿中东京听众提问后的段落，三问连续，紧接个人与国家记忆的比较。官网注明演讲于 2017 年 12 月 7 日在斯德哥尔摩瑞典学院发表。",
+        "authorZh": "石黑一雄",
+        "workZh": "《我的二十世纪之夜及其他小突破》",
+        "dateZh": "2017 年 12 月 7 日",
+        "additionalSources": [
+          {
+            "label": "Nobel Foundation, English lecture text, passage on collective memory",
+            "url": "https://www.nobelprize.org/uploads/2018/06/ishiguro-lecture_en.pdf#page=13"
+          }
+        ]
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "id": "pair-2026-12-20",
+      "name": "Room to Grow",
+      "nameZh": "成长的节奏",
+      "title": "When does helping someone grow turn into rushing them?",
+      "zh": "什么时候，帮一个人成长变成了催他快一点？",
+      "comparison": "Mencius gives us wilted shoots, Rousseau a tasteless fruit. Both show how the urge to see results can spoil the very thing we tend. Mencius asks how we cultivate our own character. Rousseau asks whose timetable a child is being made to follow.",
+      "comparisonZh": "孟子笔下，苗枯了。卢梭笔下，果子没了滋味。两人都看到，急着要成果，反倒会伤了自己用心照料的东西。孟子关心人怎样涵养自己的品性，卢梭追问孩子被催着赶的究竟是谁的时间表。",
+      "metaphor": "The zipper and the bus",
+      "metaphorZh": "拉链和公交车",
+      "modern": "Your child is trying to zip up a coat. The bus is three minutes away. You can hold the fabric clear of the teeth or pull the zipper up yourself. Tomorrow, the most helpful thing you do might be to start getting ready five minutes earlier.",
+      "modernZh": "孩子正在学着拉外套的拉链，公交车还有三分钟就到。你可以帮忙把快要卡住的布边拨开，也可以一把替孩子拉到顶。到了明天，最管用的帮忙，也许是早五分钟开始准备出门。",
+      "ask": "The last time you took over a task for someone else, which of you was in a hurry?",
+      "askzh": "上一次你伸手替别人做完一件事，是谁在赶时间？",
+      "east": {
+        "author": "Mencius",
+        "authorZh": "孟子",
+        "work": "Mencius",
+        "workZh": "《孟子》",
+        "date": "Warring States period",
+        "dateZh": "战国时期",
+        "locator": "Gongsun Chou I · 2A2",
+        "locatorZh": "〈公孙丑上〉第二章",
+        "originalLanguage": "Classical Chinese",
+        "version": "Classical Chinese text · MiniGrowLab English translation",
+        "versionZh": "维基文库古文原文，本站英译",
+        "url": "https://zh.wikisource.org/zh-hant/%E5%AD%9F%E5%AD%90/%E5%85%AC%E5%AD%AB%E4%B8%91%E4%B8%8A#2",
+        "en": "Those who see no point in the work leave the seedlings unweeded. Those who force growth tug at the shoots, doing harm instead of good.",
+        "zh": "以為無益而舍之者，不耘苗者也。助之長者，揠苗者也，非徒無益，而又害之。",
+        "context": "Asked about the moral strength that grows from acting rightly, Mencius tells of a man in Song who tugs at his seedlings to make them taller. His son runs out and finds them withered. Mencius also warns against letting weeds take over.",
+        "zhContext": "公孙丑问起浩然之气，孟子说它要靠一次次行义来涵养。他讲了一个宋人的故事，那人嫌禾苗长得慢，把苗一棵棵往上拔，儿子赶去一看，苗都枯了。故事讲完，孟子又提醒人别把田里的草也撂着不管。",
+        "verification": "2026-12-20 核对维基文库繁体本〈公孫丑上〉第 2 章，取宋人故事之后、回答浩然之气问题的末两句。与王奕然〈试论先秦诸子寓言中的“宋人”形象〉所引原文（《中正大学中文学术年刊》总第 13 期，第 85 页）对读，并参照《互联网哲学百科全书》孟子条目核对时代。英文由本站据古文译出，耘指除草，揠指拔苗。"
+      },
+      "west": {
+        "author": "Jean-Jacques Rousseau",
+        "authorZh": "让-雅克·卢梭",
+        "work": "Emile, or On Education",
+        "workZh": "《爱弥儿》",
+        "date": "1762",
+        "dateZh": "1762 年",
+        "locator": "Book II · After the dialogue on lying",
+        "locatorZh": "第二卷，师生谈说谎的对话之后",
+        "originalLanguage": "French",
+        "version": "English translation by Barbara Foxley · Project Gutenberg 5427",
+        "versionZh": "芭芭拉·福克斯利英译，本站参照法文自译中文",
+        "url": "https://www.gutenberg.org/cache/epub/5427/pg5427-images.html#link2H_4_0003",
+        "en": "Nature would have them children before they are men.",
+        "zh": "自然要让孩子在长大成人之前，先做孩子。",
+        "context": "A tutor tries to reason a child out of lying. Their questions and answers go round in circles. Rousseau compares a childhood hurried along by adults to fruit forced to ripen before it has any flavor.",
+        "zhContext": "老师想靠讲道理让孩子明白为什么不该撒谎，师生一问一答，又绕回了起点。卢梭把大人催出来的早熟比作催熟的果子，滋味还没长出来就快坏了。",
+        "verification": "2026-12-20 核读古登堡计划第 5427 号电子书扉页及第二卷师生对话后的段落，照录 Barbara Foxley 英译首句。与法文维基文库《卢梭全集》第二卷扫描序号 438 所录法文对照，中文据法文并参考英译译出。斯坦福哲学百科卢梭条目书目列原著初刊于 1762 年。"
       }
     }
   ]
