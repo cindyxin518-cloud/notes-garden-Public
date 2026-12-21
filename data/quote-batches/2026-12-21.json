@@ -1,0 +1,341 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-21",
+  "timezone": "Europe/Amsterdam",
+  "expected_count": 10,
+  "notes": [
+    {
+      "id": "daily-2026-12-21-01",
+      "zh": "不知不觉间，人就开始扭曲事实去迁就推断，而忘了该让推断去符合事实。",
+      "en": "Insensibly one begins to twist facts to suit theories, instead of theories to suit facts.",
+      "category": "Logic & Judgment",
+      "source": "Sherlock Holmes (Arthur Conan Doyle) · A Scandal in Bohemia · July 1891",
+      "reference": {
+        "author": "Sherlock Holmes (Arthur Conan Doyle)",
+        "work": "A Scandal in Bohemia",
+        "date": "July 1891",
+        "locator": "Part I, Baker Street. Holmes’s reply after Watson reads the unsigned note, third sentence.",
+        "url": "https://www.gutenberg.org/files/1661/1661-h/1661-h.htm",
+        "sourceType": "English short story in The Adventures of Sherlock Holmes, Project Gutenberg eBook 1661.",
+        "originalLanguage": "English",
+        "chineseStatus": "本站据所引英文原文翻译。",
+        "englishStatus": "英文原作中福尔摩斯对华生说的一个完整句子。",
+        "originalText": "Insensibly one begins to twist facts to suit theories, instead of theories to suit facts.",
+        "context": "一封没署名的粉色便笺预告晚上会有一位蒙面访客。华生请福尔摩斯猜来意，福尔摩斯却把便笺递回去，请他先看看信纸。",
+        "question": "哪一条新证据最让我想找借口把它排除在外？",
+        "verification": "2026-12-21 核验。核读古登堡计划第 1661 号电子书首篇第一节，核对无署名来信、华生的提问、福尔摩斯的答话和紧接着对纸张的观察。特拉华大学特藏展标明该篇发表于 1891 年 7 月的《海滨杂志》，此处用初刊日期。",
+        "authorZh": "夏洛克·福尔摩斯（阿瑟·柯南·道尔笔下的人物）",
+        "workZh": "《波希米亚丑闻》",
+        "dateZh": "1891 年 7 月",
+        "additionalSources": [
+          {
+            "label": "University of Delaware Library · first appearance in The Strand Magazine",
+            "url": "https://exhibitions.lib.udel.edu/sherlock/items/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "daily-2026-12-21-02",
+      "zh": "你若能忘了我，笑起来，\n远比记着我，满心悲伤要好。",
+      "en": "Better by far you should forget and smile\nThan that you should remember and be sad.",
+      "category": "Time & Loss",
+      "source": "Christina Rossetti · Remember · 1862",
+      "reference": {
+        "author": "Christina Rossetti",
+        "work": "Remember",
+        "date": "1862",
+        "locator": "Lines 13–14, the closing two lines of the sonnet.",
+        "url": "https://poets.org/poem/remember/print",
+        "sourceType": "Academy of American Poets, complete English poem with publication year.",
+        "originalLanguage": "English",
+        "chineseStatus": "本站据所引英文原文翻译。",
+        "englishStatus": "英语原诗最后两行，保留分行。",
+        "originalText": "Better by far you should forget and smile\nThan that you should remember and be sad.",
+        "context": "诗里的人一再叮嘱爱人，等自己去了那片寂静的国度，别忘了她。写到第九行，她又想到，留下的人也许会为短暂的遗忘而自责。",
+        "question": "想念一个人时，我有没有把自己重新笑起来的那一刻，当成了对他的辜负？",
+        "verification": "2026-12-21 核验。对照美国诗人学会所载全诗第 1 至 14 行，确认第 9 行语意转折、结尾原句和署名。采用该页标注的发表年份，未将它当作写作年份。",
+        "authorZh": "克里斯蒂娜·罗塞蒂",
+        "workZh": "《记住我》",
+        "dateZh": "1862 年",
+        "additionalSources": []
+      }
+    },
+    {
+      "id": "daily-2026-12-21-03",
+      "zh": "狮子比人强壮，可它并不能因此统治人类。",
+      "en": "A lion is stronger than a man, but it does not enable him to dominate the human race.",
+      "category": "Strategy & Power",
+      "source": "Sister Sara (Rokeya Sakhawat Hossain) · Sultana’s Dream · 1905",
+      "reference": {
+        "author": "Sister Sara (Rokeya Sakhawat Hossain)",
+        "work": "Sultana’s Dream",
+        "date": "1905",
+        "locator": "The walk through Ladyland. Sister Sara’s answer when Sultana explains women’s seclusion by men’s greater strength.",
+        "url": "https://digital.library.upenn.edu/women/sultana/dream/dream.html",
+        "sourceType": "A Celebration of Women Writers, University of Pennsylvania. English short story first published in The Indian Ladies’ Magazine, Madras.",
+        "originalLanguage": "English",
+        "chineseStatus": "本站据所引英文原文翻译。",
+        "englishStatus": "英文原作中萨拉姐姐的对白，节取答话的第一句。",
+        "originalText": "A lion is stronger than a man, but it does not enable him to dominate the human race.",
+        "context": "苏丹娜梦见一个由女人掌管公共事务的国度。她解释说，自己家乡的女人之所以足不出户，是因为男子力气更大。萨拉姐姐随即搬出了一头狮子。",
+        "question": "我在哪件事上默认了占优势的人就该有最后决定权？",
+        "verification": "2026-12-21 核验。读取宾夕法尼亚大学电子文本的书目信息及两人讨论女性幽居的连续对话。页首注明原作于 1905 年以英语发表，另列企鹅出版社 2005 年重印本。核对苏丹娜的解释和萨拉姐姐回答的首句。",
+        "authorZh": "萨拉姐姐（罗克娅·萨卡瓦特·侯赛因笔下的人物）",
+        "workZh": "《苏丹娜的梦》",
+        "dateZh": "1905 年",
+        "additionalSources": []
+      }
+    },
+    {
+      "id": "daily-2026-12-21-04",
+      "zh": "错想必有一部分在我。\n鸟儿唱这个调，怎么能怪它呢。",
+      "en": "The fault must partly have been in me.\nThe bird was not to blame for his key.",
+      "category": "Attention & Nature",
+      "source": "Robert Frost · A Minor Bird · 1928 collection",
+      "reference": {
+        "author": "Robert Frost",
+        "work": "A Minor Bird",
+        "date": "1928 collection",
+        "locator": "Lines 5–6. West-running Brook, p. 23. Collected Poems of Robert Frost, p. 316.",
+        "url": "https://www.gutenberg.org/files/78327/78327-h/78327-h.htm",
+        "sourceType": "Collected Poems of Robert Frost, Henry Holt, fourth printing, copyright 1930. Project Gutenberg eBook 78327.",
+        "originalLanguage": "English",
+        "chineseStatus": "本站据所引英文原文翻译。",
+        "englishStatus": "英语原诗第五、六行，保留分行。",
+        "originalText": "The fault must partly have been in me.\nThe bird was not to blame for his key.",
+        "context": "屋旁的鸟唱了一整天。听得心烦的人站在门口拍手赶它，拍过手，才转过来听自己心里那点不耐烦。",
+        "question": "今天有哪一种平日熟悉的声音，恰好在我心烦时变成了噪声？",
+        "verification": "2026-12-21 核验。读古登堡计划所载亨利·霍尔特版《诗集》第 316 页八行全诗，核对拍手驱鸟之后的两行及 key 的音乐含义。另核《西流的溪水》版权页的 1928 年和目录中本诗的页码。",
+        "authorZh": "罗伯特·弗罗斯特",
+        "workZh": "《一只小鸟》",
+        "dateZh": "1928 年结集",
+        "additionalSources": [
+          {
+            "label": "West-running Brook · 1928 title page, copyright and contents",
+            "url": "https://en.wikisource.org/wiki/West-running_Brook"
+          }
+        ]
+      }
+    },
+    {
+      "id": "daily-2026-12-21-05",
+      "zh": "你该让他们爱那个完整的你。",
+      "en": "You should let them love all of you.",
+      "category": "Relationships",
+      "source": "Cliff (screenplay by Cord Jefferson) · American Fiction · 2023",
+      "reference": {
+        "author": "Cliff (screenplay by Cord Jefferson)",
+        "work": "American Fiction",
+        "date": "2023",
+        "locator": "Amazon MGM Studios awards screenplay, pp. 95–96, Cliff to Monk, final line before the kiss on the forehead (p. 96, PDF p. 97).",
+        "url": "https://amazonmgmstudiosguilds.com/app/uploads/2023/09/AmericanFiction.pdf#page=97",
+        "sourceType": "Film screenplay",
+        "originalLanguage": "English",
+        "chineseStatus": "本站据所引英文原文翻译。",
+        "englishStatus": "英文剧本中克利夫的原台词，按剧本文字引用。",
+        "originalText": "You should let them love all of you.",
+        "context": "克利夫说，父亲到死都不知道他是同性恋。即使父亲会拒绝他，他也希望父亲见过真实的他。临走前，他把这句话留给了哥哥蒙克。",
+        "question": "怕亲近的人不喜欢，你把自己的哪一面藏了起来？",
+        "verification": "2026-12-21 核验。核对制片方公布的剧本扉页及第 95–96 页的对话和角色名。该剧本由科德·杰斐逊根据珀西瓦尔·埃弗雷特的小说改编。另核对美国电影艺术与科学学院第 96 届记录中的编剧和影片年份，未将剧本引作小说或成片字幕。",
+        "authorZh": "克利夫（编剧科德·杰斐逊）",
+        "workZh": "《美国小说》",
+        "dateZh": "2023 年",
+        "additionalSources": [
+          {
+            "label": "Academy of Motion Picture Arts and Sciences, 96th Academy Awards, Writing (Adapted Screenplay)",
+            "url": "https://www.oscars.org/oscars/ceremonies/2024"
+          }
+        ]
+      }
+    },
+    {
+      "id": "daily-2026-12-21-06",
+      "zh": "别人逼着我们去原谅，那还算得上真正的原谅吗？",
+      "en": "Is forgiveness that is forced upon us true forgiveness?",
+      "category": "Freedom & Justice",
+      "source": "Ona (screenplay by Sarah Polley) · Women Talking · 2022",
+      "reference": {
+        "author": "Ona (screenplay by Sarah Polley)",
+        "work": "Women Talking",
+        "date": "2022",
+        "locator": "For Your Consideration screenplay, production draft of April 12, 2021, p. 17 (Cherry revision, July 18, 2021, PDF p. 22), Ona’s reply to Mariche.",
+        "url": "https://assets.scriptslug.com/live/pdf/scripts/women-talking-2022.pdf#page=22",
+        "sourceType": "Film screenplay",
+        "originalLanguage": "English",
+        "chineseStatus": "本站据所引英文原文翻译。",
+        "englishStatus": "英文剧本中奥娜的原台词，按所引修订页引用。",
+        "originalText": "Is forgiveness that is forced upon us true forgiveness?",
+        "context": "女人们正在商量是离开，还是留下来抗争。玛丽切担心抗争失败后，她们依然会被迫原谅施害者。奥娜反问，这样的原谅还有什么意义。",
+        "question": "当我们劝受伤的人早点原谅时，最想让谁好过一些？",
+        "verification": "2026-12-21 核验。核对 Script Slug 收录的评奖版剧本扉页、第 17 页修订标记、发言者及前后对话。萨拉·波利根据米丽娅姆·托尤斯的小说改编。以美国电影艺术与科学学院第 95 届记录交叉核对影片年份和编剧，未将台词当作小说原句或成片字幕。",
+        "authorZh": "奥娜（编剧萨拉·波利）",
+        "workZh": "《女人们的谈话》",
+        "dateZh": "2022 年",
+        "additionalSources": [
+          {
+            "label": "Academy of Motion Picture Arts and Sciences, 95th Academy Awards, Writing (Adapted Screenplay)",
+            "url": "https://www.oscars.org/oscars/ceremonies/2023"
+          }
+        ]
+      }
+    },
+    {
+      "id": "daily-2026-12-21-07",
+      "zh": "大多数人都在走神，连自己走了神也没察觉。",
+      "en": "Most people are just not there, and they’re not there to know that they’re not there.",
+      "category": "Attention & Nature",
+      "source": "Ellen Langer · On Being · Science of Mindlessness and Mindfulness · May 29, 2014",
+      "reference": {
+        "author": "Ellen Langer",
+        "work": "On Being · Science of Mindlessness and Mindfulness",
+        "date": "May 29, 2014",
+        "locator": "On Being with Krista Tippett, original air date May 29, 2014, transcript updated November 2, 2017. Langer’s response about her early research on mindlessness, before she defines mindfulness.",
+        "url": "https://onbeing.org/programs/ellen-langer-science-of-mindlessness-and-mindfulness-nov2017/",
+        "sourceType": "Original radio interview transcript",
+        "originalLanguage": "English",
+        "chineseStatus": "本站据所引英文原文翻译。",
+        "englishStatus": "据节目组公布的英语访谈文字稿，保留兰格原话中的重复。",
+        "originalText": "Most people are just not there, and they’re not there to know that they’re not there.",
+        "context": "兰格回忆自己如何从研究走神开始研究正念。比起笼统地叫人专心，她更愿意让人回家后从朝夕相处的人身上找出五件新鲜事。",
+        "question": "今天哪一次，你听到对方说完了，才发现自己一直在准备回答？",
+        "verification": "2026-12-21 核验。核对 On Being 官网题名、首播日期、更新日期和克里斯塔·蒂佩特与兰格的完整相关问答。所引为兰格谈到早年研究后接续的第一句，日期采用首播日。",
+        "authorZh": "埃伦·兰格",
+        "workZh": "《On Being》访谈〈漫不经心与正念的科学〉",
+        "dateZh": "2014 年 5 月 29 日",
+        "additionalSources": []
+      }
+    },
+    {
+      "id": "daily-2026-12-21-08",
+      "zh": "我觉得，好奇心是一位朋友，教我们如何成为自己。",
+      "en": "I think curiosity is our friend that teaches us how to become ourselves.",
+      "category": "Self & Growth",
+      "source": "Elizabeth Gilbert · On Being · Choosing Curiosity Over Fear · July 7, 2016",
+      "reference": {
+        "author": "Elizabeth Gilbert",
+        "work": "On Being · Choosing Curiosity Over Fear",
+        "date": "July 7, 2016",
+        "locator": "On Being with Krista Tippett, original air date July 7, 2016, transcript updated May 24, 2018. Gilbert’s answer to Tippett’s question about the pressure to follow a passion, second sentence after the laugh.",
+        "url": "https://onbeing.org/programs/elizabeth-gilbert-choosing-curiosity-over-fear-may2018/",
+        "sourceType": "Original radio interview transcript",
+        "originalLanguage": "English",
+        "chineseStatus": "本站据所引英文原文翻译。",
+        "englishStatus": "据节目组公布的英语访谈文字稿，保留说话者的语气。",
+        "originalText": "I think curiosity is our friend that teaches us how to become ourselves.",
+        "context": "蒂佩特问，找不到热爱之事的人，听到人人都在劝自己追随热爱，会是什么滋味？吉尔伯特说，让你忍不住多看一眼的小事，就值得追下去。",
+        "question": "如果不用先证明这是一生的志趣，你下个周末想试试什么？",
+        "verification": "2026-12-21 核验。核对 On Being 官网的首播和更新日期、节目开头的节选及克里斯塔·蒂佩特提问后的完整答话。确认是吉尔伯特本人在对话中说的这句，日期采用首播日。",
+        "authorZh": "伊丽莎白·吉尔伯特",
+        "workZh": "《On Being》访谈〈在好奇与恐惧之间选择好奇〉",
+        "dateZh": "2016 年 7 月 7 日",
+        "additionalSources": []
+      }
+    },
+    {
+      "id": "daily-2026-12-21-09",
+      "zh": "我相信我们能创造一个没有贫困的世界，因为贫困并非穷人造成的。",
+      "en": "I believe that we can create a poverty-free world because poverty is not created by poor people.",
+      "category": "Freedom & Justice",
+      "source": "Muhammad Yunus · Nobel Peace Prize Lecture · December 10, 2006",
+      "reference": {
+        "author": "Muhammad Yunus",
+        "work": "Nobel Peace Prize Lecture",
+        "date": "December 10, 2006",
+        "locator": "Oslo City Hall, official Nobel Lecture transcript, “We Can Put Poverty in the Museums”, opening sentence.",
+        "url": "https://www.nobelprize.org/prizes/peace/2006/yunus/lecture/",
+        "sourceType": "Nobel Lecture transcript",
+        "originalLanguage": "English",
+        "chineseStatus": "本站据所引英文原文翻译。",
+        "englishStatus": "所引为诺贝尔奖官网收录的演讲英语原句。开场有几句孟加拉语，本句出自后面的英语部分。",
+        "originalText": "I believe that we can create a poverty-free world because poverty is not created by poor people.",
+        "context": "尤努斯曾向银行提议给村民贷款，听到的答复是穷人没有信用。演讲临近结尾时，他请听众重新审视谁制定了信用标准，又有谁一开始就被排除在外。",
+        "question": "有哪道看似公平的门槛，要求人先拥有他们正想争取的东西？",
+        "verification": "2026-12-21 核验。读取 NobelPrize.org 奥斯陆演讲全文，核对日期、讲者、开场语言说明及末节 We Can Put Poverty in the Museums 首句。上下文谈经济制度、信用标准和人的潜能。",
+        "authorZh": "穆罕默德·尤努斯",
+        "workZh": "诺贝尔和平奖演讲",
+        "dateZh": "2006 年 12 月 10 日",
+        "additionalSources": []
+      }
+    },
+    {
+      "id": "daily-2026-12-21-10",
+      "zh": "当一位诗人向自己的同胞说话时，所有曾影响过他的异语诗人，也在一同发声。",
+      "en": "When a poet speaks to his own people, the voices of all the poets of other languages who have influenced him are speaking also.",
+      "category": "Reading & Creativity",
+      "source": "T. S. Eliot · Nobel Banquet Speech · December 10, 1948",
+      "reference": {
+        "author": "T. S. Eliot",
+        "work": "Nobel Banquet Speech",
+        "date": "December 10, 1948",
+        "locator": "Stockholm City Hall, Nobel banquet, paragraph 4, sentence 4. Nobel Lectures, Literature 1901–1967, ed. Horst Frenz, Elsevier, 1969, reproduced by NobelPrize.org.",
+        "url": "https://www.nobelprize.org/prizes/literature/1948/eliot/speech/",
+        "sourceType": "Nobel banquet speech",
+        "originalLanguage": "English",
+        "chineseStatus": "本站据所引英文原文翻译。",
+        "englishStatus": "据诺贝尔奖官网刊载的英文致辞原文。",
+        "originalText": "When a poet speaks to his own people, the voices of all the poets of other languages who have influenced him are speaking also.",
+        "context": "艾略特先说，诗歌似乎尤其受地域和语言限制。接着他让听众去听一首母语诗里，藏着多少来自其他语言的声音。",
+        "question": "你最自然、最像自己的一种表达，最初是从谁那里听来的？",
+        "verification": "2026-12-21 核验。读取 NobelPrize.org 收录的斯德哥尔摩晚宴英文致辞，核对日期、页下注明的 1969 年文集版本及正文第四段第四句。所引是艾略特本人致辞中的话，已与文末所附的瑞典学院介绍词区分。",
+        "authorZh": "T. S. 艾略特",
+        "workZh": "诺贝尔奖晚宴致辞",
+        "dateZh": "1948 年 12 月 10 日",
+        "additionalSources": []
+      }
+    }
+  ],
+  "pair": {
+    "id": "pair-2026-12-21",
+    "name": "Shared sights",
+    "nameZh": "一起看过的风景",
+    "title": "Can a moment you shared keep you company when you’re alone?",
+    "zh": "一起看过的风景，能在独处时陪你吗？",
+    "comparison": "Both writers find company in a landscape. Su Shi goes looking for a friend while the moon is still out. In Wordsworth’s poem, the flowers themselves come back to keep the speaker company, long after the walk is over.",
+    "comparisonZh": "两篇都写风景如何让人有了伴。苏轼趁月亮还在，出门去找朋友。华兹华斯笔下，散步早已结束，后来再来作伴的，是记忆里那一片水仙。",
+    "metaphor": "A second seat on the tram",
+    "metaphorZh": "电车上的邻座",
+    "modern": "On the way home, a friend nudges you to look at a row of houses standing upside down in the canal. Months later, on a crowded tram in a different city, you see a roof ripple in a puddle. For a second you can feel that elbow again.",
+    "modernZh": "回家路上，朋友用胳膊肘碰了碰你，指给你看运河里倒立的一排房子。几个月后，你在另一座城市，挤在电车里，瞥见水洼里晃动的屋顶。那一瞬，你仿佛又被轻轻碰了一下。",
+    "ask": "What sight still makes you turn to someone who used to be beside you?",
+    "askzh": "看到什么，你还会下意识地转头，想叫身边曾经的那个人一起看？",
+    "east": {
+      "author": "Su Shi",
+      "authorZh": "苏轼",
+      "work": "A Night Walk at Chengtian Temple",
+      "workZh": "《记承天寺夜游》",
+      "date": "1083",
+      "dateZh": "北宋元丰六年（1083 年）",
+      "locator": "Closing paragraph · p. 1",
+      "locatorZh": "第 1 页末段",
+      "originalLanguage": "Classical Chinese",
+      "version": "Hong Kong Education Bureau text · English by MiniGrowLab",
+      "versionZh": "香港教育局参考本古文原文，本站英译",
+      "url": "https://cd.edb.gov.hk/chi/resource/ncs/download/js_list/JS_jichengtiansiyeyou.pdf#page=1",
+      "en": "What night is without a moon? What place lacks bamboo or cypresses? What’s rare is a pair of idlers like us.",
+      "zh": "何夜無月，何處無竹柏？但少閒人如吾兩人者耳。",
+      "context": "In exile in Huangzhou, Su Shi is getting ready for bed when moonlight spills through the door. He goes to find Zhang Huaimin, who is still awake. As they walk in the courtyard, the shadows of bamboo and cypresses look like water plants in a clear pool.",
+      "zhContext": "贬居黄州的苏轼正要解衣入睡，月光照进门来。他到承天寺找张怀民，恰好对方也没睡。两人漫步中庭，竹柏的影子仿佛清水里交错的水草。",
+      "verification": "2026-12-21 核验。香港教育局《記承天寺夜遊》参考本第 1 页，核对署名、起首纪年、寻友与中庭月色及末段全文，保留该本“者”字与标点。纪年、贬居黄州背景参核政治大学机构典藏论文第三章第 13 节〈記承天寺夜遊〉（https://ah.lib.nccu.edu.tw/bitstream/140.119/39024/6/91200306.pdf#page=63），该处所引末句有异文，未与底本混用。英文题名、引文由本站据古文自译，idlers 对应“閒人”的自嘲。"
+    },
+    "west": {
+      "author": "William Wordsworth",
+      "authorZh": "威廉·华兹华斯",
+      "work": "I Wandered Lonely as a Cloud",
+      "workZh": "《我孤独地漫游，像一朵云》",
+      "date": "1807, revised 1815",
+      "dateZh": "1807 年初刊，1815 年修订",
+      "locator": "Stanza 4 · lines 21–24",
+      "locatorZh": "第四节，第 21 至 24 行",
+      "originalLanguage": "English",
+      "version": "English original · William Knight edition, vol. 3 (1896)",
+      "versionZh": "奈特编 1896 年版第三卷英文原诗，本站中译",
+      "url": "https://www.gutenberg.org/cache/epub/12383/pg12383-images.html#section3",
+      "en": "They flash upon that inward eye\nWhich is the bliss of solitude;\nAnd then my heart with pleasure fills,\nAnd dances with the daffodils.",
+      "zh": "它们忽然在我心眼里闪现，\n这正是独处的妙处。\n我的心顿时盛满欢喜，\n和水仙花一起跳起舞来。",
+      "context": "William and his sister Dorothy saw the daffodils by Ullswater in 1802. In the last stanza the speaker is lying on a couch when the flowers return to mind. Wordsworth credited his wife Mary with the first two lines quoted here, the very lines about solitude.",
+      "zhContext": "1802 年，华兹华斯和妹妹多萝西在厄尔斯沃特湖畔看见了这片水仙。到末节，诗中人躺在沙发上，花又浮现眼前。有意思的是，据诗人自述和编者注，这里写独处之乐的头两行恰恰出自妻子玛丽。",
+      "verification": "2026-12-21 核验。Project Gutenberg 第 12383 号电子书，William Knight 编《The Poetical Works of William Wordsworth》第三卷（1896）第 3 节，核对四节本末四行及分行标点。诗前芬威克笔记与诗后编者注说明第 21、22 行出自玛丽。另核 Wordsworth Grasmere（https://wordsworth.org.uk/daffodils/）所载 1802 年兄妹同游、1804 年写诗、1807 年初刊及 1815 年增订为四节的记录。以诗首行作题，英文照奈特本，中文由本站据此翻译。"
+    }
+  }
+}
