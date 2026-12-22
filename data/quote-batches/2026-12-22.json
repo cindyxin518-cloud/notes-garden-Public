@@ -1,0 +1,350 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-22",
+  "timezone": "Europe/Amsterdam",
+  "expected_count": 10,
+  "notes": [
+    {
+      "id": "daily-2026-12-22-01",
+      "zh": "她低声祈祷了一句，愿这一生长些。就在昨天，一想到这一生也许还很长，她还打了个寒战。",
+      "en": "She breathed a quick prayer that life might be long. It was only yesterday she had thought with a shudder that life might be long.",
+      "category": "Freedom & Justice",
+      "source": "Kate Chopin · The Story of an Hour · 1894",
+      "reference": {
+        "author": "Kate Chopin",
+        "work": "The Story of an Hour",
+        "date": "1894",
+        "locator": "Page 2, the last two sentences of the paragraph beginning with Louise imagining the days ahead.",
+        "url": "https://www.katechopin.org/pdfs/Kate%20Chopin,%20The%20Story%20of%20an%20Hour.pdf#page=2",
+        "sourceType": "English short story, Kate Chopin International Society, two-page text and publication note.",
+        "originalLanguage": "English",
+        "chineseStatus": "本站据所引英文原文翻译。",
+        "englishStatus": "英文原作，叙述者写路易丝的心念，非人物对白。",
+        "originalText": "She breathed a quick prayer that life might be long. It was only yesterday she had thought with a shudder that life might be long.",
+        "context": "路易丝误以为丈夫在火车事故中丧生。哭过一场后，她坐到敞开的窗边，头一回想象往后春夏的日子都能由自己支配。",
+        "question": "如果下周能有一个下午完全由你支配，你最想把哪件事放回日程里？",
+        "verification": "2026-12-22 核验。对照凯特·肖邦国际学会所载两页本第 2 页与网页全文，核读窗边独处到丈夫回家的段落。文末注明 1894 年 12 月 6 日以 The Dream of an Hour 为题初刊于 Vogue，此处用通行篇名和初刊年。",
+        "authorZh": "凯特·肖邦",
+        "workZh": "《一小时的故事》",
+        "dateZh": "1894 年",
+        "additionalSources": [
+          {
+            "label": "Kate Chopin International Society · full text",
+            "url": "https://www.katechopin.org/story-hour/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "daily-2026-12-22-02",
+      "zh": "我渴望从前那些熟悉的日子，\n便转过身去，低下头，哭了。",
+      "en": "And, hungry for the old, familiar ways,\nI turned aside and bowed my head and wept.",
+      "category": "Time & Loss",
+      "source": "Claude McKay · The Tropics in New York · 1922 collection",
+      "reference": {
+        "author": "Claude McKay",
+        "work": "The Tropics in New York",
+        "date": "1922 collection",
+        "locator": "Harlem Shadows, stanza 3, lines 11–12 of the poem.",
+        "url": "https://poets.org/poem/tropics-new-york-0/print",
+        "sourceType": "English poem, Academy of American Poets text from Harlem Shadows (Harcourt, Brace and Company, 1922).",
+        "originalLanguage": "English",
+        "chineseStatus": "本站据所引英文原文翻译。",
+        "englishStatus": "英文原诗末两行，保留分行，略去行首缩进。",
+        "originalText": "And, hungry for the old, familiar ways,\nI turned aside and bowed my head and wept.",
+        "context": "纽约一家店的橱窗里摆着青香蕉、熟香蕉、姜和芒果。隔着玻璃，诗人眼前浮起溪边挂满果实的树。写到最后，饥饿才有了名字。",
+        "question": "最近哪一种食物让你想念的，其实是从前围桌吃饭的方式？",
+        "verification": "2026-12-22 核验。通读美国诗人学会所载三节诗，核对橱窗与溪流的意象及末节后两行。按该页所据 1922 年《哈莱姆的阴影》版本保留标题中的 in，年份指诗集版。",
+        "authorZh": "克劳德·麦凯",
+        "workZh": "《纽约的热带风物》",
+        "dateZh": "1922 年诗集版",
+        "additionalSources": []
+      }
+    },
+    {
+      "id": "daily-2026-12-22-03",
+      "zh": "海是我们的母亲，云是我们的兄弟，\n一道道浪，都是我们的同伴。",
+      "en": "The sea is our mother, the cloud is our brother,\nthe waves are our comrades all.",
+      "category": "Attention & Nature",
+      "source": "Sarojini Naidu · Coromandel Fishers · 1905 collection",
+      "reference": {
+        "author": "Sarojini Naidu",
+        "work": "Coromandel Fishers",
+        "date": "1905 collection",
+        "locator": "The Golden Threshold, “Coromandel Fishers,” the two printed lines between the gull’s call and the question about sundown.",
+        "url": "https://www.gutenberg.org/cache/epub/680/pg680.html",
+        "sourceType": "English poem in The Golden Threshold, Project Gutenberg eBook 680.",
+        "originalLanguage": "English",
+        "chineseStatus": "本站据所引英文原文翻译。",
+        "englishStatus": "英文原诗，采用古登堡计划电子本的分行，略去行首缩进。",
+        "originalText": "The sea is our mother, the cloud is our brother,\nthe waves are our comrades all.",
+        "context": "天刚亮，渔民互相催促着收网出海，循着海鸥的叫声出发。他们把海浪叫作同伴，紧接着便唱起日落时可能遇上的风暴。",
+        "question": "如果把每天经过的那条河当作一位老相识，你会从哪里看出它最近过得怎么样？",
+        "verification": "2026-12-22 核验。核读古登堡计划第 680 号电子书中全诗，确认这一句在海鸥的叫声和日落风浪之间。另核维基文库所录伦敦 William Heinemann 版扉页，年份指诗集出版年。",
+        "authorZh": "萨罗吉妮·奈杜",
+        "workZh": "《科罗曼德尔的渔民》",
+        "dateZh": "1905 年诗集版",
+        "additionalSources": [
+          {
+            "label": "The Golden Threshold · London title page, 1905",
+            "url": "https://en.wikisource.org/wiki/The_Golden_Threshold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "daily-2026-12-22-04",
+      "zh": "工作就是一个人非做不可的事，而玩耍就是一个人可以不做的事。",
+      "en": "Work consists of whatever a body is obliged to do, and that Play consists of whatever a body is not obliged to do.",
+      "category": "Strategy & Power",
+      "source": "Mark Twain · The Adventures of Tom Sawyer · 1876",
+      "reference": {
+        "author": "Mark Twain",
+        "work": "The Adventures of Tom Sawyer",
+        "date": "1876",
+        "locator": "Chapter II, the narrator’s aside about philosophers, after the fence gets its third coat of whitewash.",
+        "url": "https://www.gutenberg.org/files/74/74-h/74-h.htm",
+        "sourceType": "English novel, Project Gutenberg eBook 74.",
+        "originalLanguage": "English",
+        "chineseStatus": "本站据所引英文原文翻译。",
+        "englishStatus": "英文原作中叙述者的戏谑评论，节选原句后半部分，保留原文的 that 和大写。",
+        "originalText": "Work consists of whatever a body is obliged to do, and that Play consists of whatever a body is not obliged to do.",
+        "context": "汤姆装作舍不得让出刷子，别的孩子反倒拿宝贝来换一次刷墙的机会。叙述者拿自己开起玩笑，俨然是个刚刚发现人性规律的哲学家。",
+        "question": "哪一件原本盼着做的事，在变成考核指标后就慢慢失去了乐趣？",
+        "verification": "2026-12-22 核验。核读古登堡计划第 74 号电子书第二章末尾本和汤姆谈条件、伙伴刷墙及其后的马车例子。引文接在叙述者的从句引导词之后，并非汤姆的台词。初版年份据马克·吐温故居博物馆作品年表。",
+        "authorZh": "马克·吐温",
+        "workZh": "《汤姆·索亚历险记》",
+        "dateZh": "1876 年",
+        "additionalSources": [
+          {
+            "label": "Mark Twain House & Museum · Major Works, 1876",
+            "url": "https://marktwainhouse.org/about/mark-twain/major-works/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "daily-2026-12-22-05",
+      "zh": "她有些奇怪的想法，觉得善良也是一种生存本领。你猜怎么着？她说对了。",
+      "en": "She had some strange ideas, thought kindness was a survival skill. And you know what? She was right.",
+      "category": "Relationships",
+      "source": "Fink (screenplay by Chris Sanders) · The Wild Robot · 2024",
+      "reference": {
+        "author": "Fink (screenplay by Chris Sanders)",
+        "work": "The Wild Robot",
+        "date": "2024",
+        "locator": "Screenplay p. 98, PDF p. 99. In the lodge in winter, Fink tells the young animals a story using Roz’s manual.",
+        "url": "https://universalpicturesawards.com/the-wild-robot/screenplay/The_Wild_Robot.pdf#page=99",
+        "sourceType": "Universal Pictures awards screenplay, written by Chris Sanders from Peter Brown’s book.",
+        "originalLanguage": "English",
+        "chineseStatus": "本站据所引英文原文翻译。",
+        "englishStatus": "英文剧本中芬克的原台词，按剧本核对，未用配音或字幕代替。",
+        "originalText": "She had some strange ideas, thought kindness was a survival skill. And you know what? She was right.",
+        "context": "狐狸芬克起初教萝兹，想在岛上活下去，善良派不上用场。到了冬天，动物们在同一间屋里挤在一起睡觉。他翻开萝兹的说明书，给小家伙们讲起她的故事。",
+        "question": "哪一次原以为是自己在照顾别人，后来才发现彼此都靠这份照顾撑了下来？",
+        "verification": "2026-12-22 核验。核读环球影业奖季剧本封面、芬克最初向萝兹解释岛上生存法则的对白和第 98 页睡前故事。引文从芬克说出萝兹名字之后起，到小猞猁提问前止。另参照美国电影协会 2024 年对编剧兼导演桑德斯的访谈核对上映年。",
+        "authorZh": "芬克（编剧克里斯·桑德斯）",
+        "workZh": "《荒野机器人》",
+        "dateZh": "2024 年",
+        "additionalSources": [
+          {
+            "label": "Motion Picture Association · Hugh Hart interviews Chris Sanders, October 2, 2024",
+            "url": "https://www.motionpictures.org/2024/10/the-wild-robot-writer-director-chris-sanders-on-kindness-as-a-survival-skill/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "daily-2026-12-22-06",
+      "zh": "我们的信仰之所以有生命，恰恰是因为它与怀疑携手同行。",
+      "en": "Our faith is a living thing precisely because it walks hand in hand with doubt.",
+      "category": "Logic & Judgment",
+      "source": "Cardinal Lawrence (screenplay by Peter Straughan) · Conclave · 2024",
+      "reference": {
+        "author": "Cardinal Lawrence (screenplay by Peter Straughan)",
+        "work": "Conclave",
+        "date": "2024",
+        "locator": "Scene 46, screenplay p. 44, PDF p. 49. Lawrence returns to English during his homily before the vote.",
+        "url": "https://bloguionistas.com/wp-content/uploads/2025/02/Conclave-2024-screenplay.pdf#page=49",
+        "sourceType": "English screenplay, Peter Straughan, pink revisions dated January 27, 2023, hosted by Bloguionistas.",
+        "originalLanguage": "English",
+        "chineseStatus": "本站据所引英文原文翻译。",
+        "englishStatus": "英文剧本原台词，取劳伦斯重新用英语讲道时的一句。年份为影片上映年。",
+        "originalText": "Our faith is a living thing precisely because it walks hand in hand with doubt.",
+        "context": "主持教宗选举的劳伦斯放下准备好的讲稿，谈起自己最怕的那种笃定。这句话之后，他祈求上帝赐给他们一位也会怀疑的教宗。",
+        "question": "你珍视的哪一条信念，曾经因为你肯认真追问它，反而变得更牢靠？",
+        "verification": "2026-12-22 核验。核读 2023 年 1 月 27 日修订剧本封面及第 46 场，核对说话者、语言转换和祈祷的前后顺序。焦点影业影片页列明 2024 年上映与编剧署名，编剧专访也谈到这段讲道。",
+        "authorZh": "劳伦斯枢机（编剧彼得·斯特劳恩）",
+        "workZh": "《秘密会议》",
+        "dateZh": "2024 年",
+        "additionalSources": [
+          {
+            "label": "Focus Features · Conclave credits and release",
+            "url": "https://www.focusfeatures.com/conclave"
+          },
+          {
+            "label": "Focus Features · interview with Peter Straughan",
+            "url": "https://www.focusfeatures.com/article/conclave_interview_peter_straughan"
+          }
+        ]
+      }
+    },
+    {
+      "id": "daily-2026-12-22-07",
+      "zh": "要是你想读懂母亲这辈子做的最后一个蛋糕，就去读一首诗。",
+      "en": "If you want to understand something about the last cake your mother ever made, you go to a poem.",
+      "category": "Reading & Creativity",
+      "source": "Jane Hirshfield · The Fullness of Things · On Being · December 16, 2021",
+      "reference": {
+        "author": "Jane Hirshfield",
+        "work": "The Fullness of Things · On Being",
+        "date": "December 16, 2021",
+        "locator": "Krista Tippett’s exchange with Hirshfield on facts and truth. Last sentence of the reply about the senses and a recipe, before the music break.",
+        "url": "https://onbeing.org/programs/jane-hirshfield-the-fullness-of-things/",
+        "sourceType": "On Being with Krista Tippett, original broadcast transcript.",
+        "originalLanguage": "English",
+        "chineseStatus": "本站据所引英文原文翻译。",
+        "englishStatus": "节目英文访谈实录，诗人即席回答中的一句，非诗作摘句。",
+        "originalText": "If you want to understand something about the last cake your mother ever made, you go to a poem.",
+        "context": "主持人克里斯塔·蒂佩特谈到掌握事实和理解一段经历的区别。赫什菲尔德举了个例子，想学做蛋糕，可以去翻食谱。她随即把同一个蛋糕放进了一个家庭的记忆里。",
+        "question": "如果把家里的一道菜写成一首诗，食谱上没写的哪个动作会出现在第一行？",
+        "verification": "2026-12-22 核验。核对 On Being 所列首播日期和说话人，通读蒂佩特谈事实如何被人感受、赫什菲尔德从纸上的墨迹谈到食谱的问答。引句位于音乐过门之前。",
+        "authorZh": "简·赫什菲尔德",
+        "workZh": "《万物的丰盈》访谈（《论存在》）",
+        "dateZh": "2021 年 12 月 16 日",
+        "additionalSources": []
+      }
+    },
+    {
+      "id": "daily-2026-12-22-08",
+      "zh": "我想好好听那余韵，听它一点点生长，然后再让下一个声音、下一个音符或和声进来。",
+      "en": "I want to enjoy that resonance, to hear it growing, then the next sound, and the next note or harmony can come.",
+      "category": "Attention & Nature",
+      "source": "Ryuichi Sakamoto · On How Your Work Changes as You Get Older · October 13, 2017",
+      "reference": {
+        "author": "Ryuichi Sakamoto",
+        "work": "On How Your Work Changes as You Get Older",
+        "date": "October 13, 2017",
+        "locator": "The Creative Independent, Brandon Stosuy’s question about quieter, more spacious music. Second paragraph of the answer, recalling a London concert.",
+        "url": "https://thecreativeindependent.com/people/ryuichi-sakamoto-on-how-your-work-changes-as-you-get-older/",
+        "sourceType": "The Creative Independent, interview by Brandon Stosuy, first published October 13, 2017 and posted again January 15, 2021.",
+        "originalLanguage": "English",
+        "chineseStatus": "本站据所引英文原文翻译。",
+        "englishStatus": "所引为采访方发布的英文访谈文本，保留其口语句式。",
+        "originalText": "I want to enjoy that resonance, to hear it growing, then the next sound, and the next note or harmony can come.",
+        "context": "伦敦一场演出后，朋友藤仓大问坂本龙一，为什么把旧曲弹得慢了那么多。他想了想，发觉自己还想听听上一个音在空气里发生了什么。",
+        "question": "上一次和人交谈时，哪句话值得你多停几秒再接话？",
+        "verification": "2026-12-22 核验。核读 The Creative Independent 英文访谈的署名、首发标记和有关音乐渐趋疏朗的完整问答。采用页面明确标出的 2017 年初刊日，另记 2021 年页面日期。",
+        "authorZh": "坂本龙一",
+        "workZh": "《随着年岁增长，你的创作如何变化》访谈",
+        "dateZh": "2017 年 10 月 13 日",
+        "additionalSources": []
+      }
+    },
+    {
+      "id": "daily-2026-12-22-09",
+      "zh": "那场比赛教会我，即使没赢，你也能参与创造一个真正奇妙的时刻。",
+      "en": "The lesson here is you don’t have to win to be part of something that is truly magical.",
+      "category": "Self & Growth",
+      "source": "John McEnroe · Stanford Commencement Address · June 18, 2023",
+      "reference": {
+        "author": "John McEnroe",
+        "work": "Stanford Commencement Address",
+        "date": "June 18, 2023",
+        "locator": "Prepared address, immediately after the account of Nelson Mandela listening to the 1980 Wimbledon final on the radio.",
+        "url": "https://news.stanford.edu/stories/2023/06/2023-commencement-address-john-mcenroe",
+        "sourceType": "Stanford Report, official prepared text of the 2023 commencement address.",
+        "originalLanguage": "English",
+        "chineseStatus": "本站据所引英文原文翻译。",
+        "englishStatus": "斯坦福大学公布的英文演讲预备稿原句，未据现场录音校订。",
+        "originalText": "The lesson here is you don’t have to win to be part of something that is truly magical.",
+        "context": "麦肯罗在温网决赛打满五盘，输给了比约恩·博里。照他在演讲中的回忆，多年后曼德拉告诉他，当年在罗本岛狱中，自己守着一台小收音机听了那场球。",
+        "question": "哪一次你只记得自己输了，却从没问过旁边的人，那一刻对他们意味着什么？",
+        "verification": "2026-12-22 核验。斯坦福大学页面标明日期和预备稿性质。核读从 1980 年决赛到曼德拉听球的回忆，引句单独成段，接下来讲博里退役。狱中听球的细节按演讲者自述处理。",
+        "authorZh": "约翰·麦肯罗",
+        "workZh": "《斯坦福大学毕业典礼演讲》",
+        "dateZh": "2023 年 6 月 18 日",
+        "additionalSources": []
+      }
+    },
+    {
+      "id": "daily-2026-12-22-10",
+      "zh": "愿人人有工作，有面包，有水，也有盐。",
+      "en": "Let there be work, bread, water and salt for all.",
+      "category": "Freedom & Justice",
+      "source": "Nelson Mandela · Presidential Inaugural Address · May 10, 1994",
+      "reference": {
+        "author": "Nelson Mandela",
+        "work": "Presidential Inaugural Address",
+        "date": "May 10, 1994",
+        "locator": "Closing sequence, immediately after the parallel appeals for justice and peace for all.",
+        "url": "https://www.gov.za/news/speeches/president-nelson-mandela-1994-presidential-inauguration-10-may-1994",
+        "sourceType": "South African Government, official English text of Nelson Mandela’s 1994 presidential inauguration speech.",
+        "originalLanguage": "English",
+        "chineseStatus": "本站据所引英文原文翻译。",
+        "englishStatus": "南非政府公布的英文演讲原句。",
+        "originalText": "Let there be work, bread, water and salt for all.",
+        "context": "曼德拉在就职演说中说，政治解放已经实现，贫困与歧视的束缚仍有待解除。临近结尾，他在正义与和平之后，接连说出几样餐桌上的东西。",
+        "question": "如果要从一户人家的晚饭看出一项公共承诺有没有兑现，你会留意什么？",
+        "verification": "2026-12-22 核验。核读南非政府所载 1994 年 5 月 10 日就职演说，核对政治解放与贫困的段落，以及结尾相连的三句祈愿。摘录第三句，保留原列举顺序。",
+        "authorZh": "纳尔逊·曼德拉",
+        "workZh": "《南非总统就职演说》",
+        "dateZh": "1994 年 5 月 10 日",
+        "additionalSources": []
+      }
+    }
+  ],
+  "pair": {
+    "id": "pair-2026-12-22",
+    "name": "Unanimity",
+    "nameZh": "全票赞成",
+    "title": "If everyone agrees, what might you be missing?",
+    "zh": "人人都说好，你可能漏听了什么？",
+    "comparison": "Zou Ji asks what it costs someone to disagree with you. Mill asks what it costs you when they keep quiet. Even a sound proposal is hard to defend if you have never heard the strongest case against it.",
+    "comparisonZh": "邹忌问，别人反对你，要付出什么代价？密尔反过来问，他们不作声，你又会损失什么？即便方案确实可行，没听过最有分量的反对理由，你也很难说清它究竟好在哪里。",
+    "metaphor": "A table booked for twelve",
+    "metaphorZh": "订给十二个人的一桌饭",
+    "modern": "The team lead suggests an expensive restaurant. Twelve thumbs go up in the group chat. Three people quietly cancel on the day. What would the vote have looked like if everyone could suggest a price in private before anyone named a place?",
+    "modernZh": "主管在群里提议去一家很贵的餐厅聚餐，收到了十二个赞。到了那天，三个人悄悄请了假。如果先让大家私下报个能接受的价位，再提餐厅的名字，这顿饭会订在哪儿？",
+    "ask": "When you last asked for opinions, how easy did you make it for someone to say no?",
+    "askzh": "上一次征求意见时，你给别人留了多少说“不”的余地？",
+    "east": {
+      "author": "Zou Ji (as recorded by anonymous authors)",
+      "authorZh": "邹忌（佚名记述）",
+      "work": "Strategies of the Warring States",
+      "workZh": "《战国策》",
+      "date": "Warring States period, compiled in the Western Han",
+      "dateZh": "战国时期，西汉编定",
+      "locator": "Zou Ji Advises the King of Qi · paragraph 2",
+      "locatorZh": "〈邹忌讽齐王纳谏〉第二段",
+      "originalLanguage": "Classical Chinese",
+      "version": "Hong Kong Education Bureau text, English by MiniGrowLab",
+      "versionZh": "香港教育局参考本，英文为本站译文",
+      "url": "https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/chi-edu/recommended-passages/ks3_04_text.pdf#page=1",
+      "en": "My wife is partial to me, my concubine fears me, my guest wants a favor. All three say I’m more handsome than Master Xu.",
+      "zh": "臣之妻私臣，臣之妾畏臣，臣之客欲有求於臣，皆以美於徐公。",
+      "context": "Zou Ji sees Master Xu for himself and doubts the three flattering verdicts he has heard at home. He tells this story at court. If three people have reasons to flatter him, how many more might flatter a king?",
+      "zhContext": "邹忌亲眼见了徐公，再照照镜子，才对家里听来的三句夸奖起了疑心。他把这件小事讲给齐威王听。身边三个人都有理由顺着他说话，何况一国之君？",
+      "verification": "2026-12-22 核对香港教育局《鄒忌諷齊王納諫》第 1 页第二段邹忌面见威王的第二句，保留原字，本站据古文英译。香港中文大学出版社何志华、李洛旻所作序言首段说明西汉刘向整理校雠《战国策》，此处区分故事时代和编定时代。"
+    },
+    "west": {
+      "author": "John Stuart Mill",
+      "authorZh": "约翰·斯图亚特·密尔",
+      "work": "On Liberty",
+      "workZh": "《论自由》",
+      "date": "1859",
+      "dateZh": "1859 年",
+      "locator": "Ch. II · Of the Liberty of Thought and Discussion, p. 35",
+      "locatorZh": "第二章〈论思想自由和讨论自由〉第 35 页",
+      "originalLanguage": "English",
+      "version": "Batoche Books, 2001",
+      "versionZh": "巴托什出版社 2001 年英文版，中文为本站译文",
+      "url": "https://physics.nyu.edu/faculty/sokal/Mill_On_Liberty.pdf#page=35",
+      "en": "He who knows only his own side of the case, knows little of that.",
+      "zh": "只懂得自己这一方道理的人，连这一方的道理也懂得很少。",
+      "context": "Mill recalls how carefully Cicero studied an opponent’s case. A few lines later he asks readers to hear an objection from someone who believes it and will put up a real fight for it.",
+      "zhContext": "密尔先写西塞罗如何下功夫研究对手的论点。接着他提醒读者，想听懂一种反对意见，得听真正相信它、肯尽力为它辩护的人亲口讲。",
+      "verification": "2026-12-22 核读纽约大学所载 Batoche Books 2001 年版扉页及第二章第 35–36 页。原作标为 1859 年，引文在西塞罗一例之后，保留原标点。中文由本站据英文原文翻译。"
+    }
+  }
+}
